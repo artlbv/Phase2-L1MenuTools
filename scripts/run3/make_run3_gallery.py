@@ -681,6 +681,7 @@ the Phase-2 L1 menu tools on the Run-3 2026-HLT nano production <code>v5_2026HLT
 <code>auto:phase1_2026_realistic</code>, Winter25 premix pileup, nPU 30&ndash;100, median 65): offline PHYS nano, Stage-2 L1
 (uGT re-emulated with the 2026 menu), the 2026 GRun re-run (bits, custom HLT jet / ParticleNet tables, PF scouting) and the
 nano TrigObj. Samples:</p><ul>{samples}</ul>
+<p>Side study: <a href="hf_l1jets_run3.html">jets at the HE&ndash;HF transition</a> (is there an L1 jet hole as in Phase 2?).</p>
 <p><span class="lv lv-offline">Offline</span> <span class="lv lv-hlt">HLT</span> <span class="lv lv-l1">L1</span> mark the level
 of each object; HLT objects are of three kinds: <code>hltTrigObj*</code> (path-filter objects, original Winter25 HLT),
 <code>hltAK4Jet</code> / <code>hltAK4JetPNet</code> (2026 re-run, all jets) and <code>hltScout*</code> (2026 re-run scouting).

@@ -1,0 +1,16 @@
+# Run-3 forward jets: nano -> per-gen-jet matching records + occupancy (scripts/run3/hf_jets_extract_run3.py), TT of
+# R3nano_2026HLTv5, 28 jobs x 15 files (job k = row group k of the cache), ~1 min each, into
+# $MENU_TOOLS_CACHE/R3nano_2026HLTv5/hfjets/. Then merge locally (python3 scripts/run3/hf_jets_extract_run3.py --merge).
+#   export _myschedd_POOL=eossubmit _condor_CONDOR_HOST="tweetybird04.cern.ch, tweetybird03.cern.ch"
+#   condor_submit scripts/run3/hf_jets_run3.sub
+checkout       = $ENV(PWD)
+logdir         = $(checkout)/condor_logs
+executable     = $(checkout)/scripts/run3/run3_job.sh
+arguments      = $(checkout) python3 scripts/run3/hf_jets_extract_run3.py --sample TT --files-per-job 15 --job $(job)
+output         = $(logdir)/hfjets_r3_TT.$(job).out
+error          = $(logdir)/hfjets_r3_TT.$(job).err
+log            = $(logdir)/hfjets_r3.log
+request_cpus   = 1
+request_memory = 3000
++JobFlavour    = "microcentury"
+queue job from seq 0 27 |

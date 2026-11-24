@@ -1,0 +1,489 @@
+# Run 3 (cache R3nano_2026HLTv5, ttbar): jets at the HE / HF transition, split by |eta| region as the Phase-2
+# HF study (configs/V50nano/object_performance/offline/offline_jets_tt.yaml of ar26_s15: OfflineJetMatching_* and
+# OfflineRefJetTrigger_* in 2.4-3.0 / 3-4 / 4-5 / 3-5). Run-3 regions: 2.5-3.0 (HE beyond the tracker), 3-4 (inner HF),
+# 4-5 (outer HF), 3-5 (all HF).
+#   object_performance configs/R3nano/object_performance/r3_hf_jets.yaml --version R3nano_2026HLTv5
+# (condor: condor_submit scripts/run3/plots_run3.sub joblist=scripts/run3/hf_jets_plots_jobs.txt)
+# - R3HFJetMatching_<region>: matching to gen jets (dR 0.3, nearest) vs gen pT: offline AK4 PUPPI (tight ID), HLT
+#   hltAK4PFJetsCorrected, scouting PF jets (uncorrected), L1 jets.
+# - R3HFOffRefJetThresholds_<region>: L1 / HLT / scouting jets with pT >= 50 / 100 / 200 GeV (online pT) matched to the
+#   tight-ID offline jets of the region (matching x threshold efficiency vs offline pT).
+# - R3HFOffRefJetFwd<X>_<region>: the 2026 forward single-jet paths at object level: HLT_PFJetFwd80 / 140 / 200 =
+#   L1_SingleJet60 / 90 / 120_FWD2p5 (uGT: L1 jet pT >= 60 / 90 / 120, |eta| > 2.5; here l1_seed with pT > 59.9 /
+#   89.9 / 119.9 on the 0.5 GeV LSB; |eta| > 2.5 is implied by the matching for offline jets at |eta| > 3) and an
+#   hltAK4PFJetsCorrected jet with pT > 80 / 140 / 200 (hltSinglePFFwdJet<X>, |eta| 2.7-5). NOT emulated: the calo
+#   pre-filter (hltSingleCaloFwdJet50 / 110 / 170 on hltAK4CaloJetsCorrectedIDPassed + dR 0.5 matching), so the HLT
+#   curves are upper bounds of the path leg. Only for the HF regions (the HLT filter starts at |eta| = 2.7).
+
+R3HFJetMatching_forward:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenJet
+    x_arg: pt
+    label: Gen Jets
+    cuts:
+      object:
+      - "abs({eta}) > 2.5"
+      - "abs({eta}) < 3.0"
+  test_objects:
+    offJet:extended: pt
+    hltAK4Jet:extended: pt
+    hltScoutPFJet:extended: pt
+    L1Jet:extended: pt
+  xlabel: "Gen. jet $p_T$ (GeV)"
+  ylabel: "Matching Efficiency (2.5 < |eta| < 3.0)"
+  binning:
+    min: 0
+    max: 500
+    step: 10
+
+R3HFOffRefJetThresholds_forward:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Offline AK4 PUPPI jets (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) > 2.5"
+      - "abs({eta}) < 3.0"
+  test_objects:
+    L1Jet:extended: pt
+    hltAK4Jet:extended: pt
+    hltScoutPFJet:extended: pt
+  thresholds:
+  - 50
+  - 100
+  - 200
+  xlabel: "Offline jet $p_T$ (GeV)"
+  ylabel: "Trigger Efficiency ($p_T > <threshold>$ GeV, 2.5 < |eta| < 3.0)"
+  binning:
+    min: 0
+    max: 500
+    step: 10
+
+R3HFJetMatching_innerHF:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenJet
+    x_arg: pt
+    label: Gen Jets
+    cuts:
+      object:
+      - "abs({eta}) > 3.0"
+      - "abs({eta}) < 4.0"
+  test_objects:
+    offJet:extended: pt
+    hltAK4Jet:extended: pt
+    hltScoutPFJet:extended: pt
+    L1Jet:extended: pt
+  xlabel: "Gen. jet $p_T$ (GeV)"
+  ylabel: "Matching Efficiency (3.0 < |eta| < 4.0)"
+  binning:
+    min: 0
+    max: 500
+    step: 10
+
+R3HFOffRefJetThresholds_innerHF:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Offline AK4 PUPPI jets (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) > 3.0"
+      - "abs({eta}) < 4.0"
+  test_objects:
+    L1Jet:extended: pt
+    hltAK4Jet:extended: pt
+    hltScoutPFJet:extended: pt
+  thresholds:
+  - 50
+  - 100
+  - 200
+  xlabel: "Offline jet $p_T$ (GeV)"
+  ylabel: "Trigger Efficiency ($p_T > <threshold>$ GeV, 3.0 < |eta| < 4.0)"
+  binning:
+    min: 0
+    max: 500
+    step: 10
+
+R3HFOffRefJetFwd80_innerHF:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Offline AK4 PUPPI jets (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) > 3.0"
+      - "abs({eta}) < 4.0"
+  test_objects:
+    hltAK4Jet:extended: pt
+  l1_seed:
+    object: "L1Jet:extended"
+    threshold: 59.9
+    label: "L1_SingleJet60_FWD2p5"
+  thresholds:
+  - 80
+  xlabel: "Offline jet $p_T$ (GeV)"
+  ylabel: "Efficiency (PFJetFwd80 leg, 3.0 < |eta| < 4.0)"
+  binning:
+    min: 0
+    max: 500
+    step: 10
+
+R3HFOffRefJetFwd140_innerHF:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Offline AK4 PUPPI jets (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) > 3.0"
+      - "abs({eta}) < 4.0"
+  test_objects:
+    hltAK4Jet:extended: pt
+  l1_seed:
+    object: "L1Jet:extended"
+    threshold: 89.9
+    label: "L1_SingleJet90_FWD2p5"
+  thresholds:
+  - 140
+  xlabel: "Offline jet $p_T$ (GeV)"
+  ylabel: "Efficiency (PFJetFwd140 leg, 3.0 < |eta| < 4.0)"
+  binning:
+    min: 0
+    max: 500
+    step: 10
+
+R3HFOffRefJetFwd200_innerHF:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Offline AK4 PUPPI jets (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) > 3.0"
+      - "abs({eta}) < 4.0"
+  test_objects:
+    hltAK4Jet:extended: pt
+  l1_seed:
+    object: "L1Jet:extended"
+    threshold: 119.9
+    label: "L1_SingleJet120_FWD2p5"
+  thresholds:
+  - 200
+  xlabel: "Offline jet $p_T$ (GeV)"
+  ylabel: "Efficiency (PFJetFwd200 leg, 3.0 < |eta| < 4.0)"
+  binning:
+    min: 0
+    max: 500
+    step: 10
+
+R3HFJetMatching_outerHF:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenJet
+    x_arg: pt
+    label: Gen Jets
+    cuts:
+      object:
+      - "abs({eta}) > 4.0"
+      - "abs({eta}) < 5.0"
+  test_objects:
+    offJet:extended: pt
+    hltAK4Jet:extended: pt
+    hltScoutPFJet:extended: pt
+    L1Jet:extended: pt
+  xlabel: "Gen. jet $p_T$ (GeV)"
+  ylabel: "Matching Efficiency (4.0 < |eta| < 5.0)"
+  binning:
+    min: 0
+    max: 300
+    step: 10
+
+R3HFOffRefJetThresholds_outerHF:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Offline AK4 PUPPI jets (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) > 4.0"
+      - "abs({eta}) < 5.0"
+  test_objects:
+    L1Jet:extended: pt
+    hltAK4Jet:extended: pt
+    hltScoutPFJet:extended: pt
+  thresholds:
+  - 50
+  - 100
+  - 200
+  xlabel: "Offline jet $p_T$ (GeV)"
+  ylabel: "Trigger Efficiency ($p_T > <threshold>$ GeV, 4.0 < |eta| < 5.0)"
+  binning:
+    min: 0
+    max: 300
+    step: 10
+
+R3HFOffRefJetFwd80_outerHF:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Offline AK4 PUPPI jets (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) > 4.0"
+      - "abs({eta}) < 5.0"
+  test_objects:
+    hltAK4Jet:extended: pt
+  l1_seed:
+    object: "L1Jet:extended"
+    threshold: 59.9
+    label: "L1_SingleJet60_FWD2p5"
+  thresholds:
+  - 80
+  xlabel: "Offline jet $p_T$ (GeV)"
+  ylabel: "Efficiency (PFJetFwd80 leg, 4.0 < |eta| < 5.0)"
+  binning:
+    min: 0
+    max: 300
+    step: 10
+
+R3HFOffRefJetFwd140_outerHF:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Offline AK4 PUPPI jets (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) > 4.0"
+      - "abs({eta}) < 5.0"
+  test_objects:
+    hltAK4Jet:extended: pt
+  l1_seed:
+    object: "L1Jet:extended"
+    threshold: 89.9
+    label: "L1_SingleJet90_FWD2p5"
+  thresholds:
+  - 140
+  xlabel: "Offline jet $p_T$ (GeV)"
+  ylabel: "Efficiency (PFJetFwd140 leg, 4.0 < |eta| < 5.0)"
+  binning:
+    min: 0
+    max: 300
+    step: 10
+
+R3HFOffRefJetFwd200_outerHF:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Offline AK4 PUPPI jets (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) > 4.0"
+      - "abs({eta}) < 5.0"
+  test_objects:
+    hltAK4Jet:extended: pt
+  l1_seed:
+    object: "L1Jet:extended"
+    threshold: 119.9
+    label: "L1_SingleJet120_FWD2p5"
+  thresholds:
+  - 200
+  xlabel: "Offline jet $p_T$ (GeV)"
+  ylabel: "Efficiency (PFJetFwd200 leg, 4.0 < |eta| < 5.0)"
+  binning:
+    min: 0
+    max: 300
+    step: 10
+
+R3HFJetMatching_HF:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenJet
+    x_arg: pt
+    label: Gen Jets
+    cuts:
+      object:
+      - "abs({eta}) > 3.0"
+      - "abs({eta}) < 5.0"
+  test_objects:
+    offJet:extended: pt
+    hltAK4Jet:extended: pt
+    hltScoutPFJet:extended: pt
+    L1Jet:extended: pt
+  xlabel: "Gen. jet $p_T$ (GeV)"
+  ylabel: "Matching Efficiency (3.0 < |eta| < 5.0)"
+  binning:
+    min: 0
+    max: 500
+    step: 10
+
+R3HFOffRefJetThresholds_HF:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Offline AK4 PUPPI jets (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) > 3.0"
+      - "abs({eta}) < 5.0"
+  test_objects:
+    L1Jet:extended: pt
+    hltAK4Jet:extended: pt
+    hltScoutPFJet:extended: pt
+  thresholds:
+  - 50
+  - 100
+  - 200
+  xlabel: "Offline jet $p_T$ (GeV)"
+  ylabel: "Trigger Efficiency ($p_T > <threshold>$ GeV, 3.0 < |eta| < 5.0)"
+  binning:
+    min: 0
+    max: 500
+    step: 10
+
+R3HFOffRefJetFwd80_HF:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Offline AK4 PUPPI jets (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) > 3.0"
+      - "abs({eta}) < 5.0"
+  test_objects:
+    hltAK4Jet:extended: pt
+  l1_seed:
+    object: "L1Jet:extended"
+    threshold: 59.9
+    label: "L1_SingleJet60_FWD2p5"
+  thresholds:
+  - 80
+  xlabel: "Offline jet $p_T$ (GeV)"
+  ylabel: "Efficiency (PFJetFwd80 leg, 3.0 < |eta| < 5.0)"
+  binning:
+    min: 0
+    max: 500
+    step: 10
+
+R3HFOffRefJetFwd140_HF:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Offline AK4 PUPPI jets (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) > 3.0"
+      - "abs({eta}) < 5.0"
+  test_objects:
+    hltAK4Jet:extended: pt
+  l1_seed:
+    object: "L1Jet:extended"
+    threshold: 89.9
+    label: "L1_SingleJet90_FWD2p5"
+  thresholds:
+  - 140
+  xlabel: "Offline jet $p_T$ (GeV)"
+  ylabel: "Efficiency (PFJetFwd140 leg, 3.0 < |eta| < 5.0)"
+  binning:
+    min: 0
+    max: 500
+    step: 10
+
+R3HFOffRefJetFwd200_HF:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Offline AK4 PUPPI jets (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) > 3.0"
+      - "abs({eta}) < 5.0"
+  test_objects:
+    hltAK4Jet:extended: pt
+  l1_seed:
+    object: "L1Jet:extended"
+    threshold: 119.9
+    label: "L1_SingleJet120_FWD2p5"
+  thresholds:
+  - 200
+  xlabel: "Offline jet $p_T$ (GeV)"
+  ylabel: "Efficiency (PFJetFwd200 leg, 3.0 < |eta| < 5.0)"
+  binning:
+    min: 0
+    max: 500
+    step: 10

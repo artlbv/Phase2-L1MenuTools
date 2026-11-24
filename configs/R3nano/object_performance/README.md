@@ -405,6 +405,42 @@ The menu tools apply no event weights.
 - So the effect of the negative weights is within the statistical errors, and the unweighted plots are fine for
   these samples.
 
+## Jets at the HE–HF transition (side study)
+
+Run-3 version of the Phase-2 L1-jet / HGCAL–HF study
+([Phase-2 page](https://alobanov.web.cern.ch/L1T/Phase2/menu/Validation/MenuTools_AR26/V50nano_170pre6HLTv2offFull/hf_l1jets.html)).
+Page: <https://alobanov.web.cern.ch/L1T/Phase2/menu/Validation/MenuTools_AR26/R3nano_2026HLTv5/hf_l1jets_run3.html>.
+
+- **No L1 jet hole in HF.** Matching of ttbar gen jets (ΔR < 0.35) to L1 jets at gen pT 100–300 / 50–100 GeV: 0.980 / 0.909
+  at 3.0–3.2, 0.990 / 0.961 at 3.2–3.5, 0.987 / 0.948 in 3–4, 1.000 / 0.990 in 4–5 (offline no ID, HLT, scouting
+  0.96–1.00). Phase 2: 0.1–0.3 at 3.1–3.4 (100–300 GeV).
+- The Run-3 L1 weak spot is 2.6–3.0 at low pT: median L1 response 0.78 at 2.8–3.0, matching of 50–100 GeV gen jets
+  0.65–0.69 at 2.65–2.95 (0.722 for 2.5–3.0).
+- Turn-ons vs tight-ID offline jets, L1 pT > 50 / 100 / 200: 50% at 52 / 104 / 191 GeV, plateau 0.996 / 0.999 / 1.000 in
+  3–4 (Phase 2 at 100 / 200: 0.88 / 0.63 seeded cone, 0.76 / 0.33 calo); 2026 seeds L1_SingleJet60/90/120_FWD2p5 and the
+  HLT_PFJetFwd80/140/200 PF leg turn on at the threshold with plateau ≈ 1.
+- In HF all levels use the HF PF candidates (offline HF-hadron fraction 1.00, no charged energy); HLT raw (= scouting)
+  response 1.05–1.25, HLT corrected ≈ 1.0, offline raw 0.85–0.97, L1 0.91–1.05.
+- `L1Jet_rawEt` / `puEt` (and seedEt, puDonutEt, towerIEta / IPhi) are 0 for every jet (uGT-unpacked L1 jets), and the nano has
+  no trigger primitives: the Phase-2 "L1 inputs" check cannot be done.
+- The offline tight ID loses jets at 2.9–3.1 (matching down to 0.74 / 0.65 at 2.95–3.0 for gen pT 100–300 / 50–100,
+  0.98 / 0.88 without ID).
+
+The HF fractions are not in the cache, so per-gen-jet records are read from the nano (same files and order as the cache,
+(run, lumi, event) checked for all 1,032,903 events) into `$MENU_TOOLS_CACHE/R3nano_2026HLTv5/hfjets/`:
+
+```bash
+condor_submit scripts/run3/hf_jets_run3.sub                                     # 28 jobs, ~1.5 min each
+python3 scripts/run3/hf_jets_extract_run3.py --merge
+python3 scripts/run3/jet_hf_transition_run3.py                                  # eta scan, composition, event-level bits
+condor_submit scripts/run3/plots_run3.sub joblist=scripts/run3/hf_jets_plots_jobs.txt   # r3_hf_jets.yaml, ~12 min
+rsync -a outputs/R3nano_2026HLTv5 /eos/user/a/alobanov/www/L1T/Phase2/menu/Validation/MenuTools_AR26/
+python3 scripts/run3/make_hf_jets_page_run3.py
+```
+
+`r3_hf_jets.yaml`: matching to gen jets and turn-ons vs offline (thresholds 50 / 100 / 200) in 2.5–3.0, 3–4, 4–5 and 3–5, and
+the PFJetFwd80 / 140 / 200 legs with their L1 seeds (`l1_seed`; calo pre-filter not emulated).
+
 ## Caveats
 
 - **TrigObj comes from the original Winter25 HLT** (see the inventory above). TrigObj objects are path-filter
