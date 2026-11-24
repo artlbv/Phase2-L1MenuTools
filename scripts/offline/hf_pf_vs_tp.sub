@@ -1,0 +1,13 @@
+## L1 HF TPs vs HLT PF (rechits) around gen jets in HF (scripts/offline/hf_pf_vs_tp.py) on all 300 v2 ttbar nano files.
+## From the checkout (EOS submit pool):  condor_submit scripts/offline/hf_pf_vs_tp.sub
+checkout       = $ENV(PWD)
+universe       = vanilla
+executable     = $(checkout)/scripts/offline/offline_job.sh
+arguments      = $(checkout) python3 scripts/offline/hf_pf_vs_tp.py --files 300
+output         = $(checkout)/condor_logs/hf_pf_vs_tp.out
+error          = $(checkout)/condor_logs/hf_pf_vs_tp.err
+log            = $(checkout)/condor_logs/hf_pf_vs_tp.log
+request_cpus   = 1
+request_memory = 8000
++JobFlavour    = "workday"
+queue

@@ -14,6 +14,16 @@ the stored MINIAOD content (IDs, taggers, JECs of the Spring24 production).
   object of `V50nano_170pre6HLTv2/DYLL_M50` (Gen, L1, HLT, bits) sliced to the same events, aligned
   row by row (joined on run, lumi, event; 50,000 / 50,000 found).
 
+Full statistics: cache version `V50nano_170pre6HLTv2offFull` with all existing offline outputs: DY 879,000 events
+(880 of 989 files; 109 files failed twice with xrootd open timeouts and were dropped, 1,000 events have no v2
+counterpart), ttbar 300,000 events (all 300 files). Built on condor (hackathon repo
+`production/p2nano_v2/offline_test/cache_full.sub`, `OFFCACHE_VER=V50nano_170pre6HLTv2offFull`), plots on condor with
+`condor_submit scripts/offline/plots_full.sub` (one job per config, `--version V50nano_170pre6HLTv2offFull`). Page:
+https://alobanov.web.cern.ch/L1T/Phase2/menu/Validation/MenuTools_AR26/V50nano_170pre6HLTv2offFull/index_offline.html
+(test cache: `.../V50nano_170pre6HLTv2off/index_offline.html`). The numbers below are from the test cache; the full
+statistics agree within the test's statistical errors (e.g. PV fractions within 0.002; tight muon barrel matching
+0.944 -> 0.934, offline DeepTau Medium barrel 0.33 -> 0.40, endcap 0.07 -> 0.06).
+
 Collections and caveats: `configs/V50nano/objects/offline.yaml` (`offMuon`, `offElectron` (barrel),
 `offElectronHGC`, `offPhoton`, `offPhotonHGC`, `offTau` (DeepTau 2026v2p5), `offAK4PuppiJet`,
 `offAK8PuppiJet`, `offPuppiMET`, `offPV`).
@@ -96,6 +106,30 @@ Matching to gen jets (dR < 0.3-0.35; offline AK4 PUPPI with the MINIAOD JECs, HL
 
 - The offline jets start at pT 15 GeV (table cut) and reach 50% at gen pT ~25 GeV (35 in HF).
 - L1 forward jets (`L1puppiExtJetSC4`) are inefficient in HF (0.87 even above 200 GeV) and turn on late in 2.4-3.0.
+- HF split (full statistics, `OfflineJetMatching_innerHF` / `_veryForward`, `OfflineRefJetTrigger_innerHF` /
+  `_veryForward`): the L1 HF losses are in 3 < |eta| < 4. Matching at gen pT 100-200 / 200-400 GeV there: offline
+  0.99 / 1.00, HLT 0.99 / 1.00, L1 extended SC4 0.70 / 0.86, L1 calo 0.60 / 0.71; against offline jets the L1 turn-on
+  at 100 GeV reaches only 0.88 (SC4) and 0.76 (calo) above 200 GeV, at 200 GeV 0.63 and 0.33 (HLT 0.99-1.00). In
+  4 < |eta| < 5 all L1 jets are fully efficient above 100 GeV (matching 1.00; 0.25-0.44 at 20-50 GeV) and turn on as
+  fast as HLT at 50 / 100 GeV; there are no offline jets above 200 GeV there (no turn-on for the 200 GeV threshold).
+- Why L1 is worse in 3 < |eta| < 4: an L1 jet hole at |eta| ~ 3.1-3.4, not tracking. Jets with pT > 30 per 0.1 in
+  |eta| (ttbar 300k), 3.0-3.1 / 3.1-3.2 / 3.2-3.3 / 3.3-3.4 / 3.4-3.5: gen 9,113 / 7,686 / 6,815 / 5,816 / 4,870;
+  L1 SC4 1,318 / 84 / 126 / 79 / 269; L1 calo 684 / 0 / 34 / 0 / 704 (calo-jet eta is quantised to tower positions).
+  Matching (gen pT 100-300, dR < 0.35) per bin 3.0-3.4: L1 SC4 0.84 / 0.26 / 0.25 / 0.74, L1 calo 0.63 / 0.19 / 0.26 /
+  0.73, HLT 0.97-1.00; above 3.4 L1 is 0.98-1.00 like HLT. So the HGCAL-HF transition in the L1 emulation produces
+  (almost) no jets at 3.1-3.4 (not investigated further: trigger-primitive / PF-region boundaries).
+  Tracking does matter for offline / HLT: the Phase-2 tracker reaches |eta| = 4 (L1 tracks only 2.4), and beyond it
+  the offline / HLT PUPPI jets lose response (gen pT 100-300: offline 0.85 -> 0.56, HLT 1.08 -> 0.86 from 3.5-4 to
+  4-5) and low-pT efficiency (offline matching at 20-50 GeV 0.68 in 3-4, 0.53 in 4-5), while L1 (calo only in all of
+  HF) is unchanged.
+- Offline / HLT jets in the hole are track-driven (gen pT 100-300, matched jets, medians; |eta| 2.6-3.0 / 3.1-3.25 /
+  3.25-3.4 / 3.4-3.7 / 4.0-4.5): charged energy fraction offline 0.39 / 0.85 / 0.89 / 0.65 / 0.00, HLT 0.19 / 0.60 /
+  0.80 / 0.72 / 0.20; neutral multiplicity offline 9.1 / 2.7 / 1.6 / 2.1 / 1.8. The calorimeter part collapses at
+  3.1-3.4 (raw offline response 1.04 / 0.70 / 0.63 / 0.80 / 0.48), consistent with the dead material in front of the
+  calorimeters at |eta| ~ 3-3.5 in the current HGCAL geometry; the tracks (to |eta| = 4) keep the jets found and the
+  HLT JEC largely restores the scale (corrected response 1.49 / 1.12 / 0.88 / 1.09 / 0.86; offline MINIAOD JECs 1.24 /
+  0.80 / 0.70 / 0.87 / 0.56). L1 is calorimeter-only there (L1 tracks to 2.4) and apparently uncorrected for the loss:
+  the few matched L1 jets have response 0.38-0.83 (SC4) at 3.1-3.4, against 1.0-1.16 above 3.4.
 - Turn-ons against the leading offline jet in the region, thresholds 50 / 100 / 200 GeV on the L1 (online, unscaled)
   and HLT (corrected) jet pT: 50% at an offline pT of 45 / 95 / 175-185 GeV in the barrel for both levels; in the endcap
   HLT 65 / 135 / 235, L1 75 / 155 / 305; in 2.4-3.0 HLT 45 / 85 / 195, L1 95 / 175 / 305 GeV.

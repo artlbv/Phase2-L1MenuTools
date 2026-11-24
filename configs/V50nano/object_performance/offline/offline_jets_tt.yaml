@@ -100,6 +100,56 @@ OfflineJetMatching_forwardHF:
     max: 500
     step: 10
 
+# outer HF only (4 < |eta| < 5): the HF region where the L1 calo / PUPPI jets lose most efficiency
+OfflineJetMatching_veryForward:
+  sample: TT
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenJet
+    x_arg: pt
+    label: Gen Jets
+    cuts:
+      object:
+        - abs({eta}) > 4.0
+        - abs({eta}) < 5.0
+  test_objects:
+    offAK4PuppiJet:extended: pt
+    hltAK4PuppiJetCorr:extended: pt
+    L1puppiExtJetSC4:default: pt
+    L1caloJet:default: pt
+  xlabel: Gen. $p_T$ (GeV)
+  ylabel: Matching Efficiency (4.0 < |eta| < 5.0)
+  binning:
+    min: 0
+    max: 200
+    step: 10
+
+# inner HF (3 < |eta| < 4)
+OfflineJetMatching_innerHF:
+  sample: TT
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenJet
+    x_arg: pt
+    label: Gen Jets
+    cuts:
+      object:
+        - abs({eta}) > 3.0
+        - abs({eta}) < 4.0
+  test_objects:
+    offAK4PuppiJet:extended: pt
+    hltAK4PuppiJetCorr:extended: pt
+    L1puppiExtJetSC4:default: pt
+    L1caloJet:default: pt
+  xlabel: Gen. $p_T$ (GeV)
+  ylabel: Matching Efficiency (3.0 < |eta| < 4.0)
+  binning:
+    min: 0
+    max: 400
+    step: 10
+
 OfflineRefJetTrigger_barrel:
   sample: TT
   version: V50nano
@@ -193,4 +243,53 @@ OfflineRefJetTrigger_forwardHF:
   binning:
     min: 0
     max: 500
+    step: 10
+
+# HF split: inner (3-4) and outer (4-5)
+OfflineRefJetTrigger_innerHF:
+  sample: TT
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: offAK4PuppiJet
+    x_arg: pt
+    label: Offline AK4 PUPPI Jets
+    cuts:
+      object:
+        - abs({eta}) > 3.0
+        - abs({eta}) < 4.0
+  test_objects:
+    hltAK4PuppiJetCorr:extended: pt
+    L1puppiExtJetSC4:default: pt
+    L1caloJet:default: pt
+  thresholds: [50, 100, 200]
+  xlabel: Offline jet $p_T$ (GeV)
+  ylabel: Trigger Efficiency ($p_T > <threshold>$ GeV, 3.0 < |eta| < 4.0)
+  binning:
+    min: 0
+    max: 400
+    step: 10
+
+OfflineRefJetTrigger_veryForward:
+  sample: TT
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: offAK4PuppiJet
+    x_arg: pt
+    label: Offline AK4 PUPPI Jets
+    cuts:
+      object:
+        - abs({eta}) > 4.0
+        - abs({eta}) < 5.0
+  test_objects:
+    hltAK4PuppiJetCorr:extended: pt
+    L1puppiExtJetSC4:default: pt
+    L1caloJet:default: pt
+  thresholds: [50, 100, 200]
+  xlabel: Offline jet $p_T$ (GeV)
+  ylabel: Trigger Efficiency ($p_T > <threshold>$ GeV, 4.0 < |eta| < 5.0)
+  binning:
+    min: 0
+    max: 300
     step: 10

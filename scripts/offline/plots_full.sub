@@ -1,0 +1,26 @@
+## Phase-2 offline-vs-L1-vs-HLT plots on the full-statistics cache V50nano_170pre6HLTv2offFull (DY 879k, ttbar 300k events),
+## one job per config. From the checkout (EOS submit pool):  condor_submit scripts/offline/plots_full.sub
+checkout       = $ENV(PWD)
+ver            = V50nano_170pre6HLTv2offFull
+cfg            = configs/V50nano/object_performance/offline
+universe       = vanilla
+executable     = $(checkout)/scripts/offline/offline_job.sh
+arguments      = $(checkout) $(cmd)
+output         = $(checkout)/condor_logs/plots_full_$(tag).out
+error          = $(checkout)/condor_logs/plots_full_$(tag).err
+log            = $(checkout)/condor_logs/plots_full.log
+request_cpus   = 1
+request_memory = 32000
++JobFlavour    = "workday"
+queue tag, cmd from (
+  matching,   object_performance $(cfg)/offline_matching.yaml --version $(ver)
+  photons,    object_performance $(cfg)/offline_photons.yaml --version $(ver)
+  eta,        object_performance $(cfg)/offline_eta.yaml --version $(ver)
+  reftrigger, object_performance $(cfg)/offline_ref_trigger.yaml --version $(ver)
+  refeta,     object_performance $(cfg)/offline_ref_eta.yaml --version $(ver)
+  jets,       object_performance $(cfg)/offline_jets_tt.yaml --version $(ver)
+  sums,       object_performance $(cfg)/offline_sums_tt.yaml --version $(ver)
+  resolution, object_performance $(cfg)/offline_resolution.yaml --version $(ver)
+  purity,     object_performance $(cfg)/offline_purity.yaml --version $(ver)
+  pv,         python3 scripts/offline/pv_performance.py --version $(ver) --sample DYLL_M50
+)
