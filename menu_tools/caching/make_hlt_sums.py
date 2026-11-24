@@ -20,6 +20,10 @@ objects config `hltPFPuppiHT:default`: corrected jets pT > 30, |eta| < 5, E_T su
 the HT here is kept for comparison and MHT (no corrected MHT in the nano) is taken from
 here. hltPFPuppiMET (type-1 PUPPI sumEt) is not cached.
 
+Other jet collections with --src / --target, e.g. the offline jets (customiseP2NanoOffline, JEC-corrected):
+    python3 menu_tools/caching/make_hlt_sums.py --version V50nano_170pre6HLTv2off --sample TT \\
+        --src offAK4PuppiJet --target offPuppiJetSums
+
 Usage (after caching hltAK4PuppiJet, and after merge_chunks.py for chunked samples):
     python3 menu_tools/caching/make_hlt_sums.py --version V50nano_170pre6HLT \\
         --sample MinBias
@@ -37,10 +41,10 @@ SRC = "hltAK4PuppiJet"
 TARGET = "hltPuppiJetSums"
 
 
-def make_sums(jets, pt_min=30.0, abs_eta_max=2.4):
-    pt = jets[f"{SRC}_pt"]
-    eta = jets[f"{SRC}_eta"]
-    phi = jets[f"{SRC}_phi"]
+def make_sums(jets, pt_min=30.0, abs_eta_max=2.4, src=SRC, target=TARGET):
+    pt = jets[f"{src}_pt"]
+    eta = jets[f"{src}_eta"]
+    phi = jets[f"{src}_phi"]
     sel = (pt > pt_min) & (abs(eta) < abs_eta_max)
     pt, phi = pt[sel], phi[sel]
     ht = ak.to_numpy(ak.sum(pt, axis=-1)).astype(np.float32)
@@ -56,9 +60,9 @@ def make_sums(jets, pt_min=30.0, abs_eta_max=2.4):
     return ak.unflatten(
         ak.zip(
             {
-                f"{TARGET}_pt": flat_pt,
-                f"{TARGET}_phi": flat_phi,
-                f"{TARGET}_sumType": flat_type,
+                f"{target}_pt": flat_pt,
+                f"{target}_phi": flat_phi,
+                f"{target}_sumType": flat_type,
             }
         ),
         counts,
@@ -72,19 +76,21 @@ def main():
     parser.add_argument("--jet-pt", type=float, default=30.0)
     parser.add_argument("--jet-eta", type=float, default=2.4)
     parser.add_argument("--overwrite", action="store_true")
+    parser.add_argument("--src", default=SRC, help="jet collection (default %(default)s)")
+    parser.add_argument("--target", default=TARGET, help="output object name (default %(default)s)")
     args = parser.parse_args()
 
     pattern = os.path.join(
         constants.CACHE_DIR, args.version, f"{args.version}_{args.sample}_%s.parquet"
     )
-    target = pattern % TARGET
+    target = pattern % args.target
     if os.path.exists(target) and not args.overwrite:
         print(f"{target} exists, skipping")
         return
     jets = ak.from_parquet(
-        pattern % SRC, columns=[f"{SRC}_pt", f"{SRC}_eta", f"{SRC}_phi"]
+        pattern % args.src, columns=[f"{args.src}_pt", f"{args.src}_eta", f"{args.src}_phi"]
     )
-    sums = make_sums(jets, args.jet_pt, args.jet_eta)
+    sums = make_sums(jets, args.jet_pt, args.jet_eta, args.src, args.target)
     ak.to_parquet(sums, target + ".tmp")
     os.replace(target + ".tmp", target)
     print(f"Wrote {target}: {len(sums)} events")

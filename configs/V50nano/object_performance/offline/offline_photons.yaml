@@ -1,0 +1,86 @@
+# Offline photons (slimmedPhotons barrel, slimmedPhotonsHGC endcap; no ID) next to the HLT and L1 photons, DY:
+#   object_performance <this file> --version V50nano_170pre6HLTv2off
+# No prompt-photon sample with the offline tables: DY gen electrons are the reference (photon proxy), as in
+# ../hlt_photon_matching.yaml. The offline photon collections keep the electrons (no pixel-seed / electron veto
+# applied in the table), hltPhoton holds only the e/gamma candidates WITHOUT a GSF track (hltElectron is drawn for
+# comparison). So this measures the e/gamma cluster reconstruction, not the photon ID.
+
+OfflinePhotonMatching_barrel:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenPart
+    x_arg: pt
+    label: Gen Electrons (photon proxy)
+    cuts:
+      event:
+      - (({statusFlags}>>7)&1) == 1
+      - abs({pdgId}) == 11
+      object:
+      - abs({eta}) < 1.479
+  test_objects:
+    offPhoton:default: pt
+    hltPhoton:default: pt
+    hltElectron:default: pt
+    L1tkPhoton:NoIso: pt
+    L1EG:default: pt
+  xlabel: Gen. $p_T$ (GeV)
+  ylabel: Matching Efficiency (barrel)
+  binning:
+    min: 0
+    max: 100
+    step: 3
+OfflinePhotonMatching_endcap:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenPart
+    x_arg: pt
+    label: Gen Electrons (photon proxy)
+    cuts:
+      event:
+      - (({statusFlags}>>7)&1) == 1
+      - abs({pdgId}) == 11
+      object:
+      - abs({eta}) > 1.479
+      - abs({eta}) < 2.4
+  test_objects:
+    offPhotonHGC:default: pt
+    hltPhoton:default: pt
+    hltElectron:default: pt
+    L1tkPhoton:NoIso: pt
+    L1EG:default: pt
+  xlabel: Gen. $p_T$ (GeV)
+  ylabel: Matching Efficiency (endcap)
+  binning:
+    min: 0
+    max: 100
+    step: 3
+OfflinePhotonMatching_forward:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenPart
+    x_arg: pt
+    label: Gen Electrons (photon proxy)
+    cuts:
+      event:
+      - (({statusFlags}>>7)&1) == 1
+      - abs({pdgId}) == 11
+      object:
+      - abs({eta}) > 2.4
+      - abs({eta}) < 3.0
+  test_objects:
+    offPhotonHGC:default: pt
+    hltPhoton:default: pt
+    hltElectron:default: pt
+    L1EG:extended: pt
+  xlabel: Gen. $p_T$ (GeV)
+  ylabel: Matching Efficiency (forward)
+  binning:
+    min: 0
+    max: 100
+    step: 3

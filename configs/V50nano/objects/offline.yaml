@@ -1,0 +1,214 @@
+# Offline (MINIAOD) objects: nano off* collections of L1TMLHackathon customiseP2NanoOffline
+# (Spring24 MINIAOD, 140X_mcRun4_realistic_v4; IDs, taggers and JECs as stored there).
+# Test sample: cache V50nano_170pre6HLTv2off, DYLL_M50 = 50k events of the v2 DY with every v2 object
+# (Gen, L1, HLT) aligned row by row.
+#
+# Cut strings: "{field}" is a branch of the collection (without the "<collection>_" prefix).
+# Caveats:
+#  - offElectron / offPhoton are barrel only (slimmedElectrons / slimmedPhotons); the endcap is
+#    offElectronHGC / offPhotonHGC (HGCAL), with no ID stored, only the hgc*ID shower variables. A few
+#    HGCAL electrons have a track eta in the barrel: the HGCAL ids select on the supercluster eta.
+#  - offElectron cutBased is the Run-3 Winter22 cut-based ID (0 fail .. 4 tight), not tuned for PU 200
+#    (loose: 0.88 of the DY electrons with gen pT 40-60 GeV, against 0.97 without ID).
+#  - In HGCAL the MINIAOD has no H/E and no PF / PF-cluster isolation (0 for every object).
+#  - offTau DeepTau 2026v2p5 is the Phase-2 training; id* = number of WPs passed
+#    (VSjet / VSe: 1 VVVLoose .. 5 Medium .. 8 VVTight; VSmu: 1 VLoose .. 4 Tight).
+
+
+offMuon:
+  label: "Muon"
+  match_dR: 0.1
+  eta_ranges:
+    inclusive: [0, 7]
+    barrel: [0, 0.83]
+    overlap: [0.83, 1.24]
+    endcap: [1.24, 2.4]
+  ids:
+    default:
+      label: "Muon (no ID)"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.4"
+    medium:
+      label: "Muon, medium ID"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.4"
+          - "{mediumId}"
+    tight:
+      label: "Muon, tight ID"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.4"
+          - "{tightId}"
+    tightIso:
+      label: "Muon, tight ID, PF iso < 0.15"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.4"
+          - "{tightId}"
+          - "{pfRelIso04_all} < 0.15"
+
+
+offElectron:
+  label: "Electron (barrel)"
+  match_dR: 0.1
+  eta_ranges:
+    inclusive: [0, 7]
+    barrel: [0, 1.479]
+  ids:
+    default:
+      label: "Electron (barrel, no ID)"
+      cuts:
+        inclusive:
+          - "abs({scEta}) < 1.479"
+    loose:
+      label: "Electron (barrel), Run-3 cut-based loose"
+      cuts:
+        inclusive:
+          - "abs({scEta}) < 1.479"
+          - "{cutBased} >= 2"
+    tight:
+      label: "Electron (barrel), Run-3 cut-based tight"
+      cuts:
+        inclusive:
+          - "abs({scEta}) < 1.479"
+          - "{cutBased} >= 4"
+
+
+offElectronHGC:
+  label: "Electron (HGCAL)"
+  match_dR: 0.1
+  eta_ranges:
+    inclusive: [0, 7]
+    endcap: [1.479, 2.4]
+    forward: [2.4, 3.0]
+  ids:
+    default:
+      label: "Electron (HGCAL, no ID)"
+      cuts:
+        inclusive:
+          - "abs({scEta}) > 1.479"
+          - "abs({scEta}) < 3.0"
+
+
+offPhoton:
+  label: "Photon (barrel)"
+  match_dR: 0.1
+  eta_ranges:
+    inclusive: [0, 7]
+    barrel: [0, 1.479]
+  ids:
+    default:
+      label: "Photon (barrel, no ID)"
+      cuts:
+        inclusive:
+          - "abs({scEta}) < 1.479"
+
+
+offPhotonHGC:
+  label: "Photon (HGCAL)"
+  match_dR: 0.1
+  eta_ranges:
+    inclusive: [0, 7]
+    endcap: [1.479, 2.4]
+    forward: [2.4, 3.0]
+  ids:
+    default:
+      label: "Photon (HGCAL, no ID)"
+      cuts:
+        inclusive:
+          - "abs({scEta}) > 1.479"
+          - "abs({scEta}) < 3.0"
+
+
+offTau:
+  label: "HPS Tau"
+  match_dR: 0.3
+  eta_ranges:
+    inclusive: [0, 7]
+    barrel: [0, 1.5]
+    endcap: [1.5, 2.4]
+  ids:
+    # slimmedTaus with pt > 18 and decayModeFindingNewDMs (table cut).
+    default:
+      label: "HPS Tau, |eta| < 2.3"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.3"
+    MediumDeepTau:
+      label: "HPS Tau, DeepTau 2026 Medium vs jet"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.3"
+          - "{idDeepTau2026v2p5VSjet} >= 5"
+          - "{idDeepTau2026v2p5VSe} >= 2"
+          - "{idDeepTau2026v2p5VSmu} >= 1"
+
+
+offAK4PuppiJet:
+  label: "AK4 PUPPI Jet"
+  match_dR: 0.3
+  eta_ranges:
+    inclusive: [0, 7]
+    barrel: [0, 1.5]
+    endcap: [1.5, 2.4]
+    forwardHGC: [2.4, 3]
+    forwardHF: [3, 5]
+  ids:
+    # slimmedJetsPuppi with the MINIAOD JECs (L2L3), pt > 15. No jet ID (energy fractions are stored).
+    default:
+      label: "AK4 PUPPI Jet, |eta| < 2.4"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.4"
+    extended:
+      label: "AK4 PUPPI Jet, |eta| < 5"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 5"
+
+
+offAK8PuppiJet:
+  label: "AK8 PUPPI Jet"
+  match_dR: 0.35
+  eta_ranges:
+    inclusive: [0, 7]
+    barrel: [0, 1.5]
+    endcap: [1.5, 2.4]
+  ids:
+    # slimmedJetsAK8, pt > 100.
+    default:
+      label: "AK8 PUPPI Jet, |eta| < 2.4"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.4"
+
+
+# HT / MHT from offAK4PuppiJet (MINIAOD JECs) with pt > 30 and |eta| < 2.4, in the L1puppiJetSC4sums layout,
+# built by menu_tools/caching/make_hlt_sums.py --src offAK4PuppiJet --target offPuppiJetSums (no jet ID).
+offPuppiJetSums:
+  label: "PUPPI jets"
+  ids:
+    HT:
+      label: "PUPPI HT (AK4, pT > 30, |eta| < 2.4)"
+      cuts:
+        inclusive:
+          - "{sumType} == 0"
+    MHT:
+      label: "PUPPI MHT (AK4, pT > 30, |eta| < 2.4)"
+      cuts:
+        inclusive:
+          - "{sumType} == 1"
+
+
+offPuppiMET:
+  label: "PUPPI MET (type-1)"
+  ids:
+    default: {}
+
+
+offPV:
+  label: "Primary Vertex (leading)"
+  ids:
+    default: {}

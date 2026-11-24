@@ -12,7 +12,7 @@ from menu_tools.utils.objects import (
     CUT_FIELD_RE,
     Object,
     is_hlt_object,
-    is_trigger_object,
+    is_nano_object,
 )
 
 
@@ -67,9 +67,9 @@ class ArrayLoader:
         array = ak.from_parquet(fname)
         array_dict = {self._transform_key(key, obj): array[key] for key in array.fields}
         # Reference objects of trafo plots (HT/MHT from gen jets) are kept unzipped;
-        # trigger objects (L1* and hlt*) are zipped into records.
+        # nano objects (L1*, hlt*, off*) are zipped into records.
         if self.cfg_plot.reference_trafo and not (
-            obj.startswith("L1") or is_hlt_object(obj)
+            obj.startswith("L1") or is_nano_object(obj)
         ):
             array = ak.Array(array_dict)
         else:
@@ -154,9 +154,9 @@ class TurnOnCollection:
 
         for obj_key, x_arg in test_objects.items():
             obj = Object(obj_key, obj_version)
-            # Nano trigger objects (L1*, hlt*) keep the field name as configured;
+            # Nano objects (L1*, hlt*, off*) keep the field name as configured;
             # the lower-casing is for old menu-ntuple objects.
-            if is_trigger_object(obj_key):
+            if is_nano_object(obj_key):
                 obj_args.append((obj, x_arg))
             else:
                 obj_args.append((obj, x_arg.lower()))

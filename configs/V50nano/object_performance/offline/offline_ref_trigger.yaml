@@ -1,0 +1,166 @@
+# L1 and HLT turn-ons against OFFLINE objects (instead of gen): reference = leading offline object
+# passing the ID, test = L1 / HLT objects matched to it, efficiency vs offline pT.
+# Sample: 50k DY events with the offline tables (cache V50nano_170pre6HLTv2off, DYLL_M50):
+#   object_performance <this file> --version V50nano_170pre6HLTv2off
+# Objects: configs/V50nano/objects/offline.yaml (off*), hlt.yaml, muons.yaml, electrons.yaml, taus.yaml.
+# HLT ParT taus (hltAK4PuppiJetParT, MediumParT = HLT path WP, ParT1kHz): AK4 PUPPI jets with |eta| < 2.1, UNcorrected
+# jet pT (as cut by HLT_DoubleMediumPFPuppiParTTauh30_eta2p1), computed for every jet (no L1 requirement).
+
+OfflineRefMuonTrigger_barrel:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: offMuon
+    x_arg: pt
+    label: Offline Muons (tight ID)
+    cuts:
+      object:
+        - '{tightId}'
+        - abs({eta}) < 0.83
+  test_objects:
+    L1gmtTkMuon:default:barrel: pt
+    hltMuon:default:barrel: pt
+  thresholds:
+    - 24
+  xlabel: Offline muon $p_T$ (GeV)
+  ylabel: Trigger Efficiency (barrel, $p_T > <threshold>$ GeV)
+  binning:
+    min: 0
+    max: 80
+    step: 2
+
+
+OfflineRefMuonTrigger_overlap:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: offMuon
+    x_arg: pt
+    label: Offline Muons (tight ID)
+    cuts:
+      object:
+        - '{tightId}'
+        - abs({eta}) > 0.83
+        - abs({eta}) < 1.24
+  test_objects:
+    L1gmtTkMuon:default:overlap: pt
+    hltMuon:default:overlap: pt
+  thresholds:
+    - 24
+  xlabel: Offline muon $p_T$ (GeV)
+  ylabel: Trigger Efficiency (overlap, $p_T > <threshold>$ GeV)
+  binning:
+    min: 0
+    max: 80
+    step: 2
+
+
+OfflineRefMuonTrigger_endcap:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: offMuon
+    x_arg: pt
+    label: Offline Muons (tight ID)
+    cuts:
+      object:
+        - '{tightId}'
+        - abs({eta}) > 1.24
+        - abs({eta}) < 2.4
+  test_objects:
+    L1gmtTkMuon:default:endcap: pt
+    hltMuon:default:endcap: pt
+  thresholds:
+    - 24
+  xlabel: Offline muon $p_T$ (GeV)
+  ylabel: Trigger Efficiency (endcap, $p_T > <threshold>$ GeV)
+  binning:
+    min: 0
+    max: 80
+    step: 2
+
+
+OfflineRefElectronTrigger_barrel:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: offElectron
+    x_arg: pt
+    label: Offline Electrons (barrel, no ID)
+    cuts:
+      object:
+        - abs({scEta}) < 1.479
+  test_objects:
+    L1tkElectron:NoIso:barrel: pt
+    L1tkElectron:Iso:barrel: pt
+    hltElectron:default:barrel: pt
+    hltElectron:WPTight:barrel: pt
+  thresholds:
+    - 32
+  xlabel: Offline electron $p_T$ (GeV)
+  ylabel: Trigger Efficiency (barrel, $p_T > <threshold>$ GeV)
+  binning:
+    min: 0
+    max: 80
+    step: 2
+
+
+OfflineRefElectronTrigger_endcap:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: offElectronHGC
+    x_arg: pt
+    label: Offline Electrons (HGCAL, no ID)
+    cuts:
+      object:
+        - abs({scEta}) > 1.479
+        - abs({scEta}) < 2.4
+  test_objects:
+    L1tkElectron:NoIso:endcap: pt
+    L1tkElectron:Iso:endcap: pt
+    hltElectron:default:endcap: pt
+    hltElectron:WPTight:endcap: pt
+  thresholds:
+    - 32
+  xlabel: Offline electron $p_T$ (GeV)
+  ylabel: Trigger Efficiency (endcap, $p_T > <threshold>$ GeV)
+  binning:
+    min: 0
+    max: 80
+    step: 2
+
+
+OfflineRefTauTrigger:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: offTau
+    x_arg: pt
+    label: Offline Taus (DeepTau 2026 Medium)
+    cuts:
+      object:
+        - abs({eta}) < 2.1
+        - '{idDeepTau2026v2p5VSjet} >= 5'
+        - '{idDeepTau2026v2p5VSe} >= 2'
+        - '{idDeepTau2026v2p5VSmu} >= 1'
+  test_objects:
+    L1nnPuppiTau:default: pt
+    hltHpsPFTau:MediumDeepTau: pt
+    hltAK4PuppiJetParT:MediumParT: pt
+    hltAK4PuppiJetParT:ParT1kHz: pt
+  thresholds:
+    - 30
+    - 35
+  xlabel: Offline tau $p_T$ (GeV)
+  ylabel: Trigger Efficiency ($p_T > <threshold>$ GeV)
+  binning:
+    min: 0
+    max: 100
+    step: 4

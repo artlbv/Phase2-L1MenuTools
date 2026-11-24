@@ -1,0 +1,170 @@
+# Purity and fake rates of the offline objects next to L1 and HLT (`purity:` block, see
+# docs/object-performance.md#purity-fake-rate-and-multiplicity), as ../hlt_*_purity.yaml:
+#   object_performance <this file> --version V50nano_170pre6HLTv2off
+# Leptons and taus: DY (DYLL_M50); jets: inclusive ttbar (TT). No minimum-bias multiplicity (no offline tables in
+# minimum bias). Offline tables: muons pT > 3, |eta| < 3; e/gamma as stored; taus pT > 18 with decayModeFindingNewDMs;
+# AK4 jets pT > 15 (MINIAOD JECs). hltMuon is stored only in events with an L1 tkMuon, hltHpsPFTau only if an L1 tau
+# seed fired: missing HLT objects count as absent. Leptonic tau decays and jets count as fakes for taus; fake jets are
+# jets without a gen jet (pT > 10 GeV, hard scatter only) within match_dR (pileup jets).
+
+OfflineMuonsPurity:
+  sample: DYLL_M50
+  version: V50nano
+  test_objects:
+    offMuon:default: "pt"
+    offMuon:tight: "pt"
+    hltMuon:default: "pt"
+    L1gmtTkMuon:default: "pt"
+  purity:
+    mode: purity
+    reference_gen: &gen_mu
+      object: GenPart
+      label: "prompt gen $\\mu$"
+      cuts:
+        - "abs({pdgId}) == 13"
+        - "(({statusFlags}>>13)&1) == 1"
+        - "((({statusFlags}>>0)&1) == 1) | ((({statusFlags}>>3)&1) == 1)"
+    vs:
+      pt: {edges: [0, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 70, 100]}
+      eta: {min: -2.4, max: 2.4, step: 0.2}
+      pu: &pu_bins {edges: [140, 170, 185, 195, 205, 215, 230, 260]}
+    thresholds: [5, 24]
+
+OfflineMuonsFakeRate:
+  sample: DYLL_M50
+  version: V50nano
+  test_objects:
+    offMuon:default: "pt"
+    offMuon:tight: "pt"
+    hltMuon:default: "pt"
+    L1gmtTkMuon:default: "pt"
+  purity:
+    mode: fake_rate
+    reference_gen: *gen_mu
+    vs:
+      pu: *pu_bins
+      threshold: {min: 0, max: 40, step: 1}
+    thresholds: [5, 24]
+
+OfflineElectronsPurity:
+  sample: DYLL_M50
+  version: V50nano
+  test_objects:
+    offElectron:default: "pt"
+    offElectron:loose: "pt"
+    offElectronHGC:default: "pt"
+    hltElectron:default: "pt"
+    L1tkElectron:NoIso: "pt"
+    L1EG:default: "pt"
+  purity:
+    mode: purity
+    reference_gen: &gen_e
+      object: GenPart
+      label: "prompt gen e"
+      cuts:
+        - "abs({pdgId}) == 11"
+        - "(({statusFlags}>>13)&1) == 1"
+        - "((({statusFlags}>>0)&1) == 1) | ((({statusFlags}>>3)&1) == 1)"
+    vs:
+      pt: {edges: [0, 2.5, 5, 7.5, 10, 12.5, 15, 20, 25, 30, 35, 40, 50, 60, 80, 100]}
+      eta: {min: -3.0, max: 3.0, step: 0.2}
+      pu: *pu_bins
+    thresholds: [10, 32]
+
+OfflineElectronsFakeRate:
+  sample: DYLL_M50
+  version: V50nano
+  test_objects:
+    offElectron:default: "pt"
+    offElectron:loose: "pt"
+    offElectronHGC:default: "pt"
+    hltElectron:default: "pt"
+    L1tkElectron:NoIso: "pt"
+    L1EG:default: "pt"
+  purity:
+    mode: fake_rate
+    reference_gen: *gen_e
+    vs:
+      eta: {min: -3.0, max: 3.0, step: 0.2}
+      pu: *pu_bins
+      threshold: {min: 0, max: 60, step: 2}
+    thresholds: [10, 32]
+
+OfflineTausPurity:
+  sample: DYLL_M50
+  version: V50nano
+  test_objects:
+    offTau:default: "pt"
+    offTau:MediumDeepTau: "pt"
+    hltHpsPFTau:default: "pt"
+    hltHpsPFTau:MediumDeepTau: "pt"
+    hltAK4PuppiJetParT:MediumParT: "pt"
+    hltAK4PuppiJetParT:ParT1kHz: "pt"
+    L1nnPuppiTau:default: "pt"
+  purity:
+    mode: purity
+    reference_gen: &gen_tau
+      object: GenVisTau
+      label: "gen vis. $\\tau_h$"
+    vs:
+      pt: {edges: [0, 10, 20, 30, 40, 50, 60, 80, 100, 150, 200]}
+      eta: {min: -2.4, max: 2.4, step: 0.2}
+      pu: *pu_bins
+    thresholds: [20, 35]
+
+OfflineTausFakeRate:
+  sample: DYLL_M50
+  version: V50nano
+  test_objects:
+    offTau:default: "pt"
+    offTau:MediumDeepTau: "pt"
+    hltHpsPFTau:default: "pt"
+    hltHpsPFTau:MediumDeepTau: "pt"
+    hltAK4PuppiJetParT:MediumParT: "pt"
+    hltAK4PuppiJetParT:ParT1kHz: "pt"
+    L1nnPuppiTau:default: "pt"
+  purity:
+    mode: fake_rate
+    reference_gen: *gen_tau
+    vs:
+      pu: *pu_bins
+      threshold: {min: 0, max: 150, step: 5}
+    thresholds: [20, 35]
+
+OfflineJetsPurity:
+  sample: TT
+  version: V50nano
+  test_objects:
+    offAK4PuppiJet:extended: "pt"
+    hltAK4PuppiJetCorr:extended: "pt"
+    L1puppiJetSC4:default: "pt"
+    L1caloJet:default: "pt"
+  purity:
+    mode: purity
+    reference_gen: &gen_jet
+      object: GenJet
+      label: "gen jet ($p_T$ > 10 GeV)"
+      cuts:
+        - "{pt} > 10"
+    vs:
+      pt: {edges: [0, 10, 20, 30, 40, 50, 60, 80, 100, 125, 150, 200, 300]}
+      eta: {min: -5, max: 5, step: 0.25}
+      pu: *pu_bins
+    thresholds: [30, 50, 100]
+
+OfflineJetsFakeRate:
+  sample: TT
+  version: V50nano
+  test_objects:
+    offAK4PuppiJet:extended: "pt"
+    hltAK4PuppiJetCorr:extended: "pt"
+    L1puppiJetSC4:default: "pt"
+    L1caloJet:default: "pt"
+  purity:
+    mode: fake_rate
+    reference_gen: *gen_jet
+    vs:
+      eta: {min: -5, max: 5, step: 0.25}
+      pu: *pu_bins
+      threshold: {min: 0, max: 200, step: 10}
+    thresholds: [30, 50, 100]

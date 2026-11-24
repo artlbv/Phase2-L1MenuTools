@@ -1,0 +1,142 @@
+# Matching efficiency vs gen eta for all offline objects next to L1 and HLT (cache V50nano_170pre6HLTv2off):
+#   object_performance <this file> --version V50nano_170pre6HLTv2off
+# Leptons and taus: DY (DYLL_M50, 50k events); jets: inclusive ttbar (TT, 100k events). Gen pT cut above the turn-on
+# of all objects (muons 20, electrons 30, taus 30, jets 50 GeV). The offline barrel and HGCAL e/gamma are separate
+# collections (offElectron: |eta| < 1.479; offElectronHGC: endcap): both are drawn. ParT taus: |eta| < 2.1, uncorrected
+# jet pT; hltMuon only in events with an L1 tkMuon, hltHpsPFTau only if an L1 tau seed fired.
+
+OfflineMuonMatching_eta:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenPart
+    x_arg: eta
+    label: Gen Muons
+    cuts:
+      event:
+        - "(({statusFlags}>>7)&1) == 1"
+        - "abs({pdgId}) == 13"
+        - "{pt} > 20"
+      object:
+        - "abs({eta}) < 2.4"
+  test_objects:
+    offMuon:tight: "eta"
+    offMuon:default: "eta"
+    L1gmtTkMuon:default: "eta"
+    hltMuon:default: "eta"
+  xlabel: Gen. $\eta$
+  ylabel: Matching Efficiency (gen $p_T$ > 20 GeV)
+  binning:
+    min: -2.4
+    max: 2.4
+    step: 0.1
+
+OfflineElectronMatching_eta:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenPart
+    x_arg: eta
+    label: Gen Electrons
+    cuts:
+      event:
+        - "(({statusFlags}>>7)&1) == 1"
+        - "abs({pdgId}) == 11"
+        - "{pt} > 30"
+      object:
+        - "abs({eta}) < 3.0"
+  test_objects:
+    offElectron:default: "eta"
+    offElectronHGC:default: "eta"
+    L1tkElectron:NoIso: "eta"
+    L1EG:extended: "eta"
+    hltElectron:default: "eta"
+  xlabel: Gen. $\eta$
+  ylabel: Matching Efficiency (gen $p_T$ > 30 GeV)
+  binning:
+    min: -3.0
+    max: 3.0
+    step: 0.1
+
+OfflineTauMatching_eta:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenVisTau
+    x_arg: eta
+    label: Gen Taus
+    cuts:
+      event:
+        - "{pt} > 30"
+      object:
+        - "abs({eta}) < 2.1"
+  test_objects:
+    offTau:default: "eta"
+    offTau:MediumDeepTau: "eta"
+    L1nnPuppiTau:default: "eta"
+    hltHpsPFTau:default: "eta"
+    hltAK4PuppiJetParT:MediumParT: "eta"
+    hltAK4PuppiJetParT:ParT1kHz: "eta"
+  xlabel: Gen. $\eta$
+  ylabel: Matching Efficiency (gen $p_T$ > 30 GeV)
+  binning:
+    min: -2.1
+    max: 2.1
+    step: 0.15
+
+OfflineJetMatching_eta:
+  sample: TT
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenJet
+    x_arg: eta
+    label: Gen Jets
+    cuts:
+      event:
+        - "{pt} > 50"
+      object:
+        - "abs({eta}) < 5.0"
+  test_objects:
+    offAK4PuppiJet:extended: "eta"
+    hltAK4PuppiJetCorr:extended: "eta"
+    L1puppiJetSC4:default: "eta"
+    L1caloJet:default: "eta"
+    L1puppiExtJetSC4:default: "eta"
+  xlabel: Gen. $\eta$
+  ylabel: Matching Efficiency (gen $p_T$ > 50 GeV)
+  binning:
+    min: -5.0
+    max: 5.0
+    step: 0.2
+
+OfflinePhotonMatching_eta:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenPart
+    x_arg: eta
+    label: Gen Electrons (photon proxy)
+    cuts:
+      event:
+        - "(({statusFlags}>>7)&1) == 1"
+        - "abs({pdgId}) == 11"
+        - "{pt} > 30"
+      object:
+        - "abs({eta}) < 3.0"
+  test_objects:
+    offPhoton:default: "eta"
+    offPhotonHGC:default: "eta"
+    hltPhoton:default: "eta"
+    L1tkPhoton:NoIso: "eta"
+    L1EG:extended: "eta"
+  xlabel: Gen. $\eta$
+  ylabel: Matching Efficiency (gen $p_T$ > 30 GeV)
+  binning:
+    min: -3.0
+    max: 3.0
+    step: 0.1

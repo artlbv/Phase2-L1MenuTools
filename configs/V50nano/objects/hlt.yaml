@@ -421,11 +421,24 @@ hltAK4PuppiJetParT:
           - "abs({eta}) < 2.1"
           - "{TauvsAll} > 0.7651"
 
+# HLT PUPPI MET, p2nano v2 only (v1 stored the sumEt as pt): type-1 (hltPFPuppiMET, as
+# HLT_PFPuppiMETTypeOne140_PFPuppiMHT140) and raw (hltPFPuppiMETRaw), one value per event. Not in the v2 menu cache;
+# added to V50nano_170pre6HLTv2off by production/p2nano_v2/offline_test/add_v2_nano_vertices.py --groups met.
+hltPFPuppiMET:
+  label: "HLT PUPPI MET (type-1)"
+  ids:
+    default: {}
+
+hltPFPuppiMETRaw:
+  label: "HLT PUPPI MET (raw)"
+  ids:
+    default: {}
+
 # HLT PUPPI HT: the nano's hltPFPuppiHT_pt, one value per event (used like L1puppiMET:default).
 # It is the sumEt of hltPFPuppiMHT (HLTHtMhtProducer, HLTrigger/NGTScouting hltSums_cfi):
 # JEC-corrected PUPPI jets with pT > 30 GeV and |eta| < 5, summing ET (usePt=False). It is
 # therefore NOT the HT that HLT_PFPuppiHT1070 cuts on (hltPFPuppiHT: |eta| < 2.4, pT sum), but
-# the only HT from corrected jets in the nano. (hltPFPuppiMET is the type-1 PUPPI sumEt: not used.)
+# the only HT from corrected jets in the nano. (In v1 hltPFPuppiMET is the type-1 PUPPI sumEt: not used.)
 hltPFPuppiHT:
   label: "HLT PUPPI HT (corr. jets, |eta| < 5, ET sum)"
   ids:

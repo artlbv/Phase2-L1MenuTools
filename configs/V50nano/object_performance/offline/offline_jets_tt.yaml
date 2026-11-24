@@ -1,0 +1,196 @@
+# Offline AK4 PUPPI jets next to the L1 seeded-cone PUPPI jets and the HLT AK4 PUPPI jets (with the HLT JEC,
+# hltAK4PuppiJetCorr), inclusive ttbar (cache V50nano_170pre6HLTv2off, sample TT: 100k events with the offline tables):
+#   object_performance <this file> --version V50nano_170pre6HLTv2off
+# Objects: configs/V50nano/objects/offline.yaml (offAK4PuppiJet: slimmedJetsPuppi with the MINIAOD L2L3 JECs, pt > 15,
+# no jet ID), hlt.yaml, jets.yaml. Matching: gen jets in the eta region; turn-ons: leading offline jet in the region
+# as the reference, thresholds on the L1 / HLT jet pT (L1 online pT, no offline scaling).
+
+OfflineJetMatching_barrel:
+  sample: TT
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenJet
+    x_arg: pt
+    label: Gen Jets
+    cuts:
+      object:
+        - abs({eta}) < 1.5
+  test_objects:
+    offAK4PuppiJet:default: pt
+    hltAK4PuppiJetCorr:default: pt
+    L1puppiJetSC4:default: pt
+    L1caloJet:default: pt
+  xlabel: Gen. $p_T$ (GeV)
+  ylabel: Matching Efficiency (|eta| < 1.5)
+  binning:
+    min: 0
+    max: 500
+    step: 10
+
+OfflineJetMatching_endcap:
+  sample: TT
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenJet
+    x_arg: pt
+    label: Gen Jets
+    cuts:
+      object:
+        - abs({eta}) > 1.5
+        - abs({eta}) < 2.4
+  test_objects:
+    offAK4PuppiJet:default: pt
+    hltAK4PuppiJetCorr:default: pt
+    L1puppiJetSC4:default: pt
+    L1caloJet:default: pt
+  xlabel: Gen. $p_T$ (GeV)
+  ylabel: Matching Efficiency (1.5 < |eta| < 2.4)
+  binning:
+    min: 0
+    max: 500
+    step: 10
+
+OfflineJetMatching_forwardHGC:
+  sample: TT
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenJet
+    x_arg: pt
+    label: Gen Jets
+    cuts:
+      object:
+        - abs({eta}) > 2.4
+        - abs({eta}) < 3.0
+  test_objects:
+    offAK4PuppiJet:extended: pt
+    hltAK4PuppiJetCorr:extended: pt
+    L1puppiExtJetSC4:default: pt
+    L1caloJet:default: pt
+  xlabel: Gen. $p_T$ (GeV)
+  ylabel: Matching Efficiency (2.4 < |eta| < 3.0)
+  binning:
+    min: 0
+    max: 500
+    step: 10
+
+OfflineJetMatching_forwardHF:
+  sample: TT
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenJet
+    x_arg: pt
+    label: Gen Jets
+    cuts:
+      object:
+        - abs({eta}) > 3.0
+        - abs({eta}) < 5.0
+  test_objects:
+    offAK4PuppiJet:extended: pt
+    hltAK4PuppiJetCorr:extended: pt
+    L1puppiExtJetSC4:default: pt
+    L1caloJet:default: pt
+  xlabel: Gen. $p_T$ (GeV)
+  ylabel: Matching Efficiency (3.0 < |eta| < 5.0)
+  binning:
+    min: 0
+    max: 500
+    step: 10
+
+OfflineRefJetTrigger_barrel:
+  sample: TT
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: offAK4PuppiJet
+    x_arg: pt
+    label: Offline AK4 PUPPI Jets
+    cuts:
+      object:
+        - abs({eta}) < 1.5
+  test_objects:
+    hltAK4PuppiJetCorr:default: pt
+    L1puppiJetSC4:default: pt
+    L1caloJet:default: pt
+  thresholds: [50, 100, 200]
+  xlabel: Offline jet $p_T$ (GeV)
+  ylabel: Trigger Efficiency ($p_T > <threshold>$ GeV, |eta| < 1.5)
+  binning:
+    min: 0
+    max: 500
+    step: 10
+
+OfflineRefJetTrigger_endcap:
+  sample: TT
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: offAK4PuppiJet
+    x_arg: pt
+    label: Offline AK4 PUPPI Jets
+    cuts:
+      object:
+        - abs({eta}) > 1.5
+        - abs({eta}) < 2.4
+  test_objects:
+    hltAK4PuppiJetCorr:default: pt
+    L1puppiJetSC4:default: pt
+    L1caloJet:default: pt
+  thresholds: [50, 100, 200]
+  xlabel: Offline jet $p_T$ (GeV)
+  ylabel: Trigger Efficiency ($p_T > <threshold>$ GeV, 1.5 < |eta| < 2.4)
+  binning:
+    min: 0
+    max: 500
+    step: 10
+
+OfflineRefJetTrigger_forwardHGC:
+  sample: TT
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: offAK4PuppiJet
+    x_arg: pt
+    label: Offline AK4 PUPPI Jets
+    cuts:
+      object:
+        - abs({eta}) > 2.4
+        - abs({eta}) < 3.0
+  test_objects:
+    hltAK4PuppiJetCorr:extended: pt
+    L1puppiExtJetSC4:default: pt
+    L1caloJet:default: pt
+  thresholds: [50, 100, 200]
+  xlabel: Offline jet $p_T$ (GeV)
+  ylabel: Trigger Efficiency ($p_T > <threshold>$ GeV, 2.4 < |eta| < 3.0)
+  binning:
+    min: 0
+    max: 500
+    step: 10
+
+OfflineRefJetTrigger_forwardHF:
+  sample: TT
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: offAK4PuppiJet
+    x_arg: pt
+    label: Offline AK4 PUPPI Jets
+    cuts:
+      object:
+        - abs({eta}) > 3.0
+        - abs({eta}) < 5.0
+  test_objects:
+    hltAK4PuppiJetCorr:extended: pt
+    L1puppiExtJetSC4:default: pt
+    L1caloJet:default: pt
+  thresholds: [50, 100, 200]
+  xlabel: Offline jet $p_T$ (GeV)
+  ylabel: Trigger Efficiency ($p_T > <threshold>$ GeV, 3.0 < |eta| < 5.0)
+  binning:
+    min: 0
+    max: 500
+    step: 10

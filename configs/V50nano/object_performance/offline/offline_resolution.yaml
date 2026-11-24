@@ -1,0 +1,625 @@
+# Response and resolution of the offline objects next to L1 and HLT, against gen (as ../*_resolution.yaml):
+#   object_performance <this file> --version V50nano_170pre6HLTv2off
+# Response = test / gen (pT; eta and phi as differences), resolution = half of the 16-84% range / median, vs gen pT
+# and vs the number of pileup interactions. Leptons, photons (DY gen electrons as proxy) and taus: DY; jets and energy
+# sums: inclusive ttbar (event quantities, no matching; min_ref drops small gen values). L1 values are online
+# (unscaled); hltAK4PuppiJetParT (ParT tau candidates) and hltMuon / hltHpsPFTau caveats as in offline_matching.yaml.
+# HLT MHT has a different definition (E_T > 30, |eta| < 5) from gen MHT (pT > 30, |eta| < 2.4). HLT MET: v2 nano
+# hltPFPuppiMET / hltPFPuppiMETRaw (add_v2_nano_vertices.py --groups met).
+
+OfflineMuonResolution_barrel:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenPart
+    x_arg: pt
+    label: Gen Muons
+    cuts:
+      event:
+      - (({statusFlags}>>7)&1) == 1
+      - abs({pdgId}) == 13
+      object:
+      - abs({eta}) < 0.83
+  test_objects:
+    offMuon:default: pt
+    offMuon:tight: pt
+    hltMuon:default: pt
+    L1gmtTkMuon:default: pt
+  resolution:
+    variables:
+    - pt
+    - eta
+    - phi
+    vs:
+      pt:
+        edges: &id001
+        - 3
+        - 5
+        - 10
+        - 15
+        - 20
+        - 25
+        - 30
+        - 40
+        - 50
+        - 70
+        - 100
+      pu: &id002
+        edges:
+        - 150
+        - 180
+        - 190
+        - 200
+        - 210
+        - 220
+        - 260
+    response_binning:
+      pt:
+        min: 0
+        max: 2
+        step: 0.04
+OfflineMuonResolution_overlap:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenPart
+    x_arg: pt
+    label: Gen Muons
+    cuts:
+      event:
+      - (({statusFlags}>>7)&1) == 1
+      - abs({pdgId}) == 13
+      object:
+      - abs({eta}) > 0.83
+      - abs({eta}) < 1.24
+  test_objects:
+    offMuon:default: pt
+    offMuon:tight: pt
+    hltMuon:default: pt
+    L1gmtTkMuon:default: pt
+  resolution:
+    variables:
+    - pt
+    - eta
+    - phi
+    vs:
+      pt:
+        edges: *id001
+      pu: *id002
+    response_binning:
+      pt:
+        min: 0
+        max: 2
+        step: 0.04
+OfflineMuonResolution_endcap:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenPart
+    x_arg: pt
+    label: Gen Muons
+    cuts:
+      event:
+      - (({statusFlags}>>7)&1) == 1
+      - abs({pdgId}) == 13
+      object:
+      - abs({eta}) > 1.24
+      - abs({eta}) < 2.4
+  test_objects:
+    offMuon:default: pt
+    offMuon:tight: pt
+    hltMuon:default: pt
+    L1gmtTkMuon:default: pt
+  resolution:
+    variables:
+    - pt
+    - eta
+    - phi
+    vs:
+      pt:
+        edges: *id001
+      pu: *id002
+    response_binning:
+      pt:
+        min: 0
+        max: 2
+        step: 0.04
+OfflineElectronResolution_barrel:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenPart
+    x_arg: pt
+    label: Gen Electrons
+    cuts:
+      event:
+      - (({statusFlags}>>7)&1) == 1
+      - abs({pdgId}) == 11
+      object:
+      - abs({eta}) < 1.479
+  test_objects:
+    offElectron:default: pt
+    hltElectron:default: pt
+    L1tkElectron:NoIso: pt
+    L1EG:default: pt
+  resolution:
+    variables:
+    - pt
+    - eta
+    - phi
+    vs:
+      pt:
+        edges: &id003
+        - 5
+        - 10
+        - 15
+        - 20
+        - 25
+        - 30
+        - 40
+        - 50
+        - 70
+        - 100
+      pu: *id002
+    response_binning:
+      pt:
+        min: 0
+        max: 2
+        step: 0.04
+OfflineElectronResolution_endcap:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenPart
+    x_arg: pt
+    label: Gen Electrons
+    cuts:
+      event:
+      - (({statusFlags}>>7)&1) == 1
+      - abs({pdgId}) == 11
+      object:
+      - abs({eta}) > 1.479
+      - abs({eta}) < 2.4
+  test_objects:
+    offElectronHGC:default: pt
+    hltElectron:default: pt
+    L1tkElectron:NoIso: pt
+    L1EG:default: pt
+  resolution:
+    variables:
+    - pt
+    - eta
+    - phi
+    vs:
+      pt:
+        edges: *id003
+      pu: *id002
+    response_binning:
+      pt:
+        min: 0
+        max: 2
+        step: 0.04
+OfflineElectronResolution_forward:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenPart
+    x_arg: pt
+    label: Gen Electrons
+    cuts:
+      event:
+      - (({statusFlags}>>7)&1) == 1
+      - abs({pdgId}) == 11
+      object:
+      - abs({eta}) > 2.4
+      - abs({eta}) < 3.0
+  test_objects:
+    offElectronHGC:default: pt
+    hltElectron:default: pt
+    L1EG:extended: pt
+  resolution:
+    variables:
+    - pt
+    - eta
+    - phi
+    vs:
+      pt:
+        edges: *id003
+      pu: *id002
+    response_binning:
+      pt:
+        min: 0
+        max: 2
+        step: 0.04
+OfflinePhotonResolution_barrel:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenPart
+    x_arg: pt
+    label: Gen Electrons (photon proxy)
+    cuts:
+      event:
+      - (({statusFlags}>>7)&1) == 1
+      - abs({pdgId}) == 11
+      object:
+      - abs({eta}) < 1.479
+  test_objects:
+    offPhoton:default: pt
+    hltPhoton:default: pt
+    L1tkPhoton:NoIso: pt
+    L1EG:default: pt
+  resolution:
+    variables:
+    - pt
+    - eta
+    - phi
+    vs:
+      pt:
+        edges: *id003
+      pu: *id002
+    response_binning:
+      pt:
+        min: 0
+        max: 2
+        step: 0.04
+OfflinePhotonResolution_endcap:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenPart
+    x_arg: pt
+    label: Gen Electrons (photon proxy)
+    cuts:
+      event:
+      - (({statusFlags}>>7)&1) == 1
+      - abs({pdgId}) == 11
+      object:
+      - abs({eta}) > 1.479
+      - abs({eta}) < 2.4
+  test_objects:
+    offPhotonHGC:default: pt
+    hltPhoton:default: pt
+    L1tkPhoton:NoIso: pt
+    L1EG:default: pt
+  resolution:
+    variables:
+    - pt
+    - eta
+    - phi
+    vs:
+      pt:
+        edges: *id003
+      pu: *id002
+    response_binning:
+      pt:
+        min: 0
+        max: 2
+        step: 0.04
+OfflineTauResolution_barrel:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenVisTau
+    x_arg: pt
+    label: Gen Taus
+    cuts:
+      object:
+      - abs({eta}) < 1.5
+  test_objects:
+    offTau:default: pt
+    offTau:MediumDeepTau: pt
+    hltHpsPFTau:default: pt
+    hltAK4PuppiJetParT:default: pt
+    L1nnPuppiTau:default: pt
+  resolution:
+    variables:
+    - pt
+    - eta
+    - phi
+    vs:
+      pt:
+        edges: &id004
+        - 20
+        - 25
+        - 30
+        - 35
+        - 40
+        - 50
+        - 60
+        - 80
+        - 100
+      pu: *id002
+    response_binning:
+      pt:
+        min: 0
+        max: 3
+        step: 0.04
+OfflineTauResolution_endcap:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenVisTau
+    x_arg: pt
+    label: Gen Taus
+    cuts:
+      object:
+      - abs({eta}) > 1.5
+      - abs({eta}) < 2.1
+  test_objects:
+    offTau:default: pt
+    offTau:MediumDeepTau: pt
+    hltHpsPFTau:default: pt
+    hltAK4PuppiJetParT:default: pt
+    L1nnPuppiTau:default: pt
+  resolution:
+    variables:
+    - pt
+    - eta
+    - phi
+    vs:
+      pt:
+        edges: *id004
+      pu: *id002
+    response_binning:
+      pt:
+        min: 0
+        max: 3
+        step: 0.04
+OfflineJetResolution_barrel:
+  sample: TT
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenJet
+    x_arg: pt
+    label: Gen Jets
+    cuts:
+      object:
+      - abs({eta}) < 1.5
+  test_objects:
+    offAK4PuppiJet:default: pt
+    hltAK4PuppiJetCorr:default: pt
+    L1puppiJetSC4:default: pt
+    L1caloJet:default: pt
+  resolution:
+    variables:
+    - pt
+    - eta
+    - phi
+    vs:
+      pt:
+        edges: &id005
+        - 20
+        - 30
+        - 40
+        - 50
+        - 75
+        - 100
+        - 150
+        - 200
+        - 300
+        - 500
+      pu: *id002
+    response_binning:
+      pt:
+        min: 0
+        max: 2
+        step: 0.04
+OfflineJetResolution_endcap:
+  sample: TT
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenJet
+    x_arg: pt
+    label: Gen Jets
+    cuts:
+      object:
+      - abs({eta}) > 1.5
+      - abs({eta}) < 2.4
+  test_objects:
+    offAK4PuppiJet:default: pt
+    hltAK4PuppiJetCorr:default: pt
+    L1puppiJetSC4:default: pt
+    L1caloJet:default: pt
+  resolution:
+    variables:
+    - pt
+    - eta
+    - phi
+    vs:
+      pt:
+        edges: *id005
+      pu: *id002
+    response_binning:
+      pt:
+        min: 0
+        max: 2
+        step: 0.04
+OfflineJetResolution_forwardHGC:
+  sample: TT
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenJet
+    x_arg: pt
+    label: Gen Jets
+    cuts:
+      object:
+      - abs({eta}) > 2.4
+      - abs({eta}) < 3.0
+  test_objects:
+    offAK4PuppiJet:extended: pt
+    hltAK4PuppiJetCorr:extended: pt
+    L1puppiExtJetSC4:default: pt
+    L1caloJet:default: pt
+  resolution:
+    variables:
+    - pt
+    - eta
+    - phi
+    vs:
+      pt:
+        edges: *id005
+      pu: *id002
+    response_binning:
+      pt:
+        min: 0
+        max: 2
+        step: 0.04
+OfflineJetResolution_forwardHF:
+  sample: TT
+  version: V50nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenJet
+    x_arg: pt
+    label: Gen Jets
+    cuts:
+      object:
+      - abs({eta}) > 3.0
+      - abs({eta}) < 5.0
+  test_objects:
+    offAK4PuppiJet:extended: pt
+    hltAK4PuppiJetCorr:extended: pt
+    L1puppiExtJetSC4:default: pt
+    L1caloJet:default: pt
+  resolution:
+    variables:
+    - pt
+    - eta
+    - phi
+    vs:
+      pt:
+        edges: *id005
+      pu: *id002
+    response_binning:
+      pt:
+        min: 0
+        max: 2
+        step: 0.04
+OfflineHTResolution:
+  sample: TT
+  version: V50nano
+  reference_object:
+    object: GenJet
+    x_arg: pt
+    label: Gen HT
+    trafo: HT
+    cuts: &id006
+      object:
+      - abs({eta}) < 2.4
+      - '{pt} > 30'
+  test_objects:
+    offPuppiJetSums:HT: pt
+    hltPuppiJetCorrSums:HT: pt
+    L1puppiJetSC4sums:HT: pt
+  resolution:
+    variables:
+    - pt
+    min_ref: 50
+    vs:
+      pt:
+        edges:
+        - 50
+        - 100
+        - 150
+        - 200
+        - 250
+        - 300
+        - 400
+        - 500
+        - 750
+        - 1000
+      pu: *id002
+    response_binning:
+      pt:
+        min: 0
+        max: 2
+        step: 0.04
+OfflineMHTResolution:
+  sample: TT
+  version: V50nano
+  reference_object:
+    object: GenJet
+    x_arg: pt
+    label: Gen MHT
+    trafo: MHT
+    cuts: *id006
+  test_objects:
+    offPuppiJetSums:MHT: pt
+    hltPuppiJetCorrSums:MHT: pt
+    L1puppiJetSC4sums:MHT: pt
+  resolution:
+    variables:
+    - pt
+    min_ref: 30
+    vs:
+      pt:
+        edges:
+        - 30
+        - 50
+        - 75
+        - 100
+        - 125
+        - 150
+        - 200
+        - 250
+        - 300
+        - 400
+        - 500
+      pu: *id002
+    response_binning:
+      pt:
+        min: 0
+        max: 3
+        step: 0.04
+OfflineMETResolution:
+  sample: TT
+  version: V50nano
+  reference_object:
+    object: GenMET
+    x_arg: pt
+    label: Gen MET
+  test_objects:
+    offPuppiMET:default: pt
+    hltPFPuppiMET:default: pt
+    hltPFPuppiMETRaw:default: pt
+    L1puppiMET:default: pt
+    L1puppiMLMET:default: pt
+  resolution:
+    variables:
+    - pt
+    - phi
+    min_ref: 30
+    vs:
+      pt:
+        edges:
+        - 30
+        - 50
+        - 75
+        - 100
+        - 125
+        - 150
+        - 200
+        - 250
+        - 300
+        - 400
+        - 500
+      pu: *id002
+    response_binning:
+      pt:
+        min: 0
+        max: 3
+        step: 0.04

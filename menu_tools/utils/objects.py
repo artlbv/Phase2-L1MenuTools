@@ -28,21 +28,42 @@ def is_trigger_object(obj_name: str) -> bool:
     return ("L1" in obj_name) or is_hlt_object(obj_name)
 
 
+def is_offline_object(obj_name: str) -> bool:
+    """True for offline (MINIAOD) objects: nano collections named `off*` (offMuon,
+    offElectron, offAK4PuppiJet, ...; L1TMLHackathon customiseP2NanoOffline).
+    """
+    return obj_name.split(":")[0].startswith("off")
+
+
+def is_nano_object(obj_name: str) -> bool:
+    """True for the reconstructed nano objects (L1*, hlt*, off*): their records are
+    zipped and their field names are kept as configured.
+    """
+    return is_trigger_object(obj_name) or is_offline_object(obj_name)
+
+
+def object_level(obj_name: str) -> str:
+    """Level of one object: "HLT" (hlt*), "Offline" (off*), else "L1"."""
+    if is_hlt_object(obj_name):
+        return "HLT"
+    if is_offline_object(obj_name):
+        return "Offline"
+    return "L1"
+
+
 def trigger_level(obj_names) -> str:
-    """Trigger level of a set of objects for axis labels.
+    """Level of a set of objects for axis labels.
 
-    "L1", "HLT", or "L1/HLT" if mixed.
+    "L1", "HLT", "Offline", or the levels present joined in this order if mixed
+    ("L1/HLT", "L1/HLT/Offline", ...).
 
-    Objects that are not HLT objects count as L1 (the default of all existing plots).
+    Objects that are neither HLT nor offline objects count as L1 (the default of all
+    existing plots).
     """
     if isinstance(obj_names, str):
         obj_names = [obj_names]
-    levels = {"HLT" if is_hlt_object(str(x)) else "L1" for x in obj_names}
-    if levels == {"HLT"}:
-        return "HLT"
-    if levels == {"L1", "HLT"}:
-        return "L1/HLT"
-    return "L1"
+    levels = {object_level(str(x)) for x in obj_names}
+    return "/".join(lvl for lvl in ("L1", "HLT", "Offline") if lvl in levels) or "L1"
 
 
 @functools.lru_cache(maxsize=None)
@@ -175,12 +196,15 @@ class Object:
     def plot_label(self) -> str:
         """Legend label from the object config.
 
-        L1 objects get an "L1 " prefix (unless the label already starts with "L1"), so
-        that L1 and HLT objects can be told apart.
+        L1 objects get an "L1 " prefix (unless the label already starts with "L1") and
+        offline objects an "Offline " prefix, so that L1, HLT and offline objects can be
+        told apart.
         """
         label = self._object_params["label"]
         if self.nano_obj_name.startswith("L1") and not label.startswith("L1"):
             label = "L1 " + label
+        if is_offline_object(self.nano_obj_name) and not label.startswith("Offline"):
+            label = "Offline " + label
         return label
 
     def get_scaling_object(self, eta_range: str) -> str:
