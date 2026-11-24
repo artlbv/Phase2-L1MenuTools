@@ -24,7 +24,7 @@ from menu_tools.object_performance.split import (
 from menu_tools.object_performance.scaling_collection import ScalingCollection
 from menu_tools.utils import utils
 from menu_tools.utils.objects import Object, is_hlt_object, trigger_level
-from menu_tools.utils.plotting import add_watermark
+from menu_tools.utils.plotting import add_watermark, cms_label_kwargs, cms_title_prefix
 from menu_tools.utils.sample_labels import legend_title
 from menu_tools.utils.versions import (
     add_version_argument,
@@ -67,7 +67,7 @@ class Plotter:
     def _create_new_plot(self) -> tuple[plt.Figure, plt.Axes]:
         fig, ax = plt.subplots(figsize=(10, 10))
         hep.cms.label(
-            ax=ax, llabel="Phase-2 Simulation", com=14, rlabel=f"{self.pu_value} PU"
+            ax=ax, **cms_label_kwargs(getattr(self, "version", ""), self.pu_value)
         )
         return fig, ax
 

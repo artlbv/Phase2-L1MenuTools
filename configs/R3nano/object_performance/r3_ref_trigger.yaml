@@ -1,0 +1,563 @@
+# Run 3: L1 and HLT turn-ons against OFFLINE objects (reference = leading offline object passing the ID; test = L1 / HLT
+# object matched to it AND passing the path-leg id, whose cuts include the 2026-menu threshold; denominator: all
+# reference objects (matching_and_threshold)). Cache R3nano_2026HLTv5:
+#   object_performance configs/R3nano/object_performance/r3_ref_trigger.yaml --version R3nano_2026HLTv5
+# Seeds / paths (2026 GRun of CMSSW_16_1_2): HLT_IsoMu24 <- L1_SingleMu22; HLT_Ele32_WPTight_Gsf <- hltL1sSingleEGor
+# (OR of SingleLooseIsoEG26-30, SingleIsoEG24-34, SingleEG26-60, ...; here its main legs LooseIsoEG30er2p5, IsoEG30er2p1,
+# EG36er2p5); HLT_DoublePNetTauhPFJet30_Medium_L2NN_eta2p3 and HLT_DoubleMediumDeepTauPFTauHPS35_L2NN_eta2p1 <-
+# L1_DoubleIsoTau32/34/35/36er2p1 OR DoubleTau70er2p1 (leg: IsoTau34er2p1); HLT_PFJet500 <- L1_SingleJet160er2p5 OR
+# SingleJet180 OR SingleJet200 (leg: SingleJet180).
+# hltTrigObj*: path-filter objects of the ORIGINAL Winter25 HLT menu (see hlt.yaml); the 2026 re-run decisions are in
+# r3_path_eff.yaml (event-level bits). hltAK4JetPNet:TauhMedium: PNet Medium WP of the 2026 re-run on every jet
+# (no L1 / L2NN seed matching), regressed pT > 30. The R3OffRefJetThresholds_* entries: L1 / HLT / scouting jets with
+# plain thresholds (online pT; scouting jets uncorrected).
+# hltScoutMuon:Pt24 / Pt50: scouting muons (every MC event) with the IsoMu24 / Mu50 thresholds on their own pT, no
+# isolation; no scouting muon path has a pT cut in the 2026 menu (objects/hlt.yaml). Likewise hltScoutElectron:Pt32 (Ele32
+# threshold, no ID) and hltScoutPFJet:Pt500 (PFJet500 threshold on the uncorrected scouting jet pT).
+# Taus: HH->bbtautau; muons, electrons, jets: ttbar.
+
+R3OffRefMuonTrigger_inclusive:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offMuon
+    x_arg: pt
+    label: Offline muons (tight ID, PF iso < 0.15)
+    cuts:
+      object:
+      - "{tightId}"
+      - "{pfRelIso04_all} < 0.15"
+      - "abs({eta}) < 2.4"
+  test_objects:
+    L1Mu:SingleMu22: pt
+    hltTrigObjMuon:IsoMu24: pt
+    hltTrigObjMuon:Mu50: pt
+    hltScoutMuon:Pt24: pt
+    hltScoutMuon:Pt50: pt
+  xlabel: "Offline muon $p_T$ (GeV)"
+  ylabel: Trigger Efficiency (inclusive)
+  binning:
+    min: 0
+    max: 100
+    step: 2
+
+R3OffRefMuonTrigger_barrel:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offMuon
+    x_arg: pt
+    label: Offline muons (tight ID, PF iso < 0.15)
+    cuts:
+      object:
+      - "{tightId}"
+      - "{pfRelIso04_all} < 0.15"
+      - "abs({eta}) < 0.83"
+  test_objects:
+    L1Mu:SingleMu22: pt
+    hltTrigObjMuon:IsoMu24: pt
+    hltTrigObjMuon:Mu50: pt
+    hltScoutMuon:Pt24: pt
+    hltScoutMuon:Pt50: pt
+  xlabel: "Offline muon $p_T$ (GeV)"
+  ylabel: Trigger Efficiency (barrel)
+  binning:
+    min: 0
+    max: 100
+    step: 2
+
+R3OffRefMuonTrigger_overlap:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offMuon
+    x_arg: pt
+    label: Offline muons (tight ID, PF iso < 0.15)
+    cuts:
+      object:
+      - "{tightId}"
+      - "{pfRelIso04_all} < 0.15"
+      - "abs({eta}) > 0.83"
+      - "abs({eta}) < 1.24"
+  test_objects:
+    L1Mu:SingleMu22: pt
+    hltTrigObjMuon:IsoMu24: pt
+    hltTrigObjMuon:Mu50: pt
+    hltScoutMuon:Pt24: pt
+    hltScoutMuon:Pt50: pt
+  xlabel: "Offline muon $p_T$ (GeV)"
+  ylabel: Trigger Efficiency (overlap)
+  binning:
+    min: 0
+    max: 100
+    step: 2
+
+R3OffRefMuonTrigger_endcap:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offMuon
+    x_arg: pt
+    label: Offline muons (tight ID, PF iso < 0.15)
+    cuts:
+      object:
+      - "{tightId}"
+      - "{pfRelIso04_all} < 0.15"
+      - "abs({eta}) > 1.24"
+      - "abs({eta}) < 2.4"
+  test_objects:
+    L1Mu:SingleMu22: pt
+    hltTrigObjMuon:IsoMu24: pt
+    hltTrigObjMuon:Mu50: pt
+    hltScoutMuon:Pt24: pt
+    hltScoutMuon:Pt50: pt
+  xlabel: "Offline muon $p_T$ (GeV)"
+  ylabel: Trigger Efficiency (endcap)
+  binning:
+    min: 0
+    max: 100
+    step: 2
+
+R3OffRefElectronTrigger_inclusive:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offElectron
+    x_arg: pt
+    label: Offline electrons (cut-based tight)
+    cuts:
+      object:
+      - "{cutBased} >= 4"
+      - "abs({scEta}) < 2.5"
+  test_objects:
+    L1EG:LooseIsoEG30er2p5: pt
+    L1EG:IsoEG30er2p1: pt
+    L1EG:EG36er2p5: pt
+    hltTrigObjElectron:Ele32WPTight: pt
+    hltScoutElectron:Pt32: pt
+  xlabel: "Offline electron $p_T$ (GeV)"
+  ylabel: Trigger Efficiency (inclusive)
+  binning:
+    min: 0
+    max: 100
+    step: 2
+
+R3OffRefElectronTrigger_barrel:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offElectron
+    x_arg: pt
+    label: Offline electrons (cut-based tight)
+    cuts:
+      object:
+      - "{cutBased} >= 4"
+      - "abs({scEta}) < 1.479"
+  test_objects:
+    L1EG:LooseIsoEG30er2p5: pt
+    L1EG:IsoEG30er2p1: pt
+    L1EG:EG36er2p5: pt
+    hltTrigObjElectron:Ele32WPTight: pt
+    hltScoutElectron:Pt32: pt
+  xlabel: "Offline electron $p_T$ (GeV)"
+  ylabel: Trigger Efficiency (barrel)
+  binning:
+    min: 0
+    max: 100
+    step: 2
+
+R3OffRefElectronTrigger_endcap:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offElectron
+    x_arg: pt
+    label: Offline electrons (cut-based tight)
+    cuts:
+      object:
+      - "{cutBased} >= 4"
+      - "abs({scEta}) > 1.479"
+      - "abs({scEta}) < 2.5"
+  test_objects:
+    L1EG:LooseIsoEG30er2p5: pt
+    L1EG:IsoEG30er2p1: pt
+    L1EG:EG36er2p5: pt
+    hltTrigObjElectron:Ele32WPTight: pt
+    hltScoutElectron:Pt32: pt
+  xlabel: "Offline electron $p_T$ (GeV)"
+  ylabel: Trigger Efficiency (endcap)
+  binning:
+    min: 0
+    max: 100
+    step: 2
+
+R3OffRefTauTrigger_inclusive:
+  sample: HHTo2B2Tau
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offTau
+    x_arg: pt
+    label: Offline taus (DeepTau Medium vs jet)
+    cuts:
+      object:
+      - "{idDecayModeNewDMs}"
+      - "{idDeepTau2018v2p5VSjet} >= 5"
+      - "{idDeepTau2018v2p5VSe} >= 2"
+      - "{idDeepTau2018v2p5VSmu} >= 1"
+      - "abs({eta}) < 2.1"
+  test_objects:
+    L1Tau:IsoTau34er2p1: pt
+    hltTrigObjTau:DiTauPNet: pt
+    hltTrigObjTau:DiTauDeepTau35: pt
+    hltAK4JetPNet:TauhMedium: pt
+  xlabel: "Offline $\\tau_h$ $p_T$ (GeV)"
+  ylabel: Trigger Efficiency (inclusive)
+  binning:
+    min: 0
+    max: 150
+    step: 5
+
+R3OffRefTauTrigger_barrel:
+  sample: HHTo2B2Tau
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offTau
+    x_arg: pt
+    label: Offline taus (DeepTau Medium vs jet)
+    cuts:
+      object:
+      - "{idDecayModeNewDMs}"
+      - "{idDeepTau2018v2p5VSjet} >= 5"
+      - "{idDeepTau2018v2p5VSe} >= 2"
+      - "{idDeepTau2018v2p5VSmu} >= 1"
+      - "abs({eta}) < 1.5"
+  test_objects:
+    L1Tau:IsoTau34er2p1: pt
+    hltTrigObjTau:DiTauPNet: pt
+    hltTrigObjTau:DiTauDeepTau35: pt
+    hltAK4JetPNet:TauhMedium: pt
+  xlabel: "Offline $\\tau_h$ $p_T$ (GeV)"
+  ylabel: Trigger Efficiency (barrel)
+  binning:
+    min: 0
+    max: 150
+    step: 5
+
+R3OffRefTauTrigger_endcap:
+  sample: HHTo2B2Tau
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offTau
+    x_arg: pt
+    label: Offline taus (DeepTau Medium vs jet)
+    cuts:
+      object:
+      - "{idDecayModeNewDMs}"
+      - "{idDeepTau2018v2p5VSjet} >= 5"
+      - "{idDeepTau2018v2p5VSe} >= 2"
+      - "{idDeepTau2018v2p5VSmu} >= 1"
+      - "abs({eta}) > 1.5"
+      - "abs({eta}) < 2.1"
+  test_objects:
+    L1Tau:IsoTau34er2p1: pt
+    hltTrigObjTau:DiTauPNet: pt
+    hltTrigObjTau:DiTauDeepTau35: pt
+    hltAK4JetPNet:TauhMedium: pt
+  xlabel: "Offline $\\tau_h$ $p_T$ (GeV)"
+  ylabel: Trigger Efficiency (endcap)
+  binning:
+    min: 0
+    max: 150
+    step: 5
+
+R3OffRefJetTrigger_inclusive:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Offline AK4 PUPPI jets (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) < 5.0"
+  test_objects:
+    L1Jet:SingleJet180: pt
+    hltAK4Jet:PFJet500: pt
+    hltTrigObjJet:PFJet500: pt
+    hltScoutPFJet:Pt500: pt
+  xlabel: "Offline jet $p_T$ (GeV)"
+  ylabel: Trigger Efficiency (inclusive)
+  binning:
+    min: 0
+    max: 800
+    step: 20
+
+R3OffRefJetThresholds_inclusive:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Offline AK4 PUPPI jets (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) < 5.0"
+  test_objects:
+    L1Jet:extended: pt
+    hltAK4Jet:extended: pt
+    hltScoutPFJet:extended: pt
+  thresholds:
+  - 60
+  - 120
+  - 200
+  xlabel: "Offline jet $p_T$ (GeV)"
+  ylabel: "Trigger Efficiency ($p_T > <threshold>$ GeV, inclusive)"
+  binning:
+    min: 0
+    max: 400
+    step: 10
+
+R3OffRefJetTrigger_barrel:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Offline AK4 PUPPI jets (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) < 1.3"
+  test_objects:
+    L1Jet:SingleJet180: pt
+    hltAK4Jet:PFJet500: pt
+    hltTrigObjJet:PFJet500: pt
+    hltScoutPFJet:Pt500: pt
+  xlabel: "Offline jet $p_T$ (GeV)"
+  ylabel: Trigger Efficiency (barrel)
+  binning:
+    min: 0
+    max: 800
+    step: 20
+
+R3OffRefJetThresholds_barrel:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Offline AK4 PUPPI jets (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) < 1.3"
+  test_objects:
+    L1Jet:extended: pt
+    hltAK4Jet:extended: pt
+    hltScoutPFJet:extended: pt
+  thresholds:
+  - 60
+  - 120
+  - 200
+  xlabel: "Offline jet $p_T$ (GeV)"
+  ylabel: "Trigger Efficiency ($p_T > <threshold>$ GeV, barrel)"
+  binning:
+    min: 0
+    max: 400
+    step: 10
+
+R3OffRefJetTrigger_endcap:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Offline AK4 PUPPI jets (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) > 1.3"
+      - "abs({eta}) < 2.5"
+  test_objects:
+    L1Jet:SingleJet180: pt
+    hltAK4Jet:PFJet500: pt
+    hltTrigObjJet:PFJet500: pt
+    hltScoutPFJet:Pt500: pt
+  xlabel: "Offline jet $p_T$ (GeV)"
+  ylabel: Trigger Efficiency (endcap)
+  binning:
+    min: 0
+    max: 800
+    step: 20
+
+R3OffRefJetThresholds_endcap:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Offline AK4 PUPPI jets (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) > 1.3"
+      - "abs({eta}) < 2.5"
+  test_objects:
+    L1Jet:extended: pt
+    hltAK4Jet:extended: pt
+    hltScoutPFJet:extended: pt
+  thresholds:
+  - 60
+  - 120
+  - 200
+  xlabel: "Offline jet $p_T$ (GeV)"
+  ylabel: "Trigger Efficiency ($p_T > <threshold>$ GeV, endcap)"
+  binning:
+    min: 0
+    max: 400
+    step: 10
+
+R3OffRefJetTrigger_forward:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Offline AK4 PUPPI jets (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) > 2.5"
+      - "abs({eta}) < 3.0"
+  test_objects:
+    L1Jet:SingleJet180: pt
+    hltAK4Jet:PFJet500: pt
+    hltTrigObjJet:PFJet500: pt
+    hltScoutPFJet:Pt500: pt
+  xlabel: "Offline jet $p_T$ (GeV)"
+  ylabel: Trigger Efficiency (forward)
+  binning:
+    min: 0
+    max: 800
+    step: 20
+
+R3OffRefJetThresholds_forward:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Offline AK4 PUPPI jets (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) > 2.5"
+      - "abs({eta}) < 3.0"
+  test_objects:
+    L1Jet:extended: pt
+    hltAK4Jet:extended: pt
+    hltScoutPFJet:extended: pt
+  thresholds:
+  - 60
+  - 120
+  - 200
+  xlabel: "Offline jet $p_T$ (GeV)"
+  ylabel: "Trigger Efficiency ($p_T > <threshold>$ GeV, forward)"
+  binning:
+    min: 0
+    max: 400
+    step: 10
+
+R3OffRefJetTrigger_HF:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Offline AK4 PUPPI jets (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) > 3.0"
+      - "abs({eta}) < 5.0"
+  test_objects:
+    L1Jet:SingleJet180: pt
+    hltAK4Jet:PFJet500: pt
+    hltTrigObjJet:PFJet500: pt
+    hltScoutPFJet:Pt500: pt
+  xlabel: "Offline jet $p_T$ (GeV)"
+  ylabel: Trigger Efficiency (HF)
+  binning:
+    min: 0
+    max: 800
+    step: 20
+
+R3OffRefJetThresholds_HF:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Offline AK4 PUPPI jets (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) > 3.0"
+      - "abs({eta}) < 5.0"
+  test_objects:
+    L1Jet:extended: pt
+    hltAK4Jet:extended: pt
+    hltScoutPFJet:extended: pt
+  thresholds:
+  - 60
+  - 120
+  - 200
+  xlabel: "Offline jet $p_T$ (GeV)"
+  ylabel: "Trigger Efficiency ($p_T > <threshold>$ GeV, HF)"
+  binning:
+    min: 0
+    max: 400
+    step: 10
+

@@ -1,0 +1,19 @@
+# Run-3 plots on the full cache R3nano_2026HLTv5, one job per line "<tag> <command> [args...]" of the job list
+# (default scripts/run3/plots_run3_jobs.txt; ~1M ttbar events: up to ~12 GB and ~1 h for the jet plots).
+# Outputs go to outputs/R3nano_2026HLTv5/ of the submitting checkout.
+#   export _myschedd_POOL=eossubmit _condor_CONDOR_HOST="tweetybird04.cern.ch, tweetybird03.cern.ch"
+#   condor_submit scripts/run3/plots_run3.sub [joblist=<file>]
+checkout       = $ENV(PWD)
+logdir         = $(checkout)/condor_logs
+executable     = $(checkout)/scripts/run3/run3_job.sh
+arguments      = $(checkout) $(cmd)
+output         = $(logdir)/plots_r3_$(tag).out
+error          = $(logdir)/plots_r3_$(tag).err
+log            = $(logdir)/plots_r3.log
+request_cpus   = 1
+request_memory = 16000
++JobFlavour    = "workday"
+if ! defined joblist
+  joblist = scripts/run3/plots_run3_jobs.txt
+endif
+queue tag, cmd from $(joblist)

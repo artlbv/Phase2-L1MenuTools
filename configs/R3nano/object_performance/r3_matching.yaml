@@ -1,0 +1,396 @@
+# Run 3 (2026 HLT re-run, cache R3nano_2026HLTv5): offline, L1 and HLT objects matched to gen, efficiency vs gen pT.
+#   object_performance configs/R3nano/object_performance/r3_matching.yaml --version R3nano_2026HLTv5
+# Objects: configs/R3nano/objects/{offline,l1,hlt}.yaml. Leptons: gen e / mu from W decays (GenPart pruned by the
+# cacher; motherPdgId = first ancestor with a different pdgId), leading one per event; ttbar (TT) and HH->bbWW
+# (HHbbWW). Taus: gen visible taus, HH->bbtautau (HHTo2B2Tau) and ttbar. Jets: gen jets in ttbar. b jets: gen b quarks
+# from H in HH->bbWW.
+# hltTrigObj*: path-filter objects of the ORIGINAL Winter25 HLT (stored only if some filter passed; see hlt.yaml);
+# hltScout*: scouting objects of the 2026 re-run (filled in every MC event); hltAK4Jet / hltAK4JetPNet: full tables
+# of the 2026 re-run. L1 muons matched with the eta / phi extrapolated to the vertex. No event weights (the HH samples
+# have ~5% negative genWeight, see README).
+
+R3MuonMatching_TT_barrel:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenPart
+    x_arg: pt
+    label: Gen Muons (from W)
+    cuts:
+      object:
+      - "abs({pdgId}) == 13"
+      - "abs({motherPdgId}) == 24"
+      - "abs({eta}) < 0.83"
+  test_objects:
+    offMuon:tight: pt
+    offMuon:default: pt
+    L1Mu:default: pt
+    hltTrigObjMuon:default: pt
+    hltScoutMuon:default: pt
+  xlabel: "Gen. $p_T$ (GeV)"
+  ylabel: Matching Efficiency (barrel)
+  binning:
+    min: 0
+    max: 150
+    step: 5
+
+R3MuonMatching_TT_overlap:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenPart
+    x_arg: pt
+    label: Gen Muons (from W)
+    cuts:
+      object:
+      - "abs({pdgId}) == 13"
+      - "abs({motherPdgId}) == 24"
+      - "abs({eta}) > 0.83"
+      - "abs({eta}) < 1.24"
+  test_objects:
+    offMuon:tight: pt
+    offMuon:default: pt
+    L1Mu:default: pt
+    hltTrigObjMuon:default: pt
+    hltScoutMuon:default: pt
+  xlabel: "Gen. $p_T$ (GeV)"
+  ylabel: Matching Efficiency (overlap)
+  binning:
+    min: 0
+    max: 150
+    step: 5
+
+R3MuonMatching_TT_endcap:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenPart
+    x_arg: pt
+    label: Gen Muons (from W)
+    cuts:
+      object:
+      - "abs({pdgId}) == 13"
+      - "abs({motherPdgId}) == 24"
+      - "abs({eta}) > 1.24"
+      - "abs({eta}) < 2.4"
+  test_objects:
+    offMuon:tight: pt
+    offMuon:default: pt
+    L1Mu:default: pt
+    hltTrigObjMuon:default: pt
+    hltScoutMuon:default: pt
+  xlabel: "Gen. $p_T$ (GeV)"
+  ylabel: Matching Efficiency (endcap)
+  binning:
+    min: 0
+    max: 150
+    step: 5
+
+R3MuonMatching_HHbbWW_inclusive:
+  sample: HHbbWW
+  version: R3nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenPart
+    x_arg: pt
+    label: Gen Muons (from W)
+    cuts:
+      object:
+      - "abs({pdgId}) == 13"
+      - "abs({motherPdgId}) == 24"
+      - "abs({eta}) < 2.4"
+  test_objects:
+    offMuon:tight: pt
+    offMuon:default: pt
+    L1Mu:default: pt
+    hltTrigObjMuon:default: pt
+    hltScoutMuon:default: pt
+  xlabel: "Gen. $p_T$ (GeV)"
+  ylabel: Matching Efficiency (inclusive)
+  binning:
+    min: 0
+    max: 150
+    step: 5
+
+R3ElectronMatching_TT_barrel:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenPart
+    x_arg: pt
+    label: Gen Electrons (from W)
+    cuts:
+      object:
+      - "abs({pdgId}) == 11"
+      - "abs({motherPdgId}) == 24"
+      - "abs({eta}) < 1.479"
+  test_objects:
+    offElectron:tight: pt
+    offElectron:default: pt
+    L1EG:default: pt
+    hltTrigObjElectron:default: pt
+    hltScoutElectron:default: pt
+  xlabel: "Gen. $p_T$ (GeV)"
+  ylabel: Matching Efficiency (barrel)
+  binning:
+    min: 0
+    max: 150
+    step: 5
+
+R3ElectronMatching_TT_endcap:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenPart
+    x_arg: pt
+    label: Gen Electrons (from W)
+    cuts:
+      object:
+      - "abs({pdgId}) == 11"
+      - "abs({motherPdgId}) == 24"
+      - "abs({eta}) > 1.479"
+      - "abs({eta}) < 2.5"
+  test_objects:
+    offElectron:tight: pt
+    offElectron:default: pt
+    L1EG:default: pt
+    hltTrigObjElectron:default: pt
+    hltScoutElectron:default: pt
+  xlabel: "Gen. $p_T$ (GeV)"
+  ylabel: Matching Efficiency (endcap)
+  binning:
+    min: 0
+    max: 150
+    step: 5
+
+R3ElectronMatching_HHbbWW_inclusive:
+  sample: HHbbWW
+  version: R3nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenPart
+    x_arg: pt
+    label: Gen Electrons (from W)
+    cuts:
+      object:
+      - "abs({pdgId}) == 11"
+      - "abs({motherPdgId}) == 24"
+      - "abs({eta}) < 2.5"
+  test_objects:
+    offElectron:tight: pt
+    offElectron:default: pt
+    L1EG:default: pt
+    hltTrigObjElectron:default: pt
+    hltScoutElectron:default: pt
+  xlabel: "Gen. $p_T$ (GeV)"
+  ylabel: Matching Efficiency (inclusive)
+  binning:
+    min: 0
+    max: 150
+    step: 5
+
+R3TauMatching_HHTo2B2Tau_barrel:
+  sample: HHTo2B2Tau
+  version: R3nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenVisTau
+    x_arg: pt
+    label: Gen Visible Taus
+    cuts:
+      object:
+      - "abs({eta}) < 1.5"
+  test_objects:
+    offTau:default: pt
+    offTau:MediumDeepTau: pt
+    L1Tau:default: pt
+    L1Tau:Iso: pt
+    hltTrigObjTau:default: pt
+    hltAK4JetPNet:TauhMediumNoPt: pt
+  xlabel: "Gen. visible $\\tau$ $p_T$ (GeV)"
+  ylabel: Matching Efficiency (barrel)
+  binning:
+    min: 0
+    max: 200
+    step: 10
+
+R3TauMatching_HHTo2B2Tau_endcap:
+  sample: HHTo2B2Tau
+  version: R3nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenVisTau
+    x_arg: pt
+    label: Gen Visible Taus
+    cuts:
+      object:
+      - "abs({eta}) > 1.5"
+      - "abs({eta}) < 2.1"
+  test_objects:
+    offTau:default: pt
+    offTau:MediumDeepTau: pt
+    L1Tau:default: pt
+    L1Tau:Iso: pt
+    hltTrigObjTau:default: pt
+    hltAK4JetPNet:TauhMediumNoPt: pt
+  xlabel: "Gen. visible $\\tau$ $p_T$ (GeV)"
+  ylabel: Matching Efficiency (endcap)
+  binning:
+    min: 0
+    max: 200
+    step: 10
+
+R3TauMatching_TT_inclusive:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenVisTau
+    x_arg: pt
+    label: Gen Visible Taus
+    cuts:
+      object:
+      - "abs({eta}) < 2.1"
+  test_objects:
+    offTau:default: pt
+    offTau:MediumDeepTau: pt
+    L1Tau:default: pt
+    L1Tau:Iso: pt
+    hltTrigObjTau:default: pt
+    hltAK4JetPNet:TauhMediumNoPt: pt
+  xlabel: "Gen. visible $\\tau$ $p_T$ (GeV)"
+  ylabel: Matching Efficiency (inclusive, |eta| < 2.1)
+  binning:
+    min: 0
+    max: 200
+    step: 10
+
+R3JetMatching_TT_barrel:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenJet
+    x_arg: pt
+    label: Gen Jets
+    cuts:
+      object:
+      - "abs({eta}) < 1.3"
+  test_objects:
+    offJet:extended: pt
+    hltAK4Jet:extended: pt
+    L1Jet:extended: pt
+    hltScoutPFJet:extended: pt
+    hltAK4JetPNet:default: pt
+  xlabel: "Gen. jet $p_T$ (GeV)"
+  ylabel: Matching Efficiency (barrel)
+  binning:
+    min: 0
+    max: 500
+    step: 10
+
+R3JetMatching_TT_endcap:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenJet
+    x_arg: pt
+    label: Gen Jets
+    cuts:
+      object:
+      - "abs({eta}) > 1.3"
+      - "abs({eta}) < 2.5"
+  test_objects:
+    offJet:extended: pt
+    hltAK4Jet:extended: pt
+    L1Jet:extended: pt
+    hltScoutPFJet:extended: pt
+    hltAK4JetPNet:default: pt
+  xlabel: "Gen. jet $p_T$ (GeV)"
+  ylabel: Matching Efficiency (endcap)
+  binning:
+    min: 0
+    max: 500
+    step: 10
+
+R3JetMatching_TT_forward:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenJet
+    x_arg: pt
+    label: Gen Jets
+    cuts:
+      object:
+      - "abs({eta}) > 2.5"
+      - "abs({eta}) < 3.0"
+  test_objects:
+    offJet:extended: pt
+    hltAK4Jet:extended: pt
+    L1Jet:extended: pt
+    hltScoutPFJet:extended: pt
+  xlabel: "Gen. jet $p_T$ (GeV)"
+  ylabel: Matching Efficiency (forward)
+  binning:
+    min: 0
+    max: 500
+    step: 10
+
+R3JetMatching_TT_HF:
+  sample: TT
+  version: R3nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenJet
+    x_arg: pt
+    label: Gen Jets
+    cuts:
+      object:
+      - "abs({eta}) > 3.0"
+      - "abs({eta}) < 5.0"
+  test_objects:
+    offJet:extended: pt
+    hltAK4Jet:extended: pt
+    L1Jet:extended: pt
+    hltScoutPFJet:extended: pt
+  xlabel: "Gen. jet $p_T$ (GeV)"
+  ylabel: Matching Efficiency (HF)
+  binning:
+    min: 0
+    max: 500
+    step: 10
+
+R3BJetMatching_HHbbWW:
+  sample: HHbbWW
+  version: R3nano
+  match_test_to_ref: true
+  reference_object:
+    object: GenPart
+    x_arg: pt
+    label: Gen b quarks (from H)
+    cuts:
+      object:
+      - "abs({pdgId}) == 5"
+      - "abs({motherPdgId}) == 25"
+      - "abs({eta}) < 2.4"
+  test_objects:
+    offJet:default: pt
+    hltAK4Jet:default: pt
+    hltAK4JetPNet:default: pt
+    hltAK4JetPNet:BvsAll0p55: pt
+    L1Jet:default: pt
+    hltScoutPFJet:default: pt
+  xlabel: "Gen. b quark $p_T$ (GeV)"
+  ylabel: Matching Efficiency (|eta| < 2.4)
+  binning:
+    min: 0
+    max: 300
+    step: 10
+

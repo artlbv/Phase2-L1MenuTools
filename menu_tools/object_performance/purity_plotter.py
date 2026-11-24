@@ -22,7 +22,7 @@ from menu_tools.object_performance.plotter import Plotter
 from menu_tools.object_performance.purity_collection import PurityCollection
 from menu_tools.utils import utils
 from menu_tools.utils.objects import Object, trigger_level
-from menu_tools.utils.plotting import add_watermark
+from menu_tools.utils.plotting import add_watermark, cms_label_kwargs, cms_title_prefix
 from menu_tools.utils.sample_labels import wrap_title
 
 
@@ -204,7 +204,7 @@ class PurityPlotter(Plotter):
         quantity, vs = plot["quantity"], plot["vs"]
         fig, ax = plt.subplots(figsize=(10, 10))
         hep.cms.label(
-            ax=ax, llabel="Phase-2 Simulation", com=14, rlabel=f"{self.pu_value} PU"
+            ax=ax, **cms_label_kwargs(getattr(self, "version", ""), self.pu_value)
         )
         edges = np.asarray(plot["edges"], dtype=float)
         if vs == "threshold":

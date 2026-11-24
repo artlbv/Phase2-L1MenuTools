@@ -6,6 +6,22 @@ import matplotlib.figure
 import matplotlib.text
 
 
+def cms_label_kwargs(version, pu_value=200) -> dict:
+    """Keyword arguments of `hep.cms.label` for a plot of cache `version`.
+
+    Run-3 caches (version starting with "R3", e.g. R3nano_2026HLTv5): "Simulation", 13.6 TeV, "Run 3";
+    every other version: the Phase-2 default ("Phase-2 Simulation", 14 TeV, "<pu_value> PU").
+    """
+    if str(version).startswith("R3"):
+        return {"llabel": "Simulation", "com": 13.6, "rlabel": "Run 3 (13.6 TeV)"}
+    return {"llabel": "Phase-2 Simulation", "com": 14, "rlabel": f"{pu_value} PU"}
+
+
+def cms_title_prefix(version) -> str:
+    """Text prefix of figure titles: "CMS Simulation" (Run 3) or "CMS Phase-2 Simulation"."""
+    return "CMS Simulation" if str(version).startswith("R3") else "CMS Phase-2 Simulation"
+
+
 def add_watermark(
     ax: matplotlib.axes.Axes,
     text: str,

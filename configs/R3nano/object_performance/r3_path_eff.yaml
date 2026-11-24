@@ -1,0 +1,322 @@
+# Run 3: event-level efficiency of the 2026 L1 seeds and HLT paths (re-run bits; no object matching) vs offline (or gen)
+# references (cache R3nano_2026HLTv5):
+#   object_performance configs/R3nano/object_performance/r3_path_eff.yaml --version R3nano_2026HLTv5
+# These are the 2026-menu decisions (the HLT bits include the L1 seed). The *_pHLT curves are the same path in the
+# original Winter25 HLT of the input (the menu the TrigObj objects come from). Seeds: hltL1s* of the CMSSW_16_1_2 HLT_GRun.
+# The bit can fire on another object of the event than the plotted one (e.g. the second lepton of dileptonic ttbar).
+
+R3PathEff_IsoMu24:
+  sample: TT
+  version: R3nano
+  reference_object:
+    object: offMuon
+    x_arg: pt
+    label: "Leading offline muon (tight ID, iso), $|\\eta| < 2.4$"
+    cuts:
+      object:
+      - "{tightId}"
+      - "{pfRelIso04_all} < 0.15"
+      - "abs({eta}) < 2.4"
+  path_efficiency:
+    paths:
+      '2026':
+        L1:
+        - L1_SingleMu22
+        HLT:
+        - HLT_IsoMu24
+        curves:
+        - L1
+        - HLT
+        - HLT_given_L1
+        labels:
+          L1: L1_SingleMu22
+          HLT: HLT_IsoMu24 (2026 re-run)
+          HLT_given_L1: HLT_IsoMu24 / L1
+      orig:
+        HLT:
+        - HLT_IsoMu24_pHLT
+        curves:
+        - HLT
+        labels:
+          HLT: HLT_IsoMu24 (orig. Winter25 HLT)
+    plateau_min: 30
+  binning:
+    min: 0
+    max: 100
+    step: 2
+  xlabel: "Leading offline muon $p_T$ (GeV)"
+  ylabel: Efficiency
+
+R3PathEff_Ele32:
+  sample: TT
+  version: R3nano
+  reference_object:
+    object: offElectron
+    x_arg: pt
+    label: "Leading offline electron (cut-based tight), $|\\eta_{SC}| < 2.5$"
+    cuts:
+      object:
+      - "{cutBased} >= 4"
+      - "abs({scEta}) < 2.5"
+  path_efficiency:
+    paths:
+      '2026':
+        L1:
+        - L1_SingleLooseIsoEG26er2p5
+        - L1_SingleLooseIsoEG26er1p5
+        - L1_SingleLooseIsoEG28er2p5
+        - L1_SingleLooseIsoEG28er2p1
+        - L1_SingleLooseIsoEG28er1p5
+        - L1_SingleLooseIsoEG30er2p5
+        - L1_SingleLooseIsoEG30er1p5
+        - L1_SingleEG26er2p5
+        - L1_SingleEG38er2p5
+        - L1_SingleEG40er2p5
+        - L1_SingleEG42er2p5
+        - L1_SingleEG45er2p5
+        - L1_SingleEG60
+        - L1_SingleEG34er2p5
+        - L1_SingleEG36er2p5
+        - L1_SingleIsoEG24er2p1
+        - L1_SingleIsoEG26er2p1
+        - L1_SingleIsoEG28er2p1
+        - L1_SingleIsoEG30er2p1
+        - L1_SingleIsoEG32er2p1
+        - L1_SingleIsoEG26er2p5
+        - L1_SingleIsoEG28er2p5
+        - L1_SingleIsoEG30er2p5
+        - L1_SingleIsoEG32er2p5
+        - L1_SingleIsoEG34er2p5
+        HLT:
+        - HLT_Ele32_WPTight_Gsf
+        curves:
+        - L1
+        - HLT
+        - HLT_given_L1
+        labels:
+          L1: L1 SingleEG OR (hltL1sSingleEGor)
+          HLT: HLT_Ele32_WPTight_Gsf (2026 re-run)
+          HLT_given_L1: HLT / L1
+      orig:
+        HLT:
+        - HLT_Ele32_WPTight_Gsf_pHLT
+        curves:
+        - HLT
+        labels:
+          HLT: HLT_Ele32_WPTight_Gsf (orig. Winter25 HLT)
+    plateau_min: 40
+  binning:
+    min: 0
+    max: 100
+    step: 2
+  xlabel: "Leading offline electron $p_T$ (GeV)"
+  ylabel: Efficiency
+
+R3PathEff_DiTau:
+  sample: HHTo2B2Tau
+  version: R3nano
+  reference_object:
+    object: offTau
+    x_arg: pt
+    rank: 2
+    label: "Subleading offline $\\tau_h$ (DeepTau Medium), $|\\eta| < 2.1$"
+    cuts:
+      object:
+      - "{idDecayModeNewDMs}"
+      - "{idDeepTau2018v2p5VSjet} >= 5"
+      - "{idDeepTau2018v2p5VSe} >= 2"
+      - "{idDeepTau2018v2p5VSmu} >= 1"
+      - "abs({eta}) < 2.1"
+  path_efficiency:
+    paths:
+      PNet:
+        L1:
+        - L1_DoubleIsoTau32er2p1
+        - L1_DoubleIsoTau34er2p1
+        - L1_DoubleIsoTau35er2p1
+        - L1_DoubleIsoTau36er2p1
+        - L1_DoubleTau70er2p1
+        HLT:
+        - HLT_DoublePNetTauhPFJet30_Medium_L2NN_eta2p3
+        curves:
+        - L1
+        - HLT
+        - HLT_given_L1
+        labels:
+          L1: L1 DoubleIsoTau32-36er2p1 OR DoubleTau70er2p1
+          HLT: HLT_DoublePNetTauhPFJet30_Medium (2026)
+          HLT_given_L1: PNet Medium / L1
+      DeepTau:
+        HLT:
+        - HLT_DoubleMediumDeepTauPFTauHPS35_L2NN_eta2p1
+        curves:
+        - HLT
+        labels:
+          HLT: HLT_DoubleMediumDeepTauPFTauHPS35 (2026)
+    plateau_min: 60
+  binning:
+    min: 0
+    max: 150
+    step: 5
+  xlabel: "Subleading offline $\\tau_h$ $p_T$ (GeV)"
+  ylabel: Efficiency
+
+R3PathEff_PFJet500:
+  sample: TT
+  version: R3nano
+  reference_object:
+    object: offJet
+    x_arg: pt
+    label: Leading offline AK4 PUPPI jet (tight ID)
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "abs({eta}) < 5"
+  path_efficiency:
+    L1:
+    - L1_SingleJet160er2p5
+    - L1_SingleJet180
+    - L1_SingleJet200
+    HLT:
+    - HLT_PFJet500
+    curves:
+    - L1
+    - HLT
+    - HLT_given_L1
+    labels:
+      L1: L1 SingleJet160er2p5 OR 180 OR 200
+      HLT: HLT_PFJet500
+    plateau_min: 600
+  binning:
+    min: 0
+    max: 900
+    step: 25
+  xlabel: "Leading offline jet $p_T$ (GeV)"
+  ylabel: Efficiency
+
+R3PathEff_PFHT1050:
+  sample: TT
+  version: R3nano
+  reference_object:
+    object: offJet
+    x_arg: pt
+    trafo: HT
+    label: "Offline HT (AK4 PUPPI, tight ID, $p_T$ > 30, $|\\eta| < 2.4$)"
+    cuts:
+      object:
+      - "{jetIdTight}"
+      - "{pt} > 30"
+      - "abs({eta}) < 2.4"
+  path_efficiency:
+    L1:
+    - L1_HTT120er
+    - L1_HTT160er
+    - L1_HTT200er
+    - L1_HTT255er
+    - L1_HTT280er
+    - L1_HTT280er_QuadJet_70_55_40_35_er2p5
+    - L1_HTT320er_QuadJet_80_60_er2p1_45_40_er2p3
+    - L1_HTT320er_QuadJet_80_60_er2p1_50_45_er2p3
+    - L1_HTT320er
+    - L1_HTT360er
+    - L1_ETT2000
+    - L1_HTT400er
+    - L1_HTT450er
+    HLT:
+    - HLT_PFHT1050
+    curves:
+    - L1
+    - HLT
+    - HLT_given_L1
+    labels:
+      L1: L1 HTT OR (hltL1sAllHTTSeeds)
+      HLT: HLT_PFHT1050
+    plateau_min: 1200
+  binning:
+    min: 0
+    max: 1600
+    step: 50
+  xlabel: Offline HT (GeV)
+  ylabel: Efficiency
+
+R3PathEff_PFMET120:
+  sample: TT
+  version: R3nano
+  reference_object:
+    object: GenMET
+    x_arg: pt
+    label: Gen MET
+  path_efficiency:
+    paths:
+      MET:
+        L1:
+        - L1_ETMHF70
+        - L1_ETMHF80
+        - L1_ETMHF90
+        - L1_ETMHF100
+        - L1_ETMHF110
+        - L1_ETMHF120
+        - L1_ETMHF130
+        - L1_ETMHF140
+        - L1_ETMHF150
+        - L1_ETM150
+        HLT:
+        - HLT_PFMET120_PFMHT120_IDTight
+        curves:
+        - L1
+        - HLT
+        - HLT_given_L1
+        labels:
+          L1: L1 ETMHF70-150 OR ETM150
+          HLT: HLT_PFMET120_PFMHT120_IDTight
+      NoMu:
+        HLT:
+        - HLT_PFMETNoMu120_PFMHTNoMu120_IDTight
+        curves:
+        - HLT
+        labels:
+          HLT: HLT_PFMETNoMu120_PFMHTNoMu120_IDTight
+    plateau_min: 250
+  binning:
+    min: 0
+    max: 500
+    step: 20
+  xlabel: Gen MET (GeV)
+  ylabel: Efficiency
+
+R3PathEff_PFMET120_offRef:
+  sample: TT
+  version: R3nano
+  reference_object:
+    object: offPuppiMET
+    x_arg: pt
+    label: Offline PUPPI MET (type-1)
+  path_efficiency:
+    L1:
+    - L1_ETMHF70
+    - L1_ETMHF80
+    - L1_ETMHF90
+    - L1_ETMHF100
+    - L1_ETMHF110
+    - L1_ETMHF120
+    - L1_ETMHF130
+    - L1_ETMHF140
+    - L1_ETMHF150
+    - L1_ETM150
+    HLT:
+    - HLT_PFMET120_PFMHT120_IDTight
+    curves:
+    - L1
+    - HLT
+    - HLT_given_L1
+    labels:
+      L1: L1 ETMHF70-150 OR ETM150
+      HLT: HLT_PFMET120_PFMHT120_IDTight
+    plateau_min: 250
+  binning:
+    min: 0
+    max: 500
+    step: 20
+  xlabel: Offline PUPPI MET (GeV)
+  ylabel: Efficiency
+

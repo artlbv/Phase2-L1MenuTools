@@ -38,7 +38,7 @@ from menu_tools.object_performance.resolution_collection import (
 from menu_tools.object_performance.split import OTHER, category_counts, safe_name
 from menu_tools.utils import utils
 from menu_tools.utils.objects import Object, trigger_level
-from menu_tools.utils.plotting import add_watermark
+from menu_tools.utils.plotting import add_watermark, cms_label_kwargs, cms_title_prefix
 from menu_tools.utils.sample_labels import legend_title
 
 
@@ -204,7 +204,7 @@ class ResolutionPlotter(Plotter):
             gridspec_kw={"height_ratios": [1, 1], "hspace": 0.05},
         )
         hep.cms.label(
-            ax=ax_med, llabel="Phase-2 Simulation", com=14, rlabel=f"{self.pu_value} PU"
+            ax=ax_med, **cms_label_kwargs(getattr(self, "version", ""), self.pu_value)
         )
         edges = self.res_cfg.vs_edges(vs)
         x = 0.5 * (edges[1:] + edges[:-1])
@@ -344,9 +344,7 @@ class ResolutionPlotter(Plotter):
             axes[i // ncols][i % ncols].set_visible(False)
         hep.cms.label(
             ax=axes[0][0],
-            llabel="Phase-2 Simulation",
-            com=14,
-            rlabel=f"{self.pu_value} PU",
+            **cms_label_kwargs(self.version, self.pu_value),
             fontsize=16,
         )
         fig.tight_layout()
@@ -455,9 +453,11 @@ class ResolutionPlotter(Plotter):
                 ax.legend(loc="upper right", frameon=False, fontsize=7)
             sample = self.cfg.sample_label
             fig.suptitle(
-                "CMS Phase-2 Simulation  -  "
+                cms_title_prefix(self.version)
+                + "  -  "
                 + (f"{sample}, " if sample else "")
-                + f"{self.plot_name}, {self.version}  ({self.pu_value} PU)",
+                + f"{self.plot_name}, {self.version}"
+                + ("" if str(self.version).startswith("R3") else f"  ({self.pu_value} PU)"),
                 fontsize=13,
                 y=1.0,
             )

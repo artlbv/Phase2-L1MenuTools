@@ -1,0 +1,20 @@
+# Run-3 cache R3nano_2026HLTv5: one job per line "<sample> <files per job> <job>" of the job list
+# (scripts/run3/cache_run3_jobs.txt: TT 28 x 15 files, HHbbWW 6 x 11, HHTo2B2Tau 16 x 15), writing chunks to
+# $MENU_TOOLS_CACHE/R3nano_2026HLTv5/chunks/. Submit from the checkout (code = submit dir), with the EOS submit pool:
+#   export _myschedd_POOL=eossubmit _condor_CONDOR_HOST="tweetybird04.cern.ch, tweetybird03.cern.ch"
+#   condor_submit scripts/run3/cache_run3.sub
+# Then merge + check + sums: scripts/run3/cache_run3_post.sub (or locally, see the README).
+checkout       = $ENV(PWD)
+logdir         = $(checkout)/condor_logs
+executable     = $(checkout)/scripts/run3/run3_job.sh
+arguments      = $(checkout) python3 scripts/run3/make_run3_cache.py --sample $(sample) --files-per-job $(fpj) --job $(job)
+output         = $(logdir)/cache_r3_$(sample).$(job).out
+error          = $(logdir)/cache_r3_$(sample).$(job).err
+log            = $(logdir)/cache_r3.log
+request_cpus   = 1
+request_memory = 4000
++JobFlavour    = "microcentury"
+if ! defined joblist
+  joblist = scripts/run3/cache_run3_jobs.txt
+endif
+queue sample, fpj, job from $(joblist)

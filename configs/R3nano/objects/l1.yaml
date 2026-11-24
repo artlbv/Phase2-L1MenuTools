@@ -1,0 +1,191 @@
+# Run-3 L1 objects (Stage-2 nano L1Mu / L1EG / L1Tau / L1Jet / L1EtSum, bx == 0 only; cache R3nano_2026HLTv5).
+# The L1 objects are the Winter25 emulation stored in the RAW; the uGT was re-emulated with the 2026 L1 menu
+# (L1REPACK:uGT), whose bits are in the `L1` record.
+#
+# The seed ids below ("SingleMu22", "LooseIsoEG30er2p5", ...) contain the seed threshold and eta range and
+# reproduce the 2026 L1 menu bits event by event on 32,895 ttbar events (L1_SingleMu22, L1_SingleIsoEG28/30er2p1,
+# L1_SingleIsoEG30er2p5, L1_SingleLooseIsoEG26/30er2p5, L1_SingleEG36er2p5, L1_DoubleIsoTau34er2p1 (both legs),
+# L1_SingleJet180, L1_HTT280er, L1_ETMHF90, L1_ETM150: 0 differences), with:
+#  - pT thresholds: pt >= threshold (L1 LSB 0.5 GeV);
+#  - "erX" eta ranges: -X <= eta < X with the L1 eta bins (er2p1: -2.1315 <= eta < 2.1313, i.e. the bin at
+#    +2.1315 is outside, the one at -2.1315 inside), written as "{eta} > -2.14" and "{eta} < 2.13";
+#  - EG isolation: hwIso bit 0 = "Iso" (tight), bit 1 = "LooseIso"; tau isolation: hwIso bit 0;
+#  - muon quality: hwQual >= 12 for
+#    single-muon seeds, >= 8 for double-muon seeds.
+# Use the seed ids in turn-ons without a threshold (the threshold is in the id); the "default" ids for
+# matching efficiencies and resolutions.
+# L1Mu: eta / phi are the values extrapolated to the vertex (etaAtVtx / phiAtVtx, swapped by the cacher; the
+# muon-station values are etaSt / phiSt), so that the matching to gen / offline muons works with dR < 0.3.
+
+
+L1Mu:
+  label: "L1 Muon"
+  match_dR: 0.3
+  eta_ranges:
+    inclusive: [0, 7]
+    barrel: [0, 0.83]
+    overlap: [0.83, 1.24]
+    endcap: [1.24, 2.4]
+  ids:
+    default:
+      label: "L1 Muon, quality >= 12"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.4"
+          - "{hwQual} >= 12"
+    anyQual:
+      label: "L1 Muon, any quality"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.4"
+    SingleMu22:
+      label: "L1 SingleMu22"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.4"
+          - "{hwQual} >= 12"
+          - "{pt} >= 22"
+
+
+L1EG:
+  label: "L1 EG"
+  match_dR: 0.2
+  eta_ranges:
+    inclusive: [0, 7]
+    barrel: [0, 1.479]
+    endcap: [1.479, 2.5]
+  ids:
+    default:
+      label: "L1 EG, |eta| < 2.5"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.53"
+    LooseIso:
+      label: "L1 EG, loose iso"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.53"
+          - "(({hwIso} >> 1) & 1) == 1"
+    Iso:
+      label: "L1 EG, iso"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.53"
+          - "({hwIso} & 1) == 1"
+    LooseIsoEG30er2p5:
+      label: "L1 SingleLooseIsoEG30er2p5"
+      cuts:
+        inclusive:
+          - "{eta} > -2.53"
+          - "{eta} < 2.52"
+          - "(({hwIso} >> 1) & 1) == 1"
+          - "{pt} >= 30"
+    IsoEG30er2p1:
+      label: "L1 SingleIsoEG30er2p1"
+      cuts:
+        inclusive:
+          - "{eta} > -2.14"
+          - "{eta} < 2.13"
+          - "({hwIso} & 1) == 1"
+          - "{pt} >= 30"
+    EG36er2p5:
+      label: "L1 SingleEG36er2p5"
+      cuts:
+        inclusive:
+          - "{eta} > -2.53"
+          - "{eta} < 2.52"
+          - "{pt} >= 36"
+
+
+L1Tau:
+  label: "L1 Tau"
+  match_dR: 0.3
+  eta_ranges:
+    inclusive: [0, 7]
+    barrel: [0, 1.5]
+    endcap: [1.5, 2.13]
+  ids:
+    default:
+      label: "L1 Tau, |eta| < 2.1"
+      cuts:
+        inclusive:
+          - "{eta} > -2.14"
+          - "{eta} < 2.13"
+    Iso:
+      label: "L1 Tau, iso, |eta| < 2.1"
+      cuts:
+        inclusive:
+          - "{eta} > -2.14"
+          - "{eta} < 2.13"
+          - "({hwIso} & 1) == 1"
+    # one leg of L1_DoubleIsoTau34er2p1 (the seed of the HLT di-tau paths is the OR of DoubleIsoTau32/34/35/36er2p1
+    # and DoubleTau70er2p1; 34 is the lowest unprescaled threshold in the 2026 menu at the time)
+    IsoTau34er2p1:
+      label: "L1 IsoTau34er2p1 (di-tau leg)"
+      cuts:
+        inclusive:
+          - "{eta} > -2.14"
+          - "{eta} < 2.13"
+          - "({hwIso} & 1) == 1"
+          - "{pt} >= 34"
+
+
+L1Jet:
+  label: "L1 Jet"
+  match_dR: 0.3
+  eta_ranges:
+    inclusive: [0, 7]
+    barrel: [0, 1.3]
+    endcap: [1.3, 2.5]
+    forward: [2.5, 3.0]
+    HF: [3.0, 5.0]
+  ids:
+    default:
+      label: "L1 Jet, |eta| < 2.5"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.53"
+    extended:
+      label: "L1 Jet, |eta| < 5"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 5.2"
+    SingleJet180:
+      label: "L1 SingleJet180"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 5.2"
+          - "{pt} >= 180"
+
+
+# L1 energy sums, one entry per type and event (etSumType = l1t::EtSum::EtSumType): 0 ETT, 1 HTT (jets pT > 30,
+# |eta| < 2.4), 2 ETM, 3 HTM, 8 ETMHF (with HF), 16 ETTEM, 20 HTMHF, 21 tower count; seeds L1_HTT<X>er cut on
+# type 1 (>= X), L1_ETMHF<X> on type 8, L1_ETM<X> on type 2.
+L1EtSum:
+  label: "L1 EtSum"
+  ids:
+    HTT:
+      label: "L1 HTT"
+      cuts:
+        inclusive:
+          - "{etSumType} == 1"
+    HTM:
+      label: "L1 HTM"
+      cuts:
+        inclusive:
+          - "{etSumType} == 3"
+    ETM:
+      label: "L1 ETM"
+      cuts:
+        inclusive:
+          - "{etSumType} == 2"
+    ETMHF:
+      label: "L1 ETMHF"
+      cuts:
+        inclusive:
+          - "{etSumType} == 8"
+    HTMHF:
+      label: "L1 HTMHF"
+      cuts:
+        inclusive:
+          - "{etSumType} == 20"

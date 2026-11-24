@@ -1,0 +1,325 @@
+# Run-3 HLT objects (cache R3nano_2026HLTv5, scripts/run3/make_run3_cache.py). Three kinds:
+#
+# 1. hltTrigObj*: the nano TrigObj table split by id (11 e, 22 gamma, 13 mu, 15 tau, 1 jet, 6 AK8 jet, 2 MET,
+#    3 HT, 4 MHT), with filterBits (PhysicsTools/NanoAOD/python/triggerObjects_cff.py of CMSSW_16_1_2).
+#    These are PATH-FILTER objects: only candidates that passed some saveTags filter are stored, so an
+#    "efficiency" of a TrigObj id is the efficiency to pass that filter (incl. its L1 seed), not a
+#    reconstruction efficiency.
+#    CAVEAT: in this production TrigObj comes from slimmedPatTrigger + TriggerResults::HLT of the input MINIAOD,
+#    i.e. the ORIGINAL Winter25 HLT menu (2025 GRun), NOT the 2026 GRun re-run whose bits are HLT_* (plain): the
+#    objects reproduce the *_pHLT bits (original HLT) event by event (IsoMu24, Mu50, Ele32_WPTight, PFJet500,
+#    DoublePNetTauhPFJet30_Medium: 0 events fired without an object) but not the re-run bits (e.g. ttbar,
+#    3,655 events: IsoMu24 15 / 526, Ele32 22 / 333 re-run events without an object).
+#    No MET objects (id 2) are stored in these samples.
+# 2. hltAK4Jet / hltAK4JetPNet: custom full tables of the 2026 re-run, filled in every event:
+#    hltAK4Jet = hltAK4PFJetsCorrected (pT > 20). On 32,895 ttbar events HT from these jets with pT > 30, |eta| < 2.5
+#    is > 1050 in every event where HLT_PFHT1050 fired and in 4 more (354 vs 350; PFHT890: 733 vs 717), and max jet
+#    pT > 500 in every HLT_PFJet500 event and 9 more (167 vs 158): the rest is the L1 seed and the calo pre-filter;
+#    hltAK4JetPNet = hltPFJetForBtag with the HLT ParticleNet scores (pT > 15, |eta| < 2.7).
+# 3. hltScout*: Run-3 PF scouting objects of the re-run (hltScoutingPFPacker / MuonPacker / EgammaPacker /
+#    PrimaryVertexPacker). In these MC samples DST_PFScouting_ZeroBias fires in every event (no prescales in
+#    MC), so the scouting collections are filled in every event; in data they exist only in scouting events.
+#    Scouting PF jets are uncorrected AK4 PF jets (no pileup subtraction, pT > 20), scouting MET the raw PF MET.
+#
+# The path-leg ids contain the HLT threshold (use them in turn-ons without `thresholds`).
+
+
+hltTrigObjMuon:
+  label: "HLT Muon (TrigObj)"
+  match_dR: 0.1
+  eta_ranges:
+    inclusive: [0, 7]
+    barrel: [0, 0.83]
+    overlap: [0.83, 1.24]
+    endcap: [1.24, 2.4]
+  ids:
+    default:
+      label: "HLT Muon (TrigObj, any filter)"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.4"
+    # filterBits bit 3 "1mu": hltL3crIsoL1*SingleMu*IsoFiltered* (single isolated muon paths: IsoMu24 / 27 ...);
+    # bit 1 "Iso". HLT_IsoMu24: L1_SingleMu22 + L3 pT > 24 + isolation.
+    IsoMu24:
+      label: "HLT IsoMu24 leg (TrigObj)"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.4"
+          - "(({filterBits} >> 3) & 1) == 1"
+          - "{pt} > 24"
+    # bit 10 "1mu (Mu50)": hltL3fL1sMu*L3Filtered50* / TkFiltered50*
+    Mu50:
+      label: "HLT Mu50 leg (TrigObj)"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.4"
+          - "(({filterBits} >> 10) & 1) == 1"
+          - "{pt} > 50"
+
+
+hltTrigObjElectron:
+  label: "HLT Electron (TrigObj)"
+  match_dR: 0.1
+  eta_ranges:
+    inclusive: [0, 7]
+    barrel: [0, 1.479]
+    endcap: [1.479, 2.5]
+  ids:
+    default:
+      label: "HLT Electron (TrigObj, any filter)"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.5"
+    # bit 1: hltEle*WPTight*TrackIsoFilter* (all WPTight electron paths: Ele30 / 32 / 35 ...); Ele32 = pT > 32
+    Ele32WPTight:
+      label: "HLT Ele32 WPTight leg (TrigObj)"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.5"
+          - "(({filterBits} >> 1) & 1) == 1"
+          - "{pt} > 32"
+
+
+hltTrigObjTau:
+  label: "HLT Tau (TrigObj)"
+  match_dR: 0.3
+  eta_ranges:
+    inclusive: [0, 7]
+    barrel: [0, 1.5]
+    endcap: [1.5, 2.3]
+  ids:
+    default:
+      label: "HLT Tau (TrigObj, any tau filter)"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.3"
+    # bit 11 "di-tau" (hlt*DoublePFTau*L1HLTMatched OR hltDoublePFJets30PNetTauhTag*WPL2DoubleTau) AND bit 4
+    # "PNet": the jets of HLT_DoublePNetTauhPFJet30_{Medium,Tight}_L2NN_eta2p3 (Medium WP or tighter). The
+    # stored pT is the corrected PF jet pT; the path cuts on the PNet-regressed pT (> 30).
+    DiTauPNet:
+      label: "HLT PNet di-tau leg (TrigObj)"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.3"
+          - "(({filterBits} >> 11) & 1) == 1"
+          - "(({filterBits} >> 4) & 1) == 1"
+    # bit 11 AND bit 3 "DeepTau" AND bit 28 "HPS": HLT_DoubleMediumDeepTauPFTauHPS35_L2NN_eta2p1 legs (pT > 35)
+    DiTauDeepTau35:
+      label: "HLT DeepTau HPS35 di-tau leg (TrigObj)"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.1"
+          - "(({filterBits} >> 11) & 1) == 1"
+          - "(({filterBits} >> 3) & 1) == 1"
+          - "(({filterBits} >> 28) & 1) == 1"
+          - "{pt} > 35"
+
+
+hltTrigObjJet:
+  label: "HLT Jet (TrigObj)"
+  match_dR: 0.3
+  ids:
+    default:
+      label: "HLT Jet (TrigObj, any jet filter)"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 5.2"
+    # bit 42: path HLT_PFJet* AND filter hltSinglePFJet*
+    PFJet500:
+      label: "HLT PFJet500 leg (TrigObj)"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 5.2"
+          - "(({filterBits} >> 42) & 1) == 1"
+          - "{pt} > 500"
+
+
+hltAK4Jet:
+  label: "HLT AK4 PF Jet"
+  match_dR: 0.3
+  eta_ranges:
+    inclusive: [0, 7]
+    barrel: [0, 1.3]
+    endcap: [1.3, 2.5]
+    forward: [2.5, 3.0]
+    HF: [3.0, 5.0]
+  ids:
+    default:
+      label: "HLT AK4 PF Jet (corrected), |eta| < 2.5"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.5"
+    extended:
+      label: "HLT AK4 PF Jet (corrected), |eta| < 5"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 5.2"
+    # HLT_PFJet500: hltSinglePFJet500 (pT > 500) on hltAK4PFJetsCorrected (+ calo jet > 450 matched, not applied)
+    PFJet500:
+      label: "HLT PFJet500 (AK4 PF jet pT > 500)"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 5.2"
+          - "{pt} > 500"
+
+
+# HLT ParticleNet on hltPFJetForBtag (2026 re-run). The di-tau WPs of HLT_DoublePNetTauhPFJet30_{Medium,Tight}_L2NN_eta2p3
+# (TauTagFilter hltDoublePFJets30PNetTauhTag{Medium,Tight}WPL2DoubleTau, CMSSW_16_1_2 HLT_GRun): TauhvsAll > t(pT),
+# piecewise linear in the PNet-regressed pT (ptCorr = pt x btagPNet_ptcorr) through (30, t1), (100, t2), (500, 0.001),
+# (1000, 0) with Medium t1 = 0.56, t2 = 0.47 and Tight t1 = 0.60, t2 = 0.50; ptCorr > 30, |eta| < 2.3.
+# Evaluated in the cacher as passTauhMedium / passTauhTight. NOT emulated: the matching of the jets to the L2NN tau
+# seeds (L1 DoubleIsoTau seeds passing the L2 CNN, dR < 0.5); so these ids are the PNet leg alone (on ttbar
+# events the "2 jets pass" emulation fires 4x as often as the path (1470 vs 335 events in 32,895 ttbar), 2.4x within
+# L1_DoubleIsoTau34er2p1 events, and misses 4 path events).
+hltAK4JetPNet:
+  label: "HLT PNet Jet"
+  match_dR: 0.3
+  eta_ranges:
+    inclusive: [0, 7]
+    barrel: [0, 1.5]
+    endcap: [1.5, 2.3]
+  ids:
+    default:
+      label: "HLT PNet jet (hltPFJetForBtag), |eta| < 2.5"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.5"
+    TauhMedium:
+      label: "HLT PNet tau Medium, pT > 30 (no L2)"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.3"
+          - "{passTauhMedium}"
+          - "{ptCorr} > 30"
+    TauhTight:
+      label: "HLT PNet tau Tight, pT > 30 (no L2)"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.3"
+          - "{passTauhTight}"
+          - "{ptCorr} > 30"
+    TauhMediumNoPt:
+      label: "HLT PNet tau Medium (no pT cut, no L2)"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.3"
+          - "{passTauhMedium}"
+    # per-jet proxy of the HH -> 4b / bbtautau b-tag (PFHT280_QuadPFJet30_PNet2BTagMean0p55: mean BvsAll of the
+    # two highest-score jets > 0.55; here each jet BvsAll > 0.55)
+    BvsAll0p55:
+      label: "HLT PNet BvsAll > 0.55"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.5"
+          - "{btagPNetBvsAll} > 0.55"
+
+
+# HT / MHT from hltAK4Jet (hltAK4PFJetsCorrected) with pT > 30, |eta| < 2.5 (= hltPFHTJet30, the HT of the PFHT paths;
+# reproduces HLT_PFHT1050 event by event), in the L1puppiJetSC4sums layout:
+# menu_tools/caching/make_hlt_sums.py --src hltAK4Jet --target hltJetSums --jet-eta 2.5. The MHT has the same jet
+# selection (the PFMET/PFMHT paths use hltPFMHTTightID: tight-ID jets pT > 20, |eta| < 5.2, not emulated).
+hltJetSums:
+  label: "HLT PF jets"
+  ids:
+    HT:
+      label: "HLT PF HT (pT > 30, |eta| < 2.5)"
+      cuts:
+        inclusive:
+          - "{sumType} == 0"
+    MHT:
+      label: "HLT PF MHT (pT > 30, |eta| < 2.5)"
+      cuts:
+        inclusive:
+          - "{sumType} == 1"
+
+
+hltScoutMuon:
+  label: "Scouting Muon"
+  match_dR: 0.1
+  eta_ranges:
+    inclusive: [0, 7]
+    barrel: [0, 0.83]
+    overlap: [0.83, 1.24]
+    endcap: [1.24, 2.4]
+  ids:
+    # ScoutingMuonVtx (muons used for the vertex-constrained scouting; L3 muons)
+    default:
+      label: "HLT Scouting Muon (Vtx)"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.4"
+    # Scouting muons with the IsoMu24 / Mu50 thresholds on their own pT (no isolation): the 2026 menu has no scouting
+    # muon path with a pT cut (DST_PFScouting_SingleMuon: L3 pT > 0, BMTF seeds only; DoubleMuon(No)Vtx: L1 DoubleMu
+    # seeds), and in MC the scouting objects exist in every event (DST_PFScouting_ZeroBias), so these are object-level
+    # scouting efficiencies, not path efficiencies.
+    Pt24:
+      label: "HLT Scouting Muon (Vtx), pT > 24"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.4"
+          - "{pt} > 24"
+    Pt50:
+      label: "HLT Scouting Muon (Vtx), pT > 50"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.4"
+          - "{pt} > 50"
+
+
+hltScoutElectron:
+  label: "Scouting Electron"
+  match_dR: 0.1
+  eta_ranges:
+    inclusive: [0, 7]
+    barrel: [0, 1.479]
+    endcap: [1.479, 2.5]
+  ids:
+    default:
+      label: "HLT Scouting Electron"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.5"
+    # Scouting electrons with the Ele32 threshold on their own pT, no ID / isolation (objects exist in every MC event;
+    # the scouting single-EG paths are photon paths): object-level efficiency, not a path efficiency.
+    Pt32:
+      label: "HLT Scouting Electron, pT > 32 (no ID)"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.5"
+          - "{pt} > 32"
+
+
+hltScoutPFJet:
+  label: "Scouting PF Jet"
+  match_dR: 0.3
+  eta_ranges:
+    inclusive: [0, 7]
+    barrel: [0, 1.3]
+    endcap: [1.3, 2.5]
+    forward: [2.5, 3.0]
+    HF: [3.0, 5.0]
+  ids:
+    default:
+      label: "HLT Scouting PF Jet (uncorr.), |eta| < 2.5"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.5"
+    extended:
+      label: "HLT Scouting PF Jet (uncorr.), |eta| < 5"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 5.2"
+    # Scouting PF jets with the PFJet500 threshold on their UNCORRECTED pT (no scouting single-jet path in the 2026
+    # menu; scouting jet response ~0.96 vs gen in the barrel at 100-150 GeV): object-level efficiency.
+    Pt500:
+      label: "HLT Scouting PF Jet (uncorr.), pT > 500"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 5.2"
+          - "{pt} > 500"
+
+
+hltScoutMET:
+  label: "Scouting PF MET (raw)"
+  ids:
+    default: {}

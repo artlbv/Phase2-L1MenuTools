@@ -1,0 +1,135 @@
+# Run 3 energy sums, inclusive ttbar (cache R3nano_2026HLTv5, sample TT):
+#   python3 menu_tools/caching/make_hlt_sums.py --version R3nano_2026HLTv5 --sample TT --src offJet --target offJetSums
+#   python3 menu_tools/caching/make_hlt_sums.py --version R3nano_2026HLTv5 --sample TT --src hltAK4Jet --target hltJetSums --jet-eta 2.5
+#   object_performance configs/R3nano/object_performance/r3_sums_tt.yaml --version R3nano_2026HLTv5
+# Offline HT / MHT (offJetSums): AK4 PUPPI jets (nano JECs) pT > 30, |eta| < 2.4, no jet ID; offline MET: type-1 PUPPI and
+# PF MET. HLT HT / MHT (hltJetSums): hltAK4PFJetsCorrected pT > 30, |eta| < 2.5 (= hltPFHTJet30 of the PFHT paths; same
+# jets for MHT, while the PFMET/PFMHT paths use tight-ID jets pT > 20, |eta| < 5.2). HLT MET: the scouting PF MET (raw PF
+# MET of the 2026 re-run; there is no HLT PF MET object in the nano: TrigObj id 2 is empty). L1: EtSum HTT (type 1),
+# HTM (3), HTMHF (20), ETM (2), ETMHF (8), online values. Thresholds: L1_HTT280er / HTT360er, HLT_PFHT1050; L1_ETMHF90,
+# HLT_PFMET120 (on PF MET and MHT), L1_ETM150; MHT 100 / 120.
+
+R3HTTrigger:
+  sample: TT
+  version: R3nano
+  reference_object:
+    object: GenJet
+    x_arg: pt
+    label: Gen HT
+    trafo: HT
+    cuts:
+      object:
+      - "abs({eta}) < 2.4"
+      - "{pt} > 30"
+  test_objects:
+    offJetSums:HT: pt
+    hltJetSums:HT: pt
+    L1EtSum:HTT: pt
+  thresholds:
+  - 280
+  - 360
+  - 1050
+  xlabel: Gen. HT (GeV)
+  ylabel: Trigger Efficiency (<threshold> GeV)
+  binning:
+    min: 0
+    max: 1500
+    step: 25
+
+R3MHTTrigger:
+  sample: TT
+  version: R3nano
+  reference_object:
+    object: GenJet
+    x_arg: pt
+    label: Gen MHT
+    trafo: MHT
+    cuts:
+      object:
+      - "abs({eta}) < 2.4"
+      - "{pt} > 30"
+  test_objects:
+    offJetSums:MHT: pt
+    hltJetSums:MHT: pt
+    L1EtSum:HTM: pt
+    L1EtSum:HTMHF: pt
+  thresholds:
+  - 100
+  - 120
+  xlabel: Gen. MHT30 (GeV)
+  ylabel: Trigger Efficiency (<threshold> GeV)
+  binning:
+    min: 0
+    max: 500
+    step: 20
+
+R3METTrigger:
+  sample: TT
+  version: R3nano
+  reference_object:
+    object: GenMET
+    x_arg: pt
+    label: Gen MET
+  test_objects:
+    offPuppiMET:default: pt
+    offPFMET:default: pt
+    hltScoutMET:default: pt
+    L1EtSum:ETMHF: pt
+    L1EtSum:ETM: pt
+  thresholds:
+  - 90
+  - 120
+  - 150
+  xlabel: Gen. MET (GeV)
+  ylabel: Trigger Efficiency (<threshold> GeV)
+  binning:
+    min: 0
+    max: 500
+    step: 20
+
+R3OffRefHTTrigger:
+  sample: TT
+  version: R3nano
+  reference_object:
+    object: offJetSums
+    x_arg: pt
+    label: Offline PUPPI HT
+    cuts:
+      object:
+      - "{sumType} == 0"
+  test_objects:
+    hltJetSums:HT: pt
+    L1EtSum:HTT: pt
+  thresholds:
+  - 280
+  - 360
+  - 1050
+  xlabel: Offline HT (GeV)
+  ylabel: Trigger Efficiency (<threshold> GeV)
+  binning:
+    min: 0
+    max: 1500
+    step: 25
+
+R3OffRefMETTrigger:
+  sample: TT
+  version: R3nano
+  reference_object:
+    object: offPuppiMET
+    x_arg: pt
+    label: Offline PUPPI MET (type-1)
+  test_objects:
+    hltScoutMET:default: pt
+    L1EtSum:ETMHF: pt
+    L1EtSum:ETM: pt
+  thresholds:
+  - 90
+  - 120
+  - 150
+  xlabel: Offline PUPPI MET (GeV)
+  ylabel: Trigger Efficiency (<threshold> GeV)
+  binning:
+    min: 0
+    max: 500
+    step: 20
+

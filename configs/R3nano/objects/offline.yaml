@@ -1,0 +1,178 @@
+# Run-3 offline objects (PHYS NanoAOD of CMSSW_16_1_2 on the Winter25 premix MC), renamed to the off*
+# prefix by scripts/run3/make_run3_cache.py (cache R3nano_2026HLTv5): Muon -> offMuon, Electron -> offElectron,
+# Tau -> offTau, Jet -> offJet (AK4 PUPPI, JECs of the nano), FatJet -> offFatJet, PuppiMET -> offPuppiMET,
+# PFMET -> offPFMET, PV -> offPV.
+#
+# Cut strings: "{field}" is a branch of the collection (without the "<collection>_" prefix).
+# IDs / working points (Run-3 recommendations):
+#  - Muon: medium / tight ID (cut-based, POG), PF isolation pfRelIso04_all < 0.15 (tight iso WP).
+#  - Electron: cutBased (0 fail, 1 veto, 2 loose, 3 medium, 4 tight; Run-3 Winter22 V1), mvaIso_WP90.
+#    The ECAL regions use the supercluster eta (scEta = eta + deltaEtaSC, added by the cacher); the barrel /
+#    endcap ranges below act on the track eta.
+#  - Tau: DeepTau 2018v2p5, id* = number of WPs passed (VSjet / VSe: 1 VVVLoose .. 5 Medium .. 8 VVTight;
+#    VSmu: 1 VLoose .. 4 Tight). Run-3 tau_h tau_h selection: Medium VSjet, VVLoose VSe, VLoose VSmu.
+#  - Jet: AK4 PUPPI, Run-3 2024+ tight jet ID (JME correctionlib AK4PUPPI_Tight, evaluated in the cacher as
+#    jetIdTight / jetIdTightLepVeto: the nano of this release has no Jet_jetId). Table cut pt > 15.
+
+
+offMuon:
+  label: "Muon"
+  match_dR: 0.1
+  eta_ranges:
+    inclusive: [0, 7]
+    barrel: [0, 0.83]
+    overlap: [0.83, 1.24]
+    endcap: [1.24, 2.4]
+  ids:
+    default:
+      label: "Muon (no ID)"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.4"
+    medium:
+      label: "Muon, medium ID"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.4"
+          - "{mediumId}"
+    tight:
+      label: "Muon, tight ID"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.4"
+          - "{tightId}"
+    tightIso:
+      label: "Muon, tight ID, PF iso < 0.15"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.4"
+          - "{tightId}"
+          - "{pfRelIso04_all} < 0.15"
+
+
+offElectron:
+  label: "Electron"
+  match_dR: 0.1
+  eta_ranges:
+    inclusive: [0, 7]
+    barrel: [0, 1.479]
+    endcap: [1.479, 2.5]
+  ids:
+    default:
+      label: "Electron (no ID)"
+      cuts:
+        inclusive:
+          - "abs({scEta}) < 2.5"
+    tight:
+      label: "Electron, cut-based tight"
+      cuts:
+        inclusive:
+          - "abs({scEta}) < 2.5"
+          - "{cutBased} >= 4"
+    mvaIsoWP90:
+      label: "Electron, MVA iso WP90"
+      cuts:
+        inclusive:
+          - "abs({scEta}) < 2.5"
+          - "{mvaIso_WP90}"
+
+
+offTau:
+  label: "Tau"
+  match_dR: 0.3
+  eta_ranges:
+    inclusive: [0, 7]
+    barrel: [0, 1.5]
+    endcap: [1.5, 2.5]
+  ids:
+    # Table: pt > 18, decay-mode finding (new DMs); DeepTau 2018v2p5.
+    default:
+      label: "Tau (HPS, new DMs), |eta| < 2.5"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.5"
+          - "{idDecayModeNewDMs}"
+    MediumDeepTau:
+      label: "Tau, DeepTau Medium vs jet"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.5"
+          - "{idDecayModeNewDMs}"
+          - "{idDeepTau2018v2p5VSjet} >= 5"
+          - "{idDeepTau2018v2p5VSe} >= 2"
+          - "{idDeepTau2018v2p5VSmu} >= 1"
+
+
+offJet:
+  label: "AK4 PUPPI Jet"
+  match_dR: 0.3
+  eta_ranges:
+    inclusive: [0, 7]
+    barrel: [0, 1.3]
+    endcap: [1.3, 2.5]
+    forward: [2.5, 3.0]
+    HF: [3.0, 5.0]
+  ids:
+    default:
+      label: "AK4 PUPPI Jet, tight ID, |eta| < 2.5"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.5"
+          - "{jetIdTight}"
+    extended:
+      label: "AK4 PUPPI Jet, tight ID, |eta| < 5"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 5"
+          - "{jetIdTight}"
+    noID:
+      label: "AK4 PUPPI Jet, no ID, |eta| < 5"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 5"
+
+
+offFatJet:
+  label: "AK8 PUPPI Jet"
+  match_dR: 0.4
+  ids:
+    default:
+      label: "AK8 PUPPI Jet, |eta| < 2.5"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.5"
+
+
+# HT / MHT from offJet with pt > 30, |eta| < 2.4 (as the gen HT and the L1 HTT jets), no jet ID, in the
+# L1puppiJetSC4sums layout: menu_tools/caching/make_hlt_sums.py --src offJet --target offJetSums.
+offJetSums:
+  label: "PUPPI jets"
+  ids:
+    HT:
+      label: "PUPPI HT (AK4, pT > 30, |eta| < 2.4)"
+      cuts:
+        inclusive:
+          - "{sumType} == 0"
+    MHT:
+      label: "PUPPI MHT (AK4, pT > 30, |eta| < 2.4)"
+      cuts:
+        inclusive:
+          - "{sumType} == 1"
+
+
+offPuppiMET:
+  label: "PUPPI MET (type-1)"
+  ids:
+    default: {}
+
+
+offPFMET:
+  label: "PF MET (type-1)"
+  ids:
+    default: {}
+
+
+offPV:
+  label: "Primary Vertex"
+  ids:
+    default: {}

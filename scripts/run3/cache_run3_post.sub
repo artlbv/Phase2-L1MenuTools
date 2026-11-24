@@ -1,0 +1,18 @@
+# Merge / check / sums of the Run-3 cache, one job per sample (after all scripts/run3/cache_run3.sub jobs succeeded):
+#   export _myschedd_POOL=eossubmit _condor_CONDOR_HOST="tweetybird04.cern.ch, tweetybird03.cern.ch"
+#   condor_submit scripts/run3/cache_run3_post.sub
+checkout       = $ENV(PWD)
+logdir         = $(checkout)/condor_logs
+executable     = $(checkout)/scripts/run3/run3_job.sh
+arguments      = $(checkout) bash scripts/run3/cache_run3_post.sh $(sample) $(fpj)
+output         = $(logdir)/cache_r3_post_$(sample).out
+error          = $(logdir)/cache_r3_post_$(sample).err
+log            = $(logdir)/cache_r3.log
+request_cpus   = 1
+request_memory = 6000
++JobFlavour    = "longlunch"
+queue sample, fpj from (
+  TT 15
+  HHbbWW 11
+  HHTo2B2Tau 15
+)

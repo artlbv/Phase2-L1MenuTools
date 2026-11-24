@@ -1,0 +1,11 @@
+matching object_performance configs/R3nano/object_performance/r3_matching.yaml --version R3nano_2026HLTv5
+eta object_performance configs/R3nano/object_performance/r3_eta.yaml --version R3nano_2026HLTv5
+reftrigger object_performance configs/R3nano/object_performance/r3_ref_trigger.yaml --version R3nano_2026HLTv5
+sums object_performance configs/R3nano/object_performance/r3_sums_tt.yaml --version R3nano_2026HLTv5
+resolution object_performance configs/R3nano/object_performance/r3_resolution.yaml --version R3nano_2026HLTv5
+purity object_performance configs/R3nano/object_performance/r3_purity.yaml --version R3nano_2026HLTv5
+patheff object_performance configs/R3nano/object_performance/r3_path_eff.yaml --version R3nano_2026HLTv5
+pvTT python3 scripts/run3/pv_performance.py --version R3nano_2026HLTv5 --sample TT
+pvHHbbWW python3 scripts/run3/pv_performance.py --version R3nano_2026HLTv5 --sample HHbbWW
+pvHHTo2B2Tau python3 scripts/run3/pv_performance.py --version R3nano_2026HLTv5 --sample HHTo2B2Tau
+weights python3 scripts/run3/weight_check.py --version R3nano_2026HLTv5
