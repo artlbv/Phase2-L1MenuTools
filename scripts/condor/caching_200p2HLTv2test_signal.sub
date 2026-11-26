@@ -1,0 +1,24 @@
+# Chunked caching of V50nano_200p2HLTv2test (Fall26 test nano), 25 files per job: DYLL_M50 and TT 2 jobs each.
+#   condor_submit scripts/condor/caching_200p2HLTv2test_signal.sub
+# Then: scripts/condor/caching_200p2HLTv2test_post.sub.
+checkout       = $ENV(PWD)
+if ! defined extra
+  extra =
+endif
+if ! defined logtag
+  logtag =
+endif
+logdir         = /eos/home-a/alobanov/SWAN_projects/L1TML/topo-hackathon-2026/projects/hlt-extension/condor_logs
+fpj            = 25
+executable     = /eos/home-a/alobanov/SWAN_projects/L1TML/topo-hackathon-2026/scripts/condor/job.sh
+arguments      = /bin/bash $(checkout)/scripts/condor/menu_job.sh $(checkout) cache_objects configs/V50nano/cache_objects/caching_200p2_HLTv2test.yaml --samples $(sample) --files-per-job $(fpj) --job $(job) $(extra)
+output         = $(logdir)/cache200p2HLTv2test_$(sample)$(logtag).$(job).out
+error          = $(logdir)/cache200p2HLTv2test_$(sample)$(logtag).$(job).err
+log            = $(logdir)/cache200p2HLTv2test.log
+request_cpus   = 1
+request_memory = 3000
++JobFlavour    = "longlunch"
+if ! defined joblist
+  joblist = scripts/condor/caching_200p2HLTv2test_signal_jobs.txt
+endif
+queue sample, job from $(joblist)

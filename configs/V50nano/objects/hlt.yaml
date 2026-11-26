@@ -337,18 +337,10 @@ hltHpsPFTau:
       cuts:
         inclusive:
           - "abs({eta}) < 2.1"
-    # HLT_DoubleMediumDeepTauPFTauHPS35_eta2p1: hltHpsSelectedPFTausMediumDitauWPDeepTau,
-    # deepTauVSjet > wp(pt), wp piecewise linear in pt: 0.649 (pt <= 35), -> 0.441 (pt = 100),
-    # -> 0.05 (pt >= 300). Same variable (hltHpsPFTauDeepTauProducer:VSjet) as in the HLT.
-    MediumDeepTau:
-      label: "HLT HPS Tau (L1 tau events), Medium DeepTau"
-      cuts:
-        inclusive:
-          - "abs({eta}) < 2.1"
-          - "({pt} > 35) | ({deepTauVSjet} > 0.649)"
-          - "({pt} <= 35) | ({pt} >= 100) | ({deepTauVSjet} > 0.649 + (0.441 - 0.649) / 65 * ({pt} - 35))"
-          - "({pt} < 100) | ({pt} >= 300) | ({deepTauVSjet} > 0.441 + (0.05 - 0.441) / 200 * ({pt} - 100))"
-          - "({pt} < 300) | ({deepTauVSjet} > 0.05)"
+    # HLT DeepTau: only the Loose WP is kept (the HLT DeepTau WPs are largely obsolete). The Medium
+    # WP of HLT_DoubleMediumDeepTauPFTauHPS35_eta2p1 (hltHpsSelectedPFTausMediumDitauWPDeepTau:
+    # deepTauVSjet > 0.649 (pt <= 35) -> 0.441 (100) -> 0.05 (300)) was removed; that path's
+    # efficiency is still available from its bit (path_eff_taus*.yaml).
     # Cross-trigger tau leg (HLT_IsoMu20_..._LooseDeepTauPFTauHPS27_eta2p1_CrossL1, Ele30_...):
     # hltHpsSelectedPFTauLooseTauWPDeepTau, wp 0.5419 (pt <= 27) -> 0.4837 (100) -> 0.05 (300).
     LooseDeepTau:

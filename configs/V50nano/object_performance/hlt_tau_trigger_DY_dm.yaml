@@ -34,7 +34,6 @@ HLTTauTriggerBarrel_DY_DM:
       event: ['abs({eta}) < 1.5']
       object: ['abs({eta}) < 2.1']
   test_objects:
-    hltHpsPFTau:MediumDeepTau:barrel: pt
     hltHpsPFTau:LooseDeepTau:barrel: pt
     hltAK4PuppiJetParT:MediumParT:barrel: pt
     hltAK4PuppiJetParT:ParT1kHz:barrel: pt
@@ -68,7 +67,6 @@ HLTTauTriggerEndcap_DY_DM:
       event: ['abs({eta}) > 1.5']
       object: ['abs({eta}) < 2.1']
   test_objects:
-    hltHpsPFTau:MediumDeepTau:endcap: pt
     hltHpsPFTau:LooseDeepTau:endcap: pt
     hltAK4PuppiJetParT:MediumParT:endcap: pt
     hltAK4PuppiJetParT:ParT1kHz:endcap: pt

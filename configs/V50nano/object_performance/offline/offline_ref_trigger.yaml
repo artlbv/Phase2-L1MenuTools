@@ -152,7 +152,7 @@ OfflineRefTauTrigger:
         - '{idDeepTau2026v2p5VSmu} >= 1'
   test_objects:
     L1nnPuppiTau:default: pt
-    hltHpsPFTau:MediumDeepTau: pt
+    hltHpsPFTau:LooseDeepTau: pt
     hltAK4PuppiJetParT:MediumParT: pt
     hltAK4PuppiJetParT:ParT1kHz: pt
   thresholds:

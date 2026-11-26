@@ -8,7 +8,7 @@ HLTTausPurity:
   version: V50nano
   test_objects:
     hltHpsPFTau:default: "pt"
-    hltHpsPFTau:MediumDeepTau: "pt"
+    hltHpsPFTau:LooseDeepTau: "pt"
     hltAK4PuppiJetParT:MediumParT: "pt"
     hltAK4PuppiJetParT:ParT1kHz: "pt"
     L1nnPuppiTau:default: "pt"
@@ -28,7 +28,7 @@ HLTTausFakeRate:
   version: V50nano
   test_objects:
     hltHpsPFTau:default: "pt"
-    hltHpsPFTau:MediumDeepTau: "pt"
+    hltHpsPFTau:LooseDeepTau: "pt"
     hltAK4PuppiJetParT:MediumParT: "pt"
     hltAK4PuppiJetParT:ParT1kHz: "pt"
     L1nnPuppiTau:default: "pt"
@@ -45,7 +45,7 @@ HLTTausMultiplicityMinBias:
   version: V50nano
   test_objects:
     hltHpsPFTau:default: "pt"
-    hltHpsPFTau:MediumDeepTau: "pt"
+    hltHpsPFTau:LooseDeepTau: "pt"
     hltAK4PuppiJetParT:MediumParT: "pt"
     hltAK4PuppiJetParT:ParT1kHz: "pt"
     L1nnPuppiTau:default: "pt"

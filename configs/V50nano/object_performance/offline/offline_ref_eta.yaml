@@ -107,7 +107,7 @@ OfflineRefTauTrigger_eta:
         - "{idDeepTau2026v2p5VSmu} >= 1"
   test_objects:
     L1nnPuppiTau:default: "eta"
-    hltHpsPFTau:MediumDeepTau: "eta"
+    hltHpsPFTau:LooseDeepTau: "eta"
     hltAK4PuppiJetParT:MediumParT: "eta"
     hltAK4PuppiJetParT:ParT1kHz: "eta"
   thresholds: [35]

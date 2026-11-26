@@ -35,7 +35,6 @@ HLTTausMatchingBarrel_DY_DM:
       object: ['abs({eta}) < 2.1']
   test_objects:
     hltHpsPFTau:default: pt
-    hltHpsPFTau:MediumDeepTau: pt
     hltHpsPFTau:LooseDeepTau: pt
     hltAK4PuppiJetParT:MediumParT: pt
     hltAK4PuppiJetParT:ParT1kHz: pt
@@ -69,7 +68,6 @@ HLTTausMatchingEndcap_DY_DM:
       object: ['abs({eta}) < 2.1']
   test_objects:
     hltHpsPFTau:default: pt
-    hltHpsPFTau:MediumDeepTau: pt
     hltHpsPFTau:LooseDeepTau: pt
     hltAK4PuppiJetParT:MediumParT: pt
     hltAK4PuppiJetParT:ParT1kHz: pt
