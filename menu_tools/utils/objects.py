@@ -6,6 +6,7 @@ from typing import Optional
 import yaml
 
 import awkward as ak
+import numpy as np  # noqa: F401  (available in cut strings, e.g. "{scEnergy} / np.cosh({eta})")
 
 # `{field}` placeholders in cut strings. A field name contains no braces (and no
 # `&`/`|`), so two fields in one expression without an operator in between, e.g.
@@ -76,8 +77,25 @@ def _load_object_configs(version: str) -> dict:
     for config in config_files:
         with open(config, "r") as f:
             _conf_dict = yaml.safe_load(f)
-        nano_obj_configs = nano_obj_configs | _conf_dict
+        for name, conf in _conf_dict.items():
+            nano_obj_configs[name] = _merge_object_config(
+                nano_obj_configs.get(name), conf
+            )
     return nano_obj_configs
+
+
+def _merge_object_config(old: Optional[dict], new: dict) -> dict:
+    """An object defined in several files of a version: the `ids` of all files are
+    kept (a later file adds ids; an id name defined twice is taken from the later
+    file), the other parameters are those of the later file where both set them.
+    E.g. a generated file can add ids to an object defined by hand elsewhere
+    (configs/V50nano/objects/hlt_menu_generated.yaml).
+    """
+    if old is None:
+        return new
+    merged = old | new
+    merged["ids"] = (old.get("ids") or {}) | (new.get("ids") or {})
+    return merged
 
 
 class Object:

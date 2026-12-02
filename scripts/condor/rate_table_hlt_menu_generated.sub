@@ -1,0 +1,18 @@
+# Rate table of the HLT seeds generated from the HLT_75e33 menu (configs/V50nano/rate_table/hlt_menu_generated_cfg.yml)
+# on the full v2 minimum bias (V50nano_170pre6HLTv2mu, 1,998,400 events): one job, 1 core, ~10 GB (the unseeded e/gamma
+# candidates alone are ~3 GB in memory). Writes outputs/V50nano_170pre6HLTv2mu/rate_tables/hlt_menu_generated_*.
+# Submit from the checkout, with the EOS submit pool:
+#   export _myschedd_POOL=eossubmit _condor_CONDOR_HOST="tweetybird04.cern.ch, tweetybird03.cern.ch"
+#   condor_submit scripts/condor/rate_table_hlt_menu_generated.sub
+# Then the event-level closure: python3 scripts/hlt/hlt_menu_closure.py <masks parquet> (README_hlt_menu_generated.md).
+checkout       = $ENV(PWD)
+logdir         = /eos/home-a/alobanov/SWAN_projects/L1TML/topo-hackathon-2026/projects/hlt-extension/condor_logs
+executable     = /eos/home-a/alobanov/SWAN_projects/L1TML/topo-hackathon-2026/scripts/condor/job.sh
+arguments      = /bin/bash $(checkout)/scripts/condor/menu_job.sh $(checkout) env MENU_TABLE_VERBOSE=0 python3 -m menu_tools.rate_table.rate_table configs/V50nano/rate_table/hlt_menu_generated_cfg.yml --version V50nano_170pre6HLTv2mu
+output         = $(logdir)/rate_table_hlt_menu_generated.$(ClusterId).out
+error          = $(logdir)/rate_table_hlt_menu_generated.$(ClusterId).err
+log            = $(logdir)/rate_table_hlt_menu_generated.log
+request_cpus   = 1
+request_memory = 12000
++JobFlavour    = "longlunch"
+queue

@@ -120,6 +120,21 @@ def wrap_event_records(arr: ak.Array) -> ak.Array:
     return ak.zip(out)
 
 
+# Field names that `vector` reads as coordinates of a Momentum4D record: `rho` is its name of the transverse
+# magnitude, so with a `rho` field (the event energy density stored with the HLT e/gamma candidates, hltEg*_rho)
+# `leg.pt` would return rho instead of the pt field. Such fields are renamed (`rho` -> `rho_`).
+VECTOR_SHADOWING_FIELDS = ("rho",)
+
+
+def _rename_vector_shadowing(arr: ak.Array) -> ak.Array:
+    if "pt" not in arr.fields or not any(f in arr.fields for f in VECTOR_SHADOWING_FIELDS):
+        return arr
+    return ak.zip(
+        {(f + "_" if f in VECTOR_SHADOWING_FIELDS else f): arr[f] for f in arr.fields},
+        depth_limit=None if "var" not in str(arr.type) else 2,
+    )
+
+
 vector.register_awkward()
 
 
@@ -282,11 +297,23 @@ class MenuTable:
             arr = wrap_event_records(arr)
 
         if "eta" in arr.fields:
-            arr = ak.with_name(arr, "Momentum4D")
+            arr = ak.with_name(_rename_vector_shadowing(arr), "Momentum4D")
 
         if VERBOSE:
             print("done loading")
         return arr
+
+    def _array_cache_key(self, object_name: str) -> str:
+        """Key of the loaded array of a leg object in `arr_cache`.
+
+        The array depends on the id only through the scalings; ids with
+        `apply_scalings: false` share one array per nano object (e.g. the many
+        generated HLT ids of hltEgUnseeded are loaded once).
+        """
+        obj = objects.Object(object_name, self.config.config_version_for_objects)
+        if not obj._object_params.get("apply_scalings", True):
+            return f"{obj.nano_obj_name}:<no scalings>"
+        return object_name
 
     def _get_object_mask(self, object_name: str, arr: ak.Array) -> ak.Array:
         """Object ID mask, memoised.
@@ -331,15 +358,16 @@ class MenuTable:
                 if VERBOSE:
                     print("Loading ", leg["obj"])
 
-                if leg["obj"] not in self.arr_cache:
+                arr_key = self._array_cache_key(leg["obj"])
+                if arr_key not in self.arr_cache:
                     if VERBOSE:
-                        print(f"Caching {leg['obj']}")
-                    self.arr_cache[leg["obj"]] = self._load_cached_arrays(leg["obj"])
+                        print(f"Caching {arr_key}")
+                    self.arr_cache[arr_key] = self._load_cached_arrays(leg["obj"])
                 else:
                     if VERBOSE:
-                        print(f"Using cached {leg['obj']}")
+                        print(f"Using cached {arr_key}")
                 # raw_object_arrays[leg["obj"]] = self._load_cached_arrays(leg["obj"])
-                raw_object_arrays[leg["obj"]] = self.arr_cache[leg["obj"]]
+                raw_object_arrays[leg["obj"]] = self.arr_cache[arr_key]
 
             # Prepare object ID mask
             obj_mask = self._get_object_mask(leg["obj"], raw_object_arrays[leg["obj"]])
@@ -349,9 +377,9 @@ class MenuTable:
             if leg["threshold_cut"] is not None:
                 # Substitute `legN` (anywhere in the cut, e.g. an OR of bits
                 # "(leg1.A | leg1.B)"), or else prefix the bare field names
-                if re.search(r"\bleg\d", leg["threshold_cut"]):
+                if re.search(r"\bleg\d+\b", leg["threshold_cut"]):
                     leg_mask_str = re.sub(
-                        r"(leg\d)", r"leg_array", leg["threshold_cut"]
+                        r"\b(leg\d+)\b", r"leg_array", leg["threshold_cut"]
                     )
                 else:
                     leg_mask_str = re.sub(
@@ -379,21 +407,25 @@ class MenuTable:
         """
         combined_arrays = ak.cartesian(leg_arrs)
 
-        # duplicate handling (exclude combinations)
-        # first check whether objects are repeating
-        objs = [o["obj"] for o in seed_legs.values()]
-        seed_has_one_leg_per_object = all([objs.count(o) <= 1 for o in objs])
+        # duplicate handling (exclude combinations): legs on the same object must be
+        # different objects, except legs with `unique: false` (e.g. the L1 objects two HLT
+        # legs are matched to, which may be the same L1 object)
+        def _distinct(leg1, leg2):
+            return (
+                seed_legs[leg1]["obj"] == seed_legs[leg2]["obj"]
+                and seed_legs[leg1].get("unique", True)
+                and seed_legs[leg2].get("unique", True)
+            )
 
-        if seed_has_one_leg_per_object:
+        pairs = [p for p in combinations(leg_arrs, 2) if _distinct(*p)]
+        if not pairs:
             return combined_arrays
 
         masks_remove_duplicates = []
-        for leg1, leg2 in combinations(leg_arrs, 2):
-            ## check that the legs are the same type object, skip otherwise
-            if seed_legs[leg1]["obj"] == seed_legs[leg2]["obj"]:
-                masks_remove_duplicates.append(
-                    combined_arrays[leg1].idx != combined_arrays[leg2].idx
-                )
+        for leg1, leg2 in pairs:
+            masks_remove_duplicates.append(
+                combined_arrays[leg1].idx != combined_arrays[leg2].idx
+            )
 
         # Reduce over the masks instead of seeding with an all-True array.
         no_duplicates_mask = reduce(lambda a, b: a & b, masks_remove_duplicates)
@@ -411,7 +443,7 @@ class MenuTable:
         seed_legs = {
             leg_name: leg
             for leg_name, leg in self.trigger_seeds[seed].items()
-            if re.match(r"leg\d", leg_name)
+            if re.match(r"leg\d+$", leg_name)
         }
         return seed_legs
 
@@ -447,13 +479,13 @@ class MenuTable:
         # combined: same result, far fewer combinations.
         multi_leg_masks = []
         for cross_mask_str in cross_mask_strs:
-            legs_in_mask = set(re.findall(r"leg\d", cross_mask_str))
+            legs_in_mask = set(re.findall(r"\bleg\d+\b", cross_mask_str))
             leg = legs_in_mask.pop() if len(legs_in_mask) == 1 else None
             if leg is None or "var" not in str(legs_arrays[leg].type):
                 multi_leg_masks.append(cross_mask_str)
                 continue
             leg_array = legs_arrays[leg]
-            mask = eval(re.sub(r"(leg\d)", "leg_array", cross_mask_str))
+            mask = eval(re.sub(r"\b(leg\d+)\b", "leg_array", cross_mask_str))
             mask = ak.fill_none(mask, False, axis=None)
             legs_arrays = {**legs_arrays, leg: leg_array[mask]}
 
@@ -461,7 +493,7 @@ class MenuTable:
 
         ## add cross_conditions
         for cross_mask_str in multi_leg_masks:
-            eval_str = re.sub(r"(leg\d)", r"combined_legs['\1']", cross_mask_str)
+            eval_str = re.sub(r"\b(leg\d+)\b", r"combined_legs['\1']", cross_mask_str)
             mask = ak.fill_none(eval(eval_str), False, axis=None)
             combined_legs = combined_legs[mask]
 

@@ -1,0 +1,32 @@
+# Extra objects of the p2nano v2 MinBias sample for the HLT paths generated from the HLT_75e33 menu
+# (scripts/hlt/hlt_menu_to_yaml.py -> configs/V50nano/rate_table/hlt_menu_generated_menu_cfg.yml):
+#   hltEgL1Seeded / hltEgUnseeded   e/gamma candidates with every filter variable of the e/gamma paths
+#   hltAK4PuppiJet                  raw AK4 PUPPI jets with jecFactor (corrected pT = pt * jecFactor) and the taggers
+#   hltPFPuppiMET, hltPFPuppiHT     type-1 PUPPI MET; MHT (mhtPt = hltPFPuppiMHT)
+#   hltHpsPFTau                     HPS taus with DeepTau (stored only where a tau path ran the HPS step)
+#   hltMuon                         dZ and nPixelHits of the L3 muons (aligned with hltMuonCand), for HLT2MuonMuonDZ
+#   L1GTPV                          GT primary vertex (pPuppiTauTkMuon42_18 muon leg: |z0 - PV z0| < 1 cm)
+#   L1tkPhoton                      Layer-2 TkEm (L1TTkEmFilter of Photon187)
+#   L1GTtkPhoton                    GT tkPhotons (e/gamma seeding regions; not used by the generated seeds yet)
+# Added to the existing version V50nano_170pre6HLTv2mu (same files and sorted order as
+# caching_170pre6_HLTv2mu.yaml; that config's objects are not regenerated). Chunked caching:
+# scripts/condor/caching_170pre6HLTv2mu_hltmenu_minbias.sub, then
+#   python3 menu_tools/caching/merge_chunks.py configs/V50nano/cache_objects/caching_170pre6_HLTv2mu_hltmenu.yaml \
+#       --files-per-job 15 --samples MinBias
+#   python3 menu_tools/caching/make_hlt_emu_ht.py --version V50nano_170pre6HLTv2mu --sample MinBias
+V50nano_170pre6HLTv2mu:
+  MinBias:
+    ntuple_path: /eos/cms/store/group/dpg_trigger/comm_trigger/L1Trigger/alobanov/phase2/menu/ntuples/Spring24/170pre6/MinBias_TuneCP5_14TeV-pythia8/P2Nano_L1HLT_noSel_v2/*/*/p2nano_*.root
+    trees_branches:
+      Events:
+        hltEgL1Seeded: "all"
+        hltEgUnseeded: "all"
+        hltAK4PuppiJet: [pt, eta, phi, mass, jecFactor, DeepFlavour_prob_b, DeepFlavour_prob_bb, DeepFlavour_prob_lepb,
+                         DeepCSV_prob_b, ParT_TauvsAll, ParT_inputFilled]
+        hltPFPuppiMET: "all"
+        hltPFPuppiHT: "all"
+        hltHpsPFTau: [pt, eta, phi, decayMode, deepTauVSjet, deepTauVSe, deepTauVSmu, dz]
+        hltMuon: [pt, eta, phi, dZ, nPixelHits, nMuHits]
+        L1GTPV: "all"
+        L1tkPhoton: "all"
+        L1GTtkPhoton: "all"

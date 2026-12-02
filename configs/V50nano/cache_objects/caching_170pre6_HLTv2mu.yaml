@@ -1,0 +1,17 @@
+# Extra objects of the p2nano v2 MinBias sample for emulating HLT muon paths in the rate table
+# (e.g. HLT_IsoMu24_FromL1TkMuon, configs/V50nano/rate_table/hlt_emu_menu_cfg.yml):
+#   hltMuonCand     L3 muon candidates with the IsoMu24 isolations (ecal/hcal/hgcal PF-cluster iso, trkRelIso)
+#   L1GTgmtTkMuon   the P2GT input tkMuons (GT-scale pt/eta/phi/z0, hwQual): the objects the GT algos cut on
+#   L1              the L1_p*_final GT seed decisions (same as in V50nano_170pre6HLTv2)
+# Same files and sorted order as V50nano_170pre6HLTv2 (2,094 files). Separate version so that the existing
+# cache is untouched. Chunked caching: scripts/condor/caching_170pre6HLTv2mu_minbias.sub, then
+#   python3 menu_tools/caching/merge_chunks.py configs/V50nano/cache_objects/caching_170pre6_HLTv2mu.yaml \
+#       --files-per-job 15 --samples MinBias
+V50nano_170pre6HLTv2mu:
+  MinBias:
+    ntuple_path: /eos/cms/store/group/dpg_trigger/comm_trigger/L1Trigger/alobanov/phase2/menu/ntuples/Spring24/170pre6/MinBias_TuneCP5_14TeV-pythia8/P2Nano_L1HLT_noSel_v2/*/*/p2nano_*.root
+    trees_branches:
+      Events:
+        hltMuonCand: "all"
+        L1GTgmtTkMuon: "all"
+        L1: "all"

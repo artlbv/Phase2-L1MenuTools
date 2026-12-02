@@ -1,0 +1,51 @@
+# Objects for emulating HLT paths in the rate table (configs/V50nano/rate_table/hlt_emu_menu_cfg.yml).
+# Cut values from the HLT_75e33 menu of CMSSW_17_0_0_pre6 (results/hlt_path_emulation/menu_filters.txt in the
+# hackathon repo). Cached in V50nano_170pre6HLTv2mu (configs/V50nano/cache_objects/caching_170pre6_HLTv2mu.yaml).
+
+hltMuonCand:
+  # hltPhase2L3MuonCandidates (= the objects the HLT muon filters cut on), aligned with hltMuon.
+  # NB: the L3 filter cuts on this pT, not on hltMuon_pt (which differs for 37% of the muons).
+  label: "HLT L3 Muon"
+  match_dR: 0.1
+  eta_ranges:
+    inclusive: [0, 7]
+  ids:
+    default:
+      label: "HLT L3 Muon"
+      cuts:
+        inclusive: []
+    IsoMu24:
+      # HLT_IsoMu24_FromL1TkMuon isolation chain. The calo filters (HLTMuonGenericFilter, thrOverE,
+      # useEt) divide by E_T = E / cosh(eta); for a muon E_T = pT to < 1e-5, below the nano precision (2^-12).
+      label: "HLT IsoMu24 (calo + trk iso)"
+      cuts:
+        inclusive:
+          - "{ecalPFClusterIso} <= 0.41 * {pt}"     # ...pfecalIsoFiltered0p41
+          - "{hcalPFClusterIso} <= 0.40 * {pt}"     # ...pfhcalIsoFiltered0p40
+          - "{hgcalLayerClusterIso} <= 4.7 * {pt}"  # ...pfhgcalIsoFiltered4p70
+          - "{trkRelIso} < 0.07"                    # ...trkIsoRegionalNewFiltered0p07 (HLTMuonIsoFilter)
+
+L1GTgmtTkMuon:
+  # P2GT input tkMuons (GT scale, pT LSB 1/32 GeV). An id = the leg of a GT algo, as in
+  # L1Trigger/Phase2L1GT/python/l1tGTMenu*: pT > floor(thr * 32) / 32 per region, |eta|, quality mask.
+  # Approximation of the P2GT algo-block trigger objects that the HLT matches to (see note in the menu config).
+  label: "GT TkMuon"
+  match_dR: 0.1
+  eta_ranges:
+    inclusive: [0, 7]
+    barrel: [0, 0.83]
+    overlap: [0.83, 1.24]
+    endcap: [1.24, 7]
+  ids:
+    pSingleTkMuon22:   # thresholds 20.2 / 20.3 / 20.3 (scaled from 22 offline), |eta| < 2.4, quality bit 0
+      label: "GT TkMuon, pSingleTkMuon22 leg"
+      cuts:
+        inclusive:
+          - "abs({eta}) < 2.4"
+          - "({hwQual} & 1) == 1"
+        barrel:
+          - "{pt} * 32 > 646"
+        overlap:
+          - "{pt} * 32 > 649"
+        endcap:
+          - "{pt} * 32 > 649"

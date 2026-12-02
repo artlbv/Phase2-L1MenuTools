@@ -1,0 +1,8 @@
+# Rate table of emulated HLT paths next to their bits, on the v2 minimum bias:
+#   rate_table configs/V50nano/rate_table/hlt_emu_cfg.yml --version V50nano_170pre6HLTv2mu
+# HLT bits: V50nano_170pre6HLTv2 HLT record, linked into the HLTv2mu version (same files, same order).
+version: "V50nano_170pre6HLTv2mu"
+sample: "MinBias"
+menu_config: "configs/V50nano/rate_table/hlt_emu_menu_cfg.yml"
+table_fname: "hlt_emu"
+allow_missing_scalings: true

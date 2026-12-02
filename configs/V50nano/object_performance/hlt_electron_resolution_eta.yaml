@@ -1,0 +1,28 @@
+# L1 EG, L1 tkElectron and HLT electron (hltElectron:default, no ID) pT response vs gen eta, DY -> ll.
+# Same gen selection as ElectronsResolutionVsEta (electron_resolution.yaml).
+
+HLTElectronsResolutionVsEta:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: True
+  reference_object:
+    object: "GenPart"
+    x_arg: "pt"
+    label: "Gen Electrons"
+    cuts:
+      event:
+        - "(({statusFlags}>>7)&1) == 1"
+        - "abs({pdgId}) == 11"
+        - "{pt} > 10"
+      object:
+        - "abs({eta}) < 2.4"
+  test_objects:
+    L1EG:default: "pt"
+    L1tkElectron:NoIso: "pt"
+    hltElectron:default: "pt"
+  resolution:
+    variables: [pt]
+    vs:
+      eta: {min: -2.4, max: 2.4, step: 0.2}
+    response_binning:
+      pt: {min: 0, max: 2, step: 0.04}

@@ -1,0 +1,168 @@
+# HLT paths in the rate table, generated from the HLT menu
+
+The 31 re-run paths of the Phase-2 HLT menu `HLT_75e33` (CMSSW_17_0_0_pre6) as rate-table seeds, written by a converter
+from the menu's own filter parameters (no cut is typed by hand). Each path is a seed `HLT_<path>_emu`, evaluated from the
+nano objects like an L1 seed, next to `HLT_<path>_bit`, the decision stored in the nano. Thresholds can be edited in the
+YAML and the rate of the modified path read from minimum bias.
+
+## Files
+
+| file | content |
+|---|---|
+| `scripts/hlt/hlt_menu_to_yaml.py` | the converter: `menu_filters.json` -> the two YAML files below |
+| `configs/V50nano/objects/hlt_menu_generated.yaml` | object ids: one per (path, HLT leg), all single-candidate cuts of that leg's filter chain; GT-object ids (P2GT algo legs) |
+| `configs/V50nano/rate_table/hlt_menu_generated_menu_cfg.yml` | the seeds: `HLT_<path>_emu`, `HLT_<path>_bit` |
+| `configs/V50nano/rate_table/hlt_menu_generated_cfg.yml` | rate-table run config (v2 minimum bias, `V50nano_170pre6HLTv2mu`) |
+| `configs/V50nano/cache_objects/caching_170pre6_HLTv2mu_hltmenu.yaml` | caching of the extra objects (e/gamma candidates, jets, MET/MHT, HPS taus, hltMuon dZ, L1GTPV, L1tkPhoton, L1GTtkPhoton) |
+| `scripts/condor/caching_170pre6HLTv2mu_hltmenu_minbias.sub` | chunked caching on HTCondor (140 jobs of 15 files) |
+| `menu_tools/caching/make_hlt_emu_ht.py` | event record `hltPuppiHTemu`: the HT of the HLT HT filters (not in the nano) |
+| `scripts/condor/rate_table_hlt_menu_generated.sub` | the rate table on HTCondor (1 core, 12 GB) |
+| `scripts/hlt/hlt_menu_closure.py` | event-by-event closure from the dumped seed masks |
+| `menu_tools/rate_table/tests/test_hlt_menu_generated.py` | unit tests of the menu-tools additions and of the converter logic |
+
+The menu dump `menu_filters.json` and the standalone emulation that serves as reference (`hltemu.py`) are in the hackathon
+repo, `projects/hlt-path-emulation/`; its report is `results/hlt_path_emulation/README.md` there.
+
+## Regenerate, cache, run
+
+```bash
+source ../../env.sh; export PYTHONPATH=$PWD:$PYTHONPATH          # from this worktree
+HX=/eos/home-a/alobanov/SWAN_projects/L1TML/topo-hackathon-2026
+# 1. YAML from the menu dump (seconds)
+python3 scripts/hlt/hlt_menu_to_yaml.py $HX/projects/hlt-path-emulation/menu_filters.json
+# 2. cache the extra objects (once): 140 condor jobs of ~1 min, then merge (~3 min) and the HT record (~15 s)
+export _myschedd_POOL=eossubmit _condor_CONDOR_HOST="tweetybird04.cern.ch, tweetybird03.cern.ch"
+condor_submit scripts/condor/caching_170pre6HLTv2mu_hltmenu_minbias.sub          # (first=0 last=0 for a test chunk)
+python3 menu_tools/caching/merge_chunks.py configs/V50nano/cache_objects/caching_170pre6_HLTv2mu_hltmenu.yaml --files-per-job 15 --samples MinBias
+python3 menu_tools/caching/make_hlt_emu_ht.py --version V50nano_170pre6HLTv2mu --sample MinBias
+# 3. rate table on the 2M minimum-bias events (condor: ~10 GB memory; the unseeded e/gamma candidates are ~3 GB)
+condor_submit scripts/condor/rate_table_hlt_menu_generated.sub
+#    or locally: rate_table configs/V50nano/rate_table/hlt_menu_generated_cfg.yml --version V50nano_170pre6HLTv2mu
+# 4. event-level closure emu vs bit, next to the standalone emulation
+python3 scripts/hlt/hlt_menu_closure.py outputs/V50nano_170pre6HLTv2mu/rate_tables/hlt_menu_generated_V50nano_170pre6HLTv2mu_masks.parquet \
+    --standalone $HX/results/hlt_path_emulation/closure.csv
+```
+
+## How a path becomes a seed
+
+Every counting filter of a path is a requirement "at least N candidates pass all cuts of the filters it reads from"
+(its `candTag` / `inputTag` chain), exactly as in the HLT. The converter
+
+1. drops requirements implied by another one (its filters a subset, N not larger): for a linear e/gamma chain only the
+   last filter is left;
+2. turns each remaining requirement into N legs of one object id; legs of the same object id are distinct candidates
+   (menu-tools convention). Requirements with the same cuts apart from the pT threshold are merged into one id with
+   distinct legs (Mu37_Mu27: one leg above 37, one above 27; quad jets: 75 / 60 / 45 / 40);
+3. keeps other requirements independent (their own id, so no distinctness): e.g. Diphoton30_23 is ">= 1 candidate with
+   E_T > 30 (no ID)" AND ">= 2 candidates with E_T > 23 passing the ID", as in the menu;
+4. puts the pT / E_T cut in the leg's `threshold_cut` and every other cut in the object id, each with the filter label as
+   a comment. e/gamma E_T cuts with different barrel / endcap values use `ak.where(abs(legN.eta) < 1.479, ...)`
+   (Photon108EB: barrel only);
+5. adds the L1 requirement: `PathStatusFilter` / `HLTP2GTTauFilter` = a leg on the `L1` bit record (OR of the seeds;
+   the nano stores `a and b` as one bit). L3 muons are matched (dR < 0.3, cross mask) to the objects of the fired P2GT
+   algo, rebuilt from `L1GTgmtTkMuon` with the algo's leg cuts (ids `L1GTgmtTkMuon:<algo>_leg<k>`: region-wise
+   `pt * 32 > floor(thr * 32)`, |eta|, quality mask). For a double-muon algo each L3 leg gets its own pair of GT legs
+   with the pair conditions (|dz| <= 1 cm, dR > 0) as cross masks, so an L3 muon is matched to any object of any valid
+   pair; GT legs carry `unique: false` (two L3 muons may match the same L1 object);
+6. writes pair filters as cross masks: `HLT2MuonMuonDZ` (dR, |dz| with `hltMuon_dZ` / `nPixelHits` joined to the
+   `hltMuonCand` leg by index), `HLT2PFJetPFJet` (|delta eta|); event-level filters as one-entry legs: MET
+   (`hltPFPuppiMET.pt`), MHT (`hltPFPuppiHT.mhtPt`), HT (`hltPuppiHTemu.ht` / `.htQuad`).
+
+Variable definitions are those of the C++ filters (checked in the standalone study): e/gamma `var <= A + B*E + C*E^2`
+with E = SC energy or E_T = `scEnergy / cosh(eta)` per |eta| region of the candidate, no rho correction in this menu;
+muon calo isolation `iso / (energy / cosh(eta)) <= thrOverE`; corrected jet pT = `pt * jecFactor`; HPS-tau DeepTau WP
+piecewise linear in pT; ParT on raw jets.
+
+**Editing.** Change a threshold in the seed (e.g. `leg1.pt >= 24` -> `27` in `HLT_IsoMu24_FromL1TkMuon_emu`) or a cut in
+the id, rerun step 3 and read the rate of the modified path. For a variant next to the original, copy the seed (and the
+id) under a new name. Regenerating overwrites both files.
+
+## Closure on the v2 minimum bias (1,998,400 events)
+
+Counts of events: `bit` = stored decision, `emu` = generated seed, `both`. Standalone = `hltemu.py` (hackathon repo,
+`results/hlt_path_emulation/closure.csv`). Rate: 15.5 Hz per event (31,038 kHz / 1,998,400); quote the counts with Garwood
+intervals (the rate table's `rateLo68` / `rateHi68`).
+
+| path | bit | emu | both | standalone bit / emu / both |
+|---|---|---|---|---|
+| AK4PFPuppiJet520 | 5 | 5 | 5 | 5 / 5 / 5 |
+| Diphoton30_23_IsoCaloId_L1Seeded | 22 | 22 | 22 | 22 / 22 / 22 |
+| Diphoton30_23_IsoCaloId_Unseeded | 20 | 20 | 20 | 20 / 20 / 20 |
+| DoubleEle23_12_Iso_L1Seeded | 21 | 21 | 21 | 21 / 21 / 21 |
+| DoubleEle25_CaloIdL_PMS2_L1Seeded | 4 | 4 | 4 | 4 / 4 / 4 |
+| DoubleEle25_CaloIdL_PMS2_Unseeded | 6 | 6 | 6 | 6 / 6 / 6 |
+| DoubleMediumChargedIsoPFTauHPS40_eta2p1 | 16 | not generated | - | 16 / - / - |
+| DoubleMediumDeepTauPFTauHPS35_eta2p1 | 66 | 65 | 65 | 66 / 65 / 65 |
+| DoubleMediumPFPuppiParTTauh30_eta2p1 | 11 | 11 | 11 | 11 / 11 / 11 |
+| DoublePFPuppiJets128_DoublePFPuppiBTagDeepCSV_2p4 | 12 | not generated | - | 12 / - / - |
+| DoublePFPuppiJets128_DoublePFPuppiBTagDeepFlavour_2p4 | 0 | 0 | 0 | 0 / 0 / 0 |
+| Ele115_NonIso_L1Seeded | 8 | 8 | 8 | 8 / 8 / 8 |
+| Ele26_WP70_L1Seeded | 101 | 101 | 101 | 101 / 101 / 101 |
+| Ele26_WP70_Unseeded | 110 | 110 | 110 | 110 / 110 / 110 |
+| Ele30_WPTight_L1Seeded_LooseDeepTauPFTauHPS30_eta2p1_CrossL1 | 24 | 24 | 24 | 24 / 24 / 24 |
+| Ele32_WPTight_L1Seeded | 100 | 100 | 100 | 100 / 100 / 100 |
+| Ele32_WPTight_Unseeded | 108 | 108 | 108 | 108 / 108 / 108 |
+| IsoMu20_eta2p1_LooseDeepTauPFTauHPS27_eta2p1_CrossL1 | 3 | 3 | 3 | 3 / 3 / 3 |
+| IsoMu24_FromL1TkMuon | 50 | 50 | 50 | 50 / 50 / 50 |
+| Mu17_TrkIsoVVL_Mu8_TrkIsoVVL_DZ_FromL1TkMuon | 13 | 13 | 13 | 13 / 13 / 13 |
+| Mu37_Mu27_FromL1TkMuon | 0 | 0 | 0 | 0 / 0 / 0 |
+| Mu50_FromL1TkMuon | 15 | 15 | 15 | 15 / 15 / 15 |
+| PFHT200PT30_QuadPFPuppiJet_70_40_30_30_TriplePFPuppiBTagDeepFlavour_2p4 | 3 | 2 | 2 | 3 / 2 / 2 |
+| PFHT330PT30_QuadPFPuppiJet_75_60_45_40_TriplePFPuppiBTagDeepFlavour_2p4 | 4 | 4 | 3 | 4 / 4 / 3 |
+| PFPuppiHT1070 | 3 | 3 | 3 | 3 / 3 / 3 |
+| PFPuppiMETTypeOne140_PFPuppiMHT140 | 134 | 134 | 134 | 134 / 134 / 134 |
+| Photon108EB_TightID_TightIso_L1Seeded | 8 | 8 | 8 | 8 / 8 / 8 |
+| Photon108EB_TightID_TightIso_Unseeded | 8 | 8 | 8 | 8 / 8 / 8 |
+| Photon187_L1Seeded | 11 | 11 | 11 | 11 / 11 / 11 |
+| Photon187_Unseeded | 11 | 11 | 11 | 11 / 11 / 11 |
+| TriMu_10_5_5_DZ_FromL1TkMuon | 0 | 0 | 0 | 0 / 0 / 0 |
+
+- **Event by event identical to the standalone emulation for all 29 generated paths** (the `emu` masks compared with
+  the per-event table of `hltemu.py`, events aligned by file and entry: 0 differing events in every path), so the
+  closure is that of the reference: 26 paths reproduce the bit in every event; DeepTau35 misses one bit event (a tau
+  at the WP within the 7-bit storage of the DeepTau score); the two quad-jet b-tag paths differ by 1 / 2 events (the
+  nano DeepFlavour is not the path's own b-tag instance).
+- Also checked on 6,000 tt and 6,000 DY events (first 6 files each, cached to a scratch area): generated seeds and
+  `hltemu.py` agree in every event for all 29 paths (tt: e.g. IsoMu24 832, Ele32 L1Seeded 631, Mu17_Mu8_DZ 118, TriMu 45
+  events; DY: Mu37_Mu27 565, DoubleEle23_12 730).
+- CPU time: ~4 min on one core for 60 seeds and 2M events, plus loading the caches (condor, `scripts/condor/rate_table_hlt_menu_generated.sub`).
+- Per-path CSV: `outputs/V50nano_170pre6HLTv2mu/rate_tables/hlt_menu_generated_closure_mb.csv`.
+
+## Approximate and not generated
+
+| path | status | reason |
+|---|---|---|
+| DoubleMediumChargedIsoPFTauHPS40_eta2p1 | not generated (bit seed only) | HPS medium charged-isolation discriminator not in the nano |
+| DoublePFPuppiJets128_DoublePFPuppiBTagDeepCSV_2p4 | not generated (bit seed only) | DeepCSV probb is 0 for every jet in the v2 nano |
+| PFHT200PT30 / PFHT330PT30 quad-jet triple b tag, DoublePFPuppiJets128 DeepFlavour | approximate | the nano DeepFlavour is the raw-jet instance; the paths run `hltPfDeepFlavourJetTagsModEta2p4` on corrected jets (72-94% agreement in signal, standalone README) |
+| DoubleMediumDeepTauPFTauHPS35, Ele30_..._LooseDeepTauPFTauHPS30, IsoMu20_..._LooseDeepTauPFTauHPS27 | exact for the unmodified path | HPS taus are stored only where a tau path ran the HPS step: a loosened L1 seed or lepton leg is not reachable; track-finding discriminator assumed true |
+| Mu17_TrkIsoVVL_Mu8_TrkIsoVVL_DZ, TriMu_10_5_5_DZ | approximate | muon vz from `hltMuon_dZ` (candidate vz not stored); TriMu: the GT triplet filters (3 pairs of algo objects with |dz| <= 1 cm / dR > 0) are one shared triplet with all three pairs passing, and the three L3 legs match to its objects |
+| Photon187 (both) | approximate | `L1TTkEmFilter` reads Layer-1 TkEm, the nano has Layer-2 `L1tkPhoton`; the iso eta bins exclude |eta| = 0 / 1.479 exactly (not applied) |
+| all | storage precision | nano floats have a 12-bit mantissa (taggers 7-10 bits): values at a cut can round across it (standalone README section 4) |
+
+Filters not checkable and assumed to pass: L3 muon `minMuonStations 1` (not stored), HPS track finding. The
+`HLT2L1P2GTCandL1P2GTCandDZ` filters of the double-muon paths are implied by the algo and written as comments.
+
+## Menu-tools changes
+
+- `menu_tools/utils/objects.py`: an object defined in several files keeps the ids of all of them (the generated file adds
+  ids to `hltMuonCand`, `L1GTgmtTkMuon`, `hltAK4PuppiJet`, ... defined by hand elsewhere); `np` is available in cut
+  strings (`np.cosh`).
+- `menu_tools/rate_table/menu_table.py`:
+  - per-leg `unique: false`: the leg is not required to be a different object from the other legs of its object;
+  - leg numbers above 9 (`leg10`, ...): the leg regexes took one digit (`leg10.pt` became `leg_array0.pt`);
+  - ids with `apply_scalings: false` share one loaded array per nano object (each generated id would otherwise load
+    the e/gamma candidates again);
+  - a `rho` field is renamed `rho_` at load: `vector` reads `rho` as the transverse magnitude, so `legN.pt` returned the
+    e/gamma event energy density instead of pt (`hltEg*_rho`).
+- `menu_tools/caching/make_hlt_emu_ht.py`: the HLT HT (not in the nano).
+
+## TODO
+
+- **GT legs from the stored P2GT algo-block objects.** The L3-muon filters match to `P2GTAlgoBlock::trigObjects` of the
+  fired algo. They are not in the nano, so the GT legs rebuild them from `L1GTgmtTkMuon` with the algo's cuts (exact
+  for the single-muon algos and, with the per-leg pairs, for `pDoubleTkMuon15_7`; for `pTripleTkMuon5_3_3` one shared
+  triplet). With the algo-block objects in the nano (e.g. an index list per algo) the GT ids become "object of algo X"
+  and the rebuild goes away.
+- Muon candidate vz and pixel hits of the inner track (`HLT2MuonMuonDZ`), the HPS charged isolation, a working DeepCSV
+  and the path's own DeepFlavour instance would make the remaining paths exact (standalone README, section 6).

@@ -1,0 +1,84 @@
+# HLT paths emulated from the nano objects, next to their stored bits, for the closure check
+# (results/hlt_path_emulation in the hackathon repo reproduces HLT_IsoMu24 exactly with standalone code).
+#
+# HLT_IsoMu24_FromL1TkMuon (HLT_75e33, CMSSW_17_0_0_pre6):
+#   hltSingleTkMuon22L1TkMuonFilter     L1 pSingleTkMuon22
+#   hltL3fL1TkSingleMu22L3Filtered24Q   L3 muon pT >= 24, dR < 0.3 to a GT tkMuon of the fired algo
+#                                       (minMuonStations 1: not in the v2 nano, assumed)
+#   ecal / hcal / hgcal / trk isolation (object id hltMuonCand:IsoMu24)
+# All cuts of the HLT leg are in the object id, so that one candidate passes all of them.
+#
+# NOTE / TODO: the real filter matches to the P2GT algo-block trigger objects (P2GTAlgoBlock::trigObjects of
+# pSingleTkMuon22). They are not in the nano; here they are rebuilt from L1GTgmtTkMuon with the algo's leg cuts
+# (object id L1GTgmtTkMuon:pSingleTkMuon22). Storing the algo-block objects (e.g. as an index list per algo)
+# in the nano would make this exact for every seed, including the multi-object ones.
+
+IsoMu24_emu:
+  cross_masks:
+    - leg1.deltaR(leg2) < 0.3
+  leg1:
+    obj: hltMuonCand:IsoMu24:inclusive
+    threshold_cut: pt >= 24
+  leg2:
+    obj: L1GTgmtTkMuon:pSingleTkMuon22:inclusive
+    threshold_cut: pt >= 0
+  leg3:
+    obj: L1:default
+    threshold_cut: leg3.pSingleTkMuon22_final
+
+IsoMu20_emu:
+  cross_masks:
+    - leg1.deltaR(leg2) < 0.3
+  leg1:
+    obj: hltMuonCand:IsoMu24:inclusive
+    threshold_cut: pt >= 20
+  leg2:
+    obj: L1GTgmtTkMuon:pSingleTkMuon22:inclusive
+    threshold_cut: pt >= 0
+  leg3:
+    obj: L1:default
+    threshold_cut: leg3.pSingleTkMuon22_final
+
+Mu24_noIso_emu:
+  cross_masks:
+    - leg1.deltaR(leg2) < 0.3
+  leg1:
+    obj: hltMuonCand:default:inclusive
+    threshold_cut: pt >= 24
+  leg2:
+    obj: L1GTgmtTkMuon:pSingleTkMuon22:inclusive
+    threshold_cut: pt >= 0
+  leg3:
+    obj: L1:default
+    threshold_cut: leg3.pSingleTkMuon22_final
+
+Mu50_emu:
+  cross_masks:
+    - leg1.deltaR(leg2) < 0.3
+  leg1:
+    obj: hltMuonCand:default:inclusive
+    threshold_cut: pt >= 50
+  leg2:
+    obj: L1GTgmtTkMuon:pSingleTkMuon22:inclusive
+    threshold_cut: pt >= 0
+  leg3:
+    obj: L1:default
+    threshold_cut: leg3.pSingleTkMuon22_final
+
+L1_pSingleTkMuon22_bit:
+  cross_masks: []
+  leg1:
+    obj: L1:default
+    threshold_cut: leg1.pSingleTkMuon22_final
+
+HLT_IsoMu24_FromL1TkMuon_bit:
+  cross_masks: []
+  leg1:
+    obj: HLT:default
+    threshold_cut: leg1.IsoMu24_FromL1TkMuon
+
+HLT_Mu50_FromL1TkMuon_bit:
+  cross_masks: []
+  leg1:
+    obj: HLT:default
+    threshold_cut: leg1.Mu50_FromL1TkMuon
