@@ -45,6 +45,8 @@ The cuts listed under an eta range apply only to objects in that range.
 
 ## HLT objects
 
+Overview of all HLT features: [hlt.md](hlt.md).
+
 The Phase-2 HLT collections of the L1+HLT nanos (`hltMuon`, `hltElectron`, `hltPhoton`,
 `hltAK4PuppiJet` and its JEC-corrected version `hltAK4PuppiJetCorr`, `hltHpsPFTau`, the HLT HT/MHT
 `hltPuppiJetCorrSums`, `hltPFPuppiHT` and `hltPuppiJetSums`, see below) are defined in `configs/V50nano/objects/hlt.yaml`, with ids

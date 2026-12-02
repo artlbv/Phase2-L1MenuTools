@@ -35,6 +35,8 @@ events.
 
 ### Scalings, HLT objects and trigger bits
 
+Overview of all HLT features: [hlt.md](hlt.md).
+
 Objects without a pt field (trigger-bit records, pile-up info) get no scalings.
 For objects with a pt but no scaling file (e.g. HLT objects), `--allow-missing-scalings`
 or `allow_missing_scalings: true` in the config sets `offline_pt = pt` with one warning

@@ -6,6 +6,8 @@
   trigger turn-on curves, and scalings for the assessment of the physics performance of the CMS Phase-2 L1 Menu.
 
   For further instructions on how to run the tools, see the `docs`.
+  For the Phase-2 HLT part (HLT objects, L1 x HLT efficiencies, HLT rate tables, HLT path emulation), start with
+  [docs/hlt.md](docs/hlt.md).
   Some documentation can also be found in the [wiki](https://github.com/cms-l1-dpg/Phase2-L1MenuTools/wiki).
 
 ## Setup
