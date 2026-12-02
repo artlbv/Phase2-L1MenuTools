@@ -1,0 +1,10481 @@
+{
+ "HLT_AK4PFPuppiJet520": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltL1SeedsForPuppiJetFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pSinglePuppiJet230"
+  },
+  {
+   "label": "hltGoodOfflinePrimaryVertices",
+   "type": "VertexSelector",
+   "cut": "!isFake && ndof >= 4.0 && abs(z) <= 24.0 && abs(position.Rho) <= 2.0",
+   "filter": false,
+   "src": "hltOfflinePrimaryVertices"
+  },
+  {
+   "label": "hltSingleAK4PFPuppiJet520",
+   "type": "HLT1PFJet",
+   "MaxEta": 5.0,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -1.0,
+   "MinMass": -1.0,
+   "MinN": 1,
+   "MinPt": 520.0,
+   "inputTag": "hltAK4PFPuppiJetsCorrected",
+   "triggerType": 85
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_Diphoton30_23_IsoCaloId_L1Seeded": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltEGL1SeedsForDoublePhotonIsolatedFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pDoubleEGEle37_24 or pDoubleIsoTkPho22_12"
+  },
+  {
+   "label": "hltEgammaCandidatesWrapperL1Seeded",
+   "type": "HLTEgammaTriggerFilterObjectWrapper",
+   "candIsolatedTag": "hltEgammaCandidatesL1Seeded",
+   "candNonIsolatedTag": "\"\"",
+   "doIsolated": true
+  },
+  {
+   "label": "hltEG30EtL1SeededFilter",
+   "type": "HLTEgammaEtFilter",
+   "etcutEB": 30.0,
+   "etcutEE": 30.0,
+   "inputTag": "hltEgammaCandidatesWrapperL1Seeded",
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "ncandcut": 1
+  },
+  {
+   "label": "hltDiEG23EtL1SeededFilter",
+   "type": "HLTEgammaEtFilter",
+   "etcutEB": 23.0,
+   "etcutEE": 23.0,
+   "inputTag": "hltEgammaCandidatesWrapperL1Seeded",
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "ncandcut": 2
+  },
+  {
+   "label": "hltDiEG3023IsoCaloIdClusterShapeL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltDiEG23EtL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    0.0113
+   ],
+   "thrRegularEE": [
+    0.0113
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaClusterShapeL1Seeded:sigmaIEtaIEta5x5"
+  },
+  {
+   "label": "hltDiEG3023IsoCaloIdClusterShapeSigmavvL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltDiEG3023IsoCaloIdClusterShapeL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0.0008
+   ],
+   "thrOverEEE": [
+    0.0008
+   ],
+   "thrRegularEB": [
+    0.64
+   ],
+   "thrRegularEE": [
+    0.64
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHGCALIDVarsL1Seeded:sigma2vv"
+  },
+  {
+   "label": "hltDiEG3023IsoCaloIdClusterShapeSigmawwL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltDiEG3023IsoCaloIdClusterShapeSigmavvL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0.04
+   ],
+   "thrOverEEE": [
+    0.04
+   ],
+   "thrRegularEB": [
+    64
+   ],
+   "thrRegularEE": [
+    64
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHGCALIDVarsL1Seeded:sigma2ww"
+  },
+  {
+   "label": "hltDiEG3023IsoCaloIdHgcalHEL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltDiEG3023IsoCaloIdClusterShapeSigmawwL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.125
+   ],
+   "thrOverEEE2": [
+    0.125
+   ],
+   "thrRegularEB1": [
+    9999.0
+   ],
+   "thrRegularEB2": [
+    9999.0
+   ],
+   "thrRegularEE1": [
+    0.0
+   ],
+   "thrRegularEE2": [
+    0.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHGCALIDVarsL1Seeded:hForHOverE"
+  },
+  {
+   "label": "hltDiEG3023IsoCaloIdHEL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltDiEG3023IsoCaloIdHgcalHEL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.1,
+    0.1,
+    0.3,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.18
+   ],
+   "thrOverEEB2": [
+    0.18
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.0
+   ],
+   "thrRegularEB2": [
+    0.0
+   ],
+   "thrRegularEE1": [
+    9999.0
+   ],
+   "thrRegularEE2": [
+    9999.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHoverEL1Seeded"
+  },
+  {
+   "label": "hltDiEG3023IsoCaloIdEcalIsoL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltDiEG3023IsoCaloIdHEL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.2,
+    0.2,
+    0.25,
+    0.3
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.02
+   ],
+   "thrOverEEB2": [
+    0.02
+   ],
+   "thrOverEEE1": [
+    0.02
+   ],
+   "thrOverEEE2": [
+    0.02
+   ],
+   "thrRegularEB1": [
+    12
+   ],
+   "thrRegularEB2": [
+    12
+   ],
+   "thrRegularEE1": [
+    12
+   ],
+   "thrRegularEE2": [
+    12
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaEcalPFClusterIsoL1Seeded"
+  },
+  {
+   "label": "hltDiEG3023IsoCaloIdHgcalIsoL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltDiEG3023IsoCaloIdEcalIsoL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.05
+   ],
+   "thrOverEEB2": [
+    0.05
+   ],
+   "thrOverEEE1": [
+    0.05
+   ],
+   "thrOverEEE2": [
+    0.05
+   ],
+   "thrRegularEB1": [
+    140
+   ],
+   "thrRegularEB2": [
+    140
+   ],
+   "thrRegularEE1": [
+    140
+   ],
+   "thrRegularEE2": [
+    370
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHGCalLayerClusterIsoL1Seeded"
+  },
+  {
+   "label": "hltDiEG3023IsoCaloIdHcalIsoL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltDiEG3023IsoCaloIdHgcalIsoL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.2,
+    0.2,
+    0.4,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.02
+   ],
+   "thrOverEEB2": [
+    0.02
+   ],
+   "thrOverEEE1": [
+    0.02
+   ],
+   "thrOverEEE2": [
+    0.02
+   ],
+   "thrRegularEB1": [
+    22
+   ],
+   "thrRegularEB2": [
+    22
+   ],
+   "thrRegularEE1": [
+    22
+   ],
+   "thrRegularEE2": [
+    22
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHcalPFClusterIsoL1Seeded"
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_Diphoton30_23_IsoCaloId_Unseeded": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltEGL1SeedsForDoublePhotonIsolatedFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pDoubleEGEle37_24 or pDoubleIsoTkPho22_12"
+  },
+  {
+   "label": "hltEgammaCandidatesWrapperUnseeded",
+   "type": "HLTEgammaTriggerFilterObjectWrapper",
+   "candIsolatedTag": "hltEgammaCandidatesUnseeded",
+   "candNonIsolatedTag": "\"\"",
+   "doIsolated": true
+  },
+  {
+   "label": "hltEG30EtUnseededFilter",
+   "type": "HLTEgammaEtFilter",
+   "etcutEB": 30.0,
+   "etcutEE": 30.0,
+   "inputTag": "hltEgammaCandidatesWrapperUnseeded",
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "ncandcut": 1
+  },
+  {
+   "label": "hltDiEG23EtUnseededFilter",
+   "type": "HLTEgammaEtFilter",
+   "etcutEB": 23.0,
+   "etcutEE": 23.0,
+   "inputTag": "hltEgammaCandidatesWrapperUnseeded",
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "ncandcut": 2
+  },
+  {
+   "label": "hltDiEG3023IsoCaloIdClusterShapeUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltDiEG23EtUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    0.0113
+   ],
+   "thrRegularEE": [
+    0.0113
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaClusterShapeUnseeded:sigmaIEtaIEta5x5"
+  },
+  {
+   "label": "hltDiEG3023IsoCaloIdClusterShapeSigmavvUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltDiEG3023IsoCaloIdClusterShapeUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0.0008
+   ],
+   "thrOverEEE": [
+    0.0008
+   ],
+   "thrRegularEB": [
+    0.64
+   ],
+   "thrRegularEE": [
+    0.64
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHGCALIDVarsUnseeded:sigma2vv"
+  },
+  {
+   "label": "hltDiEG3023IsoCaloIdClusterShapeSigmawwUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltDiEG3023IsoCaloIdClusterShapeSigmavvUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0.04
+   ],
+   "thrOverEEE": [
+    0.04
+   ],
+   "thrRegularEB": [
+    64
+   ],
+   "thrRegularEE": [
+    64
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHGCALIDVarsUnseeded:sigma2ww"
+  },
+  {
+   "label": "hltDiEG3023IsoCaloIdHgcalHEUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltDiEG3023IsoCaloIdClusterShapeSigmawwUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.125
+   ],
+   "thrOverEEE2": [
+    0.125
+   ],
+   "thrRegularEB1": [
+    9999.0
+   ],
+   "thrRegularEB2": [
+    9999.0
+   ],
+   "thrRegularEE1": [
+    0.0
+   ],
+   "thrRegularEE2": [
+    0.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHGCALIDVarsUnseeded:hForHOverE"
+  },
+  {
+   "label": "hltDiEG3023IsoCaloIdHEUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltDiEG3023IsoCaloIdHgcalHEUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.1,
+    0.1,
+    0.3,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.18
+   ],
+   "thrOverEEB2": [
+    0.18
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.0
+   ],
+   "thrRegularEB2": [
+    0.0
+   ],
+   "thrRegularEE1": [
+    9999.0
+   ],
+   "thrRegularEE2": [
+    9999.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHoverEUnseeded"
+  },
+  {
+   "label": "hltDiEG3023IsoCaloIdEcalIsoUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltDiEG3023IsoCaloIdHEUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.2,
+    0.2,
+    0.25,
+    0.3
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.02
+   ],
+   "thrOverEEB2": [
+    0.02
+   ],
+   "thrOverEEE1": [
+    0.02
+   ],
+   "thrOverEEE2": [
+    0.02
+   ],
+   "thrRegularEB1": [
+    12
+   ],
+   "thrRegularEB2": [
+    12
+   ],
+   "thrRegularEE1": [
+    12
+   ],
+   "thrRegularEE2": [
+    12
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaEcalPFClusterIsoUnseeded"
+  },
+  {
+   "label": "hltDiEG3023IsoCaloIdHgcalIsoUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltDiEG3023IsoCaloIdEcalIsoUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.05
+   ],
+   "thrOverEEB2": [
+    0.05
+   ],
+   "thrOverEEE1": [
+    0.05
+   ],
+   "thrOverEEE2": [
+    0.05
+   ],
+   "thrRegularEB1": [
+    140
+   ],
+   "thrRegularEB2": [
+    140
+   ],
+   "thrRegularEE1": [
+    140
+   ],
+   "thrRegularEE2": [
+    370
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHGCalLayerClusterIsoUnseeded"
+  },
+  {
+   "label": "hltDiEG3023IsoCaloIdHcalIsoUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltDiEG3023IsoCaloIdHgcalIsoUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.2,
+    0.2,
+    0.4,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.02
+   ],
+   "thrOverEEB2": [
+    0.02
+   ],
+   "thrOverEEE1": [
+    0.02
+   ],
+   "thrOverEEE2": [
+    0.02
+   ],
+   "thrRegularEB1": [
+    11
+   ],
+   "thrRegularEB2": [
+    12
+   ],
+   "thrRegularEE1": [
+    12
+   ],
+   "thrRegularEE2": [
+    12
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHcalPFClusterIsoUnseeded"
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_DoubleEle23_12_Iso_L1Seeded": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltEGL1SeedsForDoubleEleIsolatedFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pDoubleEGEle37_24 or pDoubleTkEle25_12 or pIsoTkEleEGEle22_12"
+  },
+  {
+   "label": "hltEgammaCandidatesWrapperL1Seeded",
+   "type": "HLTEgammaTriggerFilterObjectWrapper",
+   "candIsolatedTag": "hltEgammaCandidatesL1Seeded",
+   "candNonIsolatedTag": "\"\"",
+   "doIsolated": true
+  },
+  {
+   "label": "hltEG23EtL1SeededFilter",
+   "type": "HLTEgammaEtFilter",
+   "etcutEB": 23.0,
+   "etcutEE": 23.0,
+   "inputTag": "hltEgammaCandidatesWrapperL1Seeded",
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "ncandcut": 1
+  },
+  {
+   "label": "hltDiEG12EtL1SeededFilter",
+   "type": "HLTEgammaEtFilter",
+   "etcutEB": 12.0,
+   "etcutEE": 12.0,
+   "inputTag": "hltEgammaCandidatesWrapperL1Seeded",
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "ncandcut": 2
+  },
+  {
+   "label": "hltDiEG2312IsoClusterShapeL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltDiEG12EtL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    0.017
+   ],
+   "thrRegularEE": [
+    0.017
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaClusterShapeL1Seeded:sigmaIEtaIEta5x5"
+  },
+  {
+   "label": "hltDiEG2312IsoClusterShapeSigmavvL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltDiEG2312IsoClusterShapeL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0.0008
+   ],
+   "thrOverEEE": [
+    0.0008
+   ],
+   "thrRegularEB": [
+    0.9216
+   ],
+   "thrRegularEE": [
+    0.9216
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHGCALIDVarsL1Seeded:sigma2vv"
+  },
+  {
+   "label": "hltDiEG2312IsoClusterShapeSigmawwL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltDiEG2312IsoClusterShapeSigmavvL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0.04
+   ],
+   "thrOverEEE": [
+    0.04
+   ],
+   "thrRegularEB": [
+    77.44
+   ],
+   "thrRegularEE": [
+    77.44
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHGCALIDVarsL1Seeded:sigma2ww"
+  },
+  {
+   "label": "hltDiEG2312IsoHgcalHEL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltDiEG2312IsoClusterShapeSigmawwL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.55
+   ],
+   "thrOverEEE2": [
+    0.55
+   ],
+   "thrRegularEB1": [
+    9999.0
+   ],
+   "thrRegularEB2": [
+    9999.0
+   ],
+   "thrRegularEE1": [
+    0.0
+   ],
+   "thrRegularEE2": [
+    0.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHGCALIDVarsL1Seeded:hForHOverE"
+  },
+  {
+   "label": "hltDiEG2312IsoHEL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltDiEG2312IsoHgcalHEL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.1,
+    0.1,
+    0.3,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.5
+   ],
+   "thrOverEEB2": [
+    0.5
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.0
+   ],
+   "thrRegularEB2": [
+    0.0
+   ],
+   "thrRegularEE1": [
+    9999.0
+   ],
+   "thrRegularEE2": [
+    9999.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHoverEL1Seeded"
+  },
+  {
+   "label": "hltDiEG2312IsoEcalIsoL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltDiEG2312IsoHEL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.2,
+    0.2,
+    0.25,
+    0.3
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.02
+   ],
+   "thrOverEEB2": [
+    0.02
+   ],
+   "thrOverEEE1": [
+    0.02
+   ],
+   "thrOverEEE2": [
+    0.02
+   ],
+   "thrRegularEB1": [
+    80
+   ],
+   "thrRegularEB2": [
+    80
+   ],
+   "thrRegularEE1": [
+    80
+   ],
+   "thrRegularEE2": [
+    80
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaEcalPFClusterIsoL1Seeded"
+  },
+  {
+   "label": "hltDiEG2312IsoHgcalIsoL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltDiEG2312IsoEcalIsoL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.05
+   ],
+   "thrOverEEB2": [
+    0.05
+   ],
+   "thrOverEEE1": [
+    0.05
+   ],
+   "thrOverEEE2": [
+    0.05
+   ],
+   "thrRegularEB1": [
+    450
+   ],
+   "thrRegularEB2": [
+    450
+   ],
+   "thrRegularEE1": [
+    450
+   ],
+   "thrRegularEE2": [
+    600
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHGCalLayerClusterIsoL1Seeded"
+  },
+  {
+   "label": "hltDiEG2312IsoHcalIsoL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltDiEG2312IsoHgcalIsoL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.2,
+    0.2,
+    0.4,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.02
+   ],
+   "thrOverEEB2": [
+    0.02
+   ],
+   "thrOverEEE1": [
+    0.02
+   ],
+   "thrOverEEE2": [
+    0.02
+   ],
+   "thrRegularEB1": [
+    100
+   ],
+   "thrRegularEB2": [
+    100
+   ],
+   "thrRegularEE1": [
+    100
+   ],
+   "thrRegularEE2": [
+    100
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHcalPFClusterIsoL1Seeded"
+  },
+  {
+   "label": "hltDiEle2312IsoPixelMatchL1SeededFilter",
+   "type": "HLTElectronPixelMatchFilter",
+   "candTag": "hltDiEG2312IsoHcalIsoL1SeededFilter",
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "l1PixelSeedsTag": "hltEgammaElectronPixelSeedsL1Seeded",
+   "ncandcut": 2,
+   "npixelmatchcut": 1.0,
+   "pixelVeto": false,
+   "s2_threshold": 0.4,
+   "s_a_phi1B": 0.0069,
+   "s_a_phi1F": 0.0076,
+   "s_a_phi1I": 0.0088,
+   "s_a_phi2B": 0.00037,
+   "s_a_phi2F": 0.00906,
+   "s_a_phi2I": 0.0007,
+   "s_a_rF": 0.04,
+   "s_a_rI": 0.027,
+   "s_a_zB": 0.012,
+   "tanhSO10BarrelThres": 0.35,
+   "tanhSO10ForwardThres": 1.0,
+   "tanhSO10InterThres": 1.0,
+   "useS": false
+  },
+  {
+   "label": "hltDiEle2312IsoPMS2L1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltDiEle2312IsoPixelMatchL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    200
+   ],
+   "thrRegularEE": [
+    350
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaPixelMatchVarsL1Seeded:s2"
+  },
+  {
+   "label": "hltDiEle2312IsoGsfOneOEMinusOneOPL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltDiEle2312IsoPMS2L1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.04
+   ],
+   "thrRegularEB2": [
+    0.5
+   ],
+   "thrRegularEE1": [
+    0.08
+   ],
+   "thrRegularEE2": [
+    0.08
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaGsfTrackVarsL1Seeded:OneOESuperMinusOneOP"
+  },
+  {
+   "label": "hltDiEle2312IsoGsfDetaL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltDiEle2312IsoGsfOneOEMinusOneOPL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.008
+   ],
+   "thrRegularEB2": [
+    0.05
+   ],
+   "thrRegularEE1": [
+    0.008
+   ],
+   "thrRegularEE2": [
+    0.008
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaGsfTrackVarsL1Seeded:DetaSeed"
+  },
+  {
+   "label": "hltDiEle2312IsoGsfDphiL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltDiEle2312IsoGsfDetaL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.08
+   ],
+   "thrRegularEB2": [
+    0.5
+   ],
+   "thrRegularEE1": [
+    0.06
+   ],
+   "thrRegularEE2": [
+    0.06
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaGsfTrackVarsL1Seeded:Dphi"
+  },
+  {
+   "label": "hltDiEle2312IsoBestGsfNLayerITL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltDiEle2312IsoGsfDphiL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": false,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    3
+   ],
+   "thrRegularEE": [
+    3
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaBestGsfTrackVarsL1Seeded:NLayerIT"
+  },
+  {
+   "label": "hltDiEle2312IsoBestGsfChi2L1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltDiEle2312IsoBestGsfNLayerITL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    50.0
+   ],
+   "thrRegularEE": [
+    150.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaBestGsfTrackVarsL1Seeded:Chi2"
+  },
+  {
+   "label": "hltDiEle2312IsoGsfTrackIsoFromL1TracksL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltDiEle2312IsoBestGsfChi2L1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    15
+   ],
+   "thrRegularEB2": [
+    50
+   ],
+   "thrRegularEE1": [
+    30
+   ],
+   "thrRegularEE2": [
+    30
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaEleL1TrkIsoL1Seeded"
+  },
+  {
+   "label": "hltDiEle2312IsoGsfTrackIsoL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltDiEle2312IsoGsfTrackIsoFromL1TracksL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.029,
+    0.111,
+    0.114,
+    0.032
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    3.5
+   ],
+   "thrRegularEB2": [
+    3.5
+   ],
+   "thrRegularEE1": [
+    4.0
+   ],
+   "thrRegularEE2": [
+    4.0
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaEleGsfTrackIsoL1Seeded"
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_DoubleEle25_CaloIdL_PMS2_L1Seeded": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltEGL1SeedsForDoubleEleNonIsolatedFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pDoubleEGEle37_24 or pDoubleTkEle25_12"
+  },
+  {
+   "label": "hltEgammaCandidatesWrapperL1Seeded",
+   "type": "HLTEgammaTriggerFilterObjectWrapper",
+   "candIsolatedTag": "hltEgammaCandidatesL1Seeded",
+   "candNonIsolatedTag": "\"\"",
+   "doIsolated": true
+  },
+  {
+   "label": "hltDiEG25EtL1SeededFilter",
+   "type": "HLTEgammaEtFilter",
+   "etcutEB": 25.0,
+   "etcutEE": 25.0,
+   "inputTag": "hltEgammaCandidatesWrapperL1Seeded",
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "ncandcut": 2
+  },
+  {
+   "label": "hltDiEG25CaloIdLClusterShapeL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltDiEG25EtL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    0.015
+   ],
+   "thrRegularEE": [
+    0.015
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaClusterShapeL1Seeded:sigmaIEtaIEta5x5"
+  },
+  {
+   "label": "hltDiEG25CaloIdLClusterShapeSigmavvL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltDiEG25CaloIdLClusterShapeL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0.0008
+   ],
+   "thrOverEEE": [
+    0.0008
+   ],
+   "thrRegularEB": [
+    0.64
+   ],
+   "thrRegularEE": [
+    0.64
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHGCALIDVarsL1Seeded:sigma2vv"
+  },
+  {
+   "label": "hltDiEG25CaloIdLHgcalHEL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltDiEG25CaloIdLClusterShapeSigmavvL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.19
+   ],
+   "thrOverEEE2": [
+    0.19
+   ],
+   "thrRegularEB1": [
+    9999.0
+   ],
+   "thrRegularEB2": [
+    9999.0
+   ],
+   "thrRegularEE1": [
+    0.0
+   ],
+   "thrRegularEE2": [
+    0.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHGCALIDVarsL1Seeded:hForHOverE"
+  },
+  {
+   "label": "hltDiEG25CaloIdLHEL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltDiEG25CaloIdLHgcalHEL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.1,
+    0.1,
+    0.3,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.2
+   ],
+   "thrOverEEB2": [
+    0.2
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.0
+   ],
+   "thrRegularEB2": [
+    0.0
+   ],
+   "thrRegularEE1": [
+    9999.0
+   ],
+   "thrRegularEE2": [
+    9999.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHoverEL1Seeded"
+  },
+  {
+   "label": "hltDiEle25CaloIdLPixelMatchL1SeededFilter",
+   "type": "HLTElectronPixelMatchFilter",
+   "candTag": "hltDiEG25CaloIdLHEL1SeededFilter",
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "l1PixelSeedsTag": "hltEgammaElectronPixelSeedsL1Seeded",
+   "ncandcut": 2,
+   "npixelmatchcut": 1.0,
+   "pixelVeto": false,
+   "s2_threshold": 0.4,
+   "s_a_phi1B": 0.0069,
+   "s_a_phi1F": 0.0076,
+   "s_a_phi1I": 0.0088,
+   "s_a_phi2B": 0.00037,
+   "s_a_phi2F": 0.00906,
+   "s_a_phi2I": 0.0007,
+   "s_a_rF": 0.04,
+   "s_a_rI": 0.027,
+   "s_a_zB": 0.012,
+   "tanhSO10BarrelThres": 0.35,
+   "tanhSO10ForwardThres": 1.0,
+   "tanhSO10InterThres": 1.0,
+   "useS": false
+  },
+  {
+   "label": "hltDiEle25CaloIdLPMS2L1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltDiEle25CaloIdLPixelMatchL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    75.0
+   ],
+   "thrRegularEE": [
+    75.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaPixelMatchVarsL1Seeded:s2"
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_DoubleEle25_CaloIdL_PMS2_Unseeded": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltEGL1SeedsForDoubleEleNonIsolatedFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pDoubleEGEle37_24 or pDoubleTkEle25_12"
+  },
+  {
+   "label": "hltEgammaCandidatesWrapperUnseeded",
+   "type": "HLTEgammaTriggerFilterObjectWrapper",
+   "candIsolatedTag": "hltEgammaCandidatesUnseeded",
+   "candNonIsolatedTag": "\"\"",
+   "doIsolated": true
+  },
+  {
+   "label": "hltDiEG25EtUnseededFilter",
+   "type": "HLTEgammaEtFilter",
+   "etcutEB": 25.0,
+   "etcutEE": 25.0,
+   "inputTag": "hltEgammaCandidatesWrapperUnseeded",
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "ncandcut": 2
+  },
+  {
+   "label": "hltDiEG25CaloIdLClusterShapeUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltDiEG25EtUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    0.014
+   ],
+   "thrRegularEE": [
+    0.014
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaClusterShapeUnseeded:sigmaIEtaIEta5x5"
+  },
+  {
+   "label": "hltDiEG25CaloIdLClusterShapeSigmavvUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltDiEG25CaloIdLClusterShapeUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0.0008
+   ],
+   "thrOverEEE": [
+    0.0008
+   ],
+   "thrRegularEB": [
+    0.64
+   ],
+   "thrRegularEE": [
+    0.64
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHGCALIDVarsUnseeded:sigma2vv"
+  },
+  {
+   "label": "hltDiEG25CaloIdLHgcalHEUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltDiEG25CaloIdLClusterShapeSigmavvUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.19
+   ],
+   "thrOverEEE2": [
+    0.19
+   ],
+   "thrRegularEB1": [
+    9999.0
+   ],
+   "thrRegularEB2": [
+    9999.0
+   ],
+   "thrRegularEE1": [
+    0.0
+   ],
+   "thrRegularEE2": [
+    0.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHGCALIDVarsUnseeded:hForHOverE"
+  },
+  {
+   "label": "hltDiEG25CaloIdLHEUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltDiEG25CaloIdLHgcalHEUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.1,
+    0.1,
+    0.3,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.19
+   ],
+   "thrOverEEB2": [
+    0.19
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.0
+   ],
+   "thrRegularEB2": [
+    0.0
+   ],
+   "thrRegularEE1": [
+    9999.0
+   ],
+   "thrRegularEE2": [
+    9999.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHoverEUnseeded"
+  },
+  {
+   "label": "hltDiEle25CaloIdLPixelMatchUnseededFilter",
+   "type": "HLTElectronPixelMatchFilter",
+   "candTag": "hltDiEG25CaloIdLHEUnseededFilter",
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "l1PixelSeedsTag": "hltEgammaElectronPixelSeedsUnseeded",
+   "ncandcut": 2,
+   "npixelmatchcut": 1.0,
+   "pixelVeto": false,
+   "s2_threshold": 0.4,
+   "s_a_phi1B": 0.0069,
+   "s_a_phi1F": 0.0076,
+   "s_a_phi1I": 0.0088,
+   "s_a_phi2B": 0.00037,
+   "s_a_phi2F": 0.00906,
+   "s_a_phi2I": 0.0007,
+   "s_a_rF": 0.04,
+   "s_a_rI": 0.027,
+   "s_a_zB": 0.012,
+   "tanhSO10BarrelThres": 0.35,
+   "tanhSO10ForwardThres": 1.0,
+   "tanhSO10InterThres": 1.0,
+   "useS": false
+  },
+  {
+   "label": "hltDiEle25CaloIdLPMS2UnseededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltDiEle25CaloIdLPixelMatchUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 2,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    75.0
+   ],
+   "thrRegularEE": [
+    75.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaPixelMatchVarsUnseeded:s2"
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_DoubleMediumChargedIsoPFTauHPS40_eta2p1": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltL1P2GTTau",
+   "type": "HLTP2GTTauFilter",
+   "maxAbsEta": 1e+99,
+   "minN": 1,
+   "minPt": 5.0,
+   "l1GTAlgoNames": [
+    "pDoublePuppiTau52_52"
+   ]
+  },
+  {
+   "label": "hltPreDoublePFTauHPS",
+   "type": "HLTPrescaler",
+   "L1GtReadoutRecordTag": "hltGtStage2Digis",
+   "offset": 0
+  },
+  {
+   "label": "hltHpsSelectedPFTausTrackFinding",
+   "type": "PFTauSelector",
+   "cut": "pt > 0",
+   "discriminatorContainers": [],
+   "discriminators": [
+    {
+     "discriminator": "hltHpsPFTauTrackFindingDiscriminator",
+     "selectionCut": 0.5
+    }
+   ],
+   "src": "hltHpsPFTauProducer"
+  },
+  {
+   "label": "hltHpsPFTauTrack",
+   "type": "HLT1PFTau",
+   "MaxEta": 2.5,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -1.0,
+   "MinMass": -1.0,
+   "MinN": 1,
+   "MinPt": 0.0,
+   "inputTag": "hltHpsPFTauProducer",
+   "triggerType": 84
+  },
+  {
+   "label": "hltHpsSelectedPFTausTrackPt1MediumChargedIsolation",
+   "type": "PFTauSelector",
+   "cut": "pt > 0",
+   "discriminatorContainers": [],
+   "discriminators": [
+    {
+     "discriminator": "hltHpsPFTauMediumAbsOrRelChargedIsolationDiscriminator",
+     "selectionCut": 0.5
+    }
+   ],
+   "src": "hltHpsPFTauProducer"
+  },
+  {
+   "label": "hltHpsDoublePFTau40TrackPt1MediumChargedIsolation",
+   "type": "HLT1PFTau",
+   "MaxEta": 2.1,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -1.0,
+   "MinMass": -1.0,
+   "MinN": 2,
+   "MinPt": 40.0,
+   "inputTag": "hltHpsSelectedPFTausTrackPt1MediumChargedIsolation",
+   "triggerType": 84
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_DoubleMediumDeepTauPFTauHPS35_eta2p1": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltL1P2GTTau",
+   "type": "HLTP2GTTauFilter",
+   "maxAbsEta": 1e+99,
+   "minN": 1,
+   "minPt": 5.0,
+   "l1GTAlgoNames": [
+    "pDoublePuppiTau52_52"
+   ]
+  },
+  {
+   "label": "hltPreDoublePFTauHPS",
+   "type": "HLTPrescaler",
+   "L1GtReadoutRecordTag": "hltGtStage2Digis",
+   "offset": 0
+  },
+  {
+   "label": "hltHpsSelectedPFTausTrackFinding",
+   "type": "PFTauSelector",
+   "cut": "pt > 0",
+   "discriminatorContainers": [],
+   "discriminators": [
+    {
+     "discriminator": "hltHpsPFTauTrackFindingDiscriminator",
+     "selectionCut": 0.5
+    }
+   ],
+   "src": "hltHpsPFTauProducer"
+  },
+  {
+   "label": "hltHpsPFTauTrack",
+   "type": "HLT1PFTau",
+   "MaxEta": 2.5,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -1.0,
+   "MinMass": -1.0,
+   "MinN": 1,
+   "MinPt": 0.0,
+   "inputTag": "hltHpsPFTauProducer",
+   "triggerType": 84
+  },
+  {
+   "label": "hltHpsSelectedPFTausMediumDitauWPDeepTau",
+   "type": "PFTauSelector",
+   "cut": "pt > 35 && abs(eta) < 2.1",
+   "discriminatorContainers": [
+    {
+     "discriminator": "hltHpsPFTauDeepTauProducer:VSjet",
+     "rawValues": [],
+     "selectionCuts": [],
+     "workingPoints": [
+      "double t1 = 0.649, t2 = 0.441, t3 = 0.05, x1 = 35, x2 = 100, x3 = 300; if (pt <= x1) return t1; if (pt >= x3) return t3; if (pt < x2) return (t2 - t1) / (x2 - x1) * (pt - x1) + t1; return (t3 - t2) / (x3 - x2) * (pt - x2) + t2;"
+     ]
+    }
+   ],
+   "discriminators": [],
+   "src": "hltHpsPFTauProducer"
+  },
+  {
+   "label": "hltHpsDoublePFTau35MediumDitauWPDeepTau",
+   "type": "HLT1PFTau",
+   "MaxEta": 2.1,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -1.0,
+   "MinMass": -1.0,
+   "MinN": 2,
+   "MinPt": 35.0,
+   "inputTag": "hltHpsSelectedPFTausMediumDitauWPDeepTau",
+   "triggerType": 84
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_DoublePFPuppiJets128_DoublePFPuppiBTagDeepCSV_2p4": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltL1SeedsForDoublePuppiJetBtagFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pDoublePuppiJet112_112"
+  },
+  {
+   "label": "hltGoodOfflinePrimaryVertices",
+   "type": "VertexSelector",
+   "cut": "!isFake && ndof >= 4.0 && abs(z) <= 24.0 && abs(position.Rho) <= 2.0",
+   "filter": false,
+   "src": "hltOfflinePrimaryVertices"
+  },
+  {
+   "label": "hltDoublePFPuppiJets128MaxEta2p4",
+   "type": "HLT1PFJet",
+   "MaxEta": 2.4,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -2.4,
+   "MinMass": -1.0,
+   "MinN": 2,
+   "MinPt": 128.0,
+   "inputTag": "hltAK4PFPuppiJetsCorrected",
+   "triggerType": 86
+  },
+  {
+   "label": "hltDoublePFPuppiJets128Eta2p4MaxDeta1p6",
+   "type": "HLT2PFJetPFJet",
+   "MaxDelR": 1000.0,
+   "MaxDeta": 1.6,
+   "MaxDphi": 10000000.0,
+   "MaxMinv": 10000000.0,
+   "MaxPt": 10000000.0,
+   "MinDelR": 0.0,
+   "MinDeta": -1000.0,
+   "MinDphi": 0.0,
+   "MinMinv": 0.0,
+   "MinN": 1,
+   "MinPt": 0.0,
+   "inputTag1": "hltDoublePFPuppiJets128MaxEta2p4",
+   "inputTag2": "hltDoublePFPuppiJets128MaxEta2p4",
+   "originTag1": [
+    "hltAK4PFPuppiJetsCorrected"
+   ],
+   "originTag2": [
+    "hltAK4PFPuppiJetsCorrected"
+   ],
+   "triggerType1": 86,
+   "triggerType2": 86
+  },
+  {
+   "label": "hltPFPuppiJetForBtagSelectorEta2p4",
+   "type": "HLT1PFJet",
+   "MaxEta": 2.4,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -2.4,
+   "MinMass": -1.0,
+   "MinN": 1,
+   "MinPt": 30.0,
+   "inputTag": "hltAK4PFPuppiJetsCorrected",
+   "triggerType": 86
+  },
+  {
+   "label": "hltBTagPFPuppiDeepCSV0p865DoubleEta2p4",
+   "type": "HLTPFJetTag",
+   "JetTags": "hltDeepCombinedSecondaryVertexBJetTagsPFPuppiModEta2p4:probb",
+   "Jets": "hltPFPuppiJetForBtagEta2p4",
+   "MatchJetsByDeltaR": true,
+   "MaxJetDeltaR": 0.1,
+   "MaxTag": 999999.0,
+   "MinJets": 2,
+   "MinTag": 0.865,
+   "TriggerType": 86
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_DoublePFPuppiJets128_DoublePFPuppiBTagDeepFlavour_2p4": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltL1SeedsForDoublePuppiJetBtagFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pDoublePuppiJet112_112"
+  },
+  {
+   "label": "hltGoodOfflinePrimaryVertices",
+   "type": "VertexSelector",
+   "cut": "!isFake && ndof >= 4.0 && abs(z) <= 24.0 && abs(position.Rho) <= 2.0",
+   "filter": false,
+   "src": "hltOfflinePrimaryVertices"
+  },
+  {
+   "label": "hltDoublePFPuppiJets128MaxEta2p4",
+   "type": "HLT1PFJet",
+   "MaxEta": 2.4,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -2.4,
+   "MinMass": -1.0,
+   "MinN": 2,
+   "MinPt": 128.0,
+   "inputTag": "hltAK4PFPuppiJetsCorrected",
+   "triggerType": 86
+  },
+  {
+   "label": "hltDoublePFPuppiJets128Eta2p4MaxDeta1p6",
+   "type": "HLT2PFJetPFJet",
+   "MaxDelR": 1000.0,
+   "MaxDeta": 1.6,
+   "MaxDphi": 10000000.0,
+   "MaxMinv": 10000000.0,
+   "MaxPt": 10000000.0,
+   "MinDelR": 0.0,
+   "MinDeta": -1000.0,
+   "MinDphi": 0.0,
+   "MinMinv": 0.0,
+   "MinN": 1,
+   "MinPt": 0.0,
+   "inputTag1": "hltDoublePFPuppiJets128MaxEta2p4",
+   "inputTag2": "hltDoublePFPuppiJets128MaxEta2p4",
+   "originTag1": [
+    "hltAK4PFPuppiJetsCorrected"
+   ],
+   "originTag2": [
+    "hltAK4PFPuppiJetsCorrected"
+   ],
+   "triggerType1": 86,
+   "triggerType2": 86
+  },
+  {
+   "label": "hltPFPuppiJetForBtagSelectorEta2p4",
+   "type": "HLT1PFJet",
+   "MaxEta": 2.4,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -2.4,
+   "MinMass": -1.0,
+   "MinN": 1,
+   "MinPt": 30.0,
+   "inputTag": "hltAK4PFPuppiJetsCorrected",
+   "triggerType": 86
+  },
+  {
+   "label": "hltBTagPFPuppiDeepFlavour0p935DoubleEta2p4",
+   "type": "HLTPFJetTag",
+   "JetTags": "hltPfDeepFlavourJetTagsModEta2p4:probb",
+   "Jets": "hltPFPuppiJetForBtagEta2p4",
+   "MatchJetsByDeltaR": true,
+   "MaxJetDeltaR": 0.1,
+   "MaxTag": 999999.0,
+   "MinJets": 2,
+   "MinTag": 0.935,
+   "TriggerType": 86
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_Ele115_NonIso_L1Seeded": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltEGL1SeedsForSingleEleNonIsolatedFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pSingleEGEle51 or pSingleTkEle36"
+  },
+  {
+   "label": "hltEgammaCandidatesWrapperL1Seeded",
+   "type": "HLTEgammaTriggerFilterObjectWrapper",
+   "candIsolatedTag": "hltEgammaCandidatesL1Seeded",
+   "candNonIsolatedTag": "\"\"",
+   "doIsolated": true
+  },
+  {
+   "label": "hltEG115EtL1SeededFilter",
+   "type": "HLTEgammaEtFilter",
+   "etcutEB": 115.0,
+   "etcutEE": 115.0,
+   "inputTag": "hltEgammaCandidatesWrapperL1Seeded",
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "ncandcut": 1
+  },
+  {
+   "label": "hltEle115NonIsoClusterShapeL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEG115EtL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    0.013
+   ],
+   "thrRegularEE": [
+    0.013
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaClusterShapeL1Seeded:sigmaIEtaIEta5x5"
+  },
+  {
+   "label": "hltEle115NonIsoClusterShapeSigmavvL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle115NonIsoClusterShapeL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0.0008
+   ],
+   "thrOverEEE": [
+    0.0008
+   ],
+   "thrRegularEB": [
+    0.64
+   ],
+   "thrRegularEE": [
+    0.64
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHGCALIDVarsL1Seeded:sigma2vv"
+  },
+  {
+   "label": "hltEle115NonIsoClusterShapeSigmawwL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle115NonIsoClusterShapeSigmavvL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0.04
+   ],
+   "thrOverEEE": [
+    0.04
+   ],
+   "thrRegularEB": [
+    64.0
+   ],
+   "thrRegularEE": [
+    64.0
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHGCALIDVarsL1Seeded:sigma2ww"
+  },
+  {
+   "label": "hltEle115NonIsoHgcalHEL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle115NonIsoClusterShapeSigmawwL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.08
+   ],
+   "thrOverEEE2": [
+    0.08
+   ],
+   "thrRegularEB1": [
+    9999.0
+   ],
+   "thrRegularEB2": [
+    9999.0
+   ],
+   "thrRegularEE1": [
+    5.0
+   ],
+   "thrRegularEE2": [
+    5.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHGCALIDVarsL1Seeded:hForHOverE"
+  },
+  {
+   "label": "hltEle115NonIsoHEL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle115NonIsoHgcalHEL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.1,
+    0.1,
+    0.3,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.09
+   ],
+   "thrOverEEB2": [
+    0.09
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.0
+   ],
+   "thrRegularEB2": [
+    0.0
+   ],
+   "thrRegularEE1": [
+    9999.0
+   ],
+   "thrRegularEE2": [
+    9999.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHoverEL1Seeded"
+  },
+  {
+   "label": "hltEle115NonIsoPixelMatchL1SeededFilter",
+   "type": "HLTElectronPixelMatchFilter",
+   "candTag": "hltEle115NonIsoHEL1SeededFilter",
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "l1PixelSeedsTag": "hltEgammaElectronPixelSeedsL1Seeded",
+   "ncandcut": 1,
+   "npixelmatchcut": 1.0,
+   "pixelVeto": false,
+   "s2_threshold": 0.4,
+   "s_a_phi1B": 0.0069,
+   "s_a_phi1F": 0.0076,
+   "s_a_phi1I": 0.0088,
+   "s_a_phi2B": 0.00037,
+   "s_a_phi2F": 0.00906,
+   "s_a_phi2I": 0.0007,
+   "s_a_rF": 0.04,
+   "s_a_rI": 0.027,
+   "s_a_zB": 0.012,
+   "tanhSO10BarrelThres": 0.35,
+   "tanhSO10ForwardThres": 1.0,
+   "tanhSO10InterThres": 1.0,
+   "useS": false
+  },
+  {
+   "label": "hltEle115NonIsoPMS2L1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle115NonIsoPixelMatchL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    51.0
+   ],
+   "thrRegularEE": [
+    65.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaPixelMatchVarsL1Seeded:s2"
+  },
+  {
+   "label": "hltEle115NonIsoGsfDetaL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle115NonIsoPMS2L1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.002
+   ],
+   "thrRegularEB2": [
+    0.003
+   ],
+   "thrRegularEE1": [
+    0.002
+   ],
+   "thrRegularEE2": [
+    0.002
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaGsfTrackVarsL1Seeded:DetaSeed"
+  },
+  {
+   "label": "hltEle115NonIsoGsfDphiL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle115NonIsoGsfDetaL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.02
+   ],
+   "thrRegularEB2": [
+    0.03
+   ],
+   "thrRegularEE1": [
+    0.02
+   ],
+   "thrRegularEE2": [
+    0.02
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaGsfTrackVarsL1Seeded:Dphi"
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_Ele26_WP70_L1Seeded": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltEGL1SeedsForSingleEleIsolatedFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pSingleEGEle51 or pSingleTkEle36 or pSingleIsoTkEle28"
+  },
+  {
+   "label": "hltEgammaCandidatesWrapperL1Seeded",
+   "type": "HLTEgammaTriggerFilterObjectWrapper",
+   "candIsolatedTag": "hltEgammaCandidatesL1Seeded",
+   "candNonIsolatedTag": "\"\"",
+   "doIsolated": true
+  },
+  {
+   "label": "hltEG26EtL1SeededFilter",
+   "type": "HLTEgammaEtFilter",
+   "etcutEB": 26.0,
+   "etcutEE": 26.0,
+   "inputTag": "hltEgammaCandidatesWrapperL1Seeded",
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "ncandcut": 1
+  },
+  {
+   "label": "hltEle26WP70ClusterShapeL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEG26EtL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    0.013
+   ],
+   "thrRegularEE": [
+    0.013
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaClusterShapeL1Seeded:sigmaIEtaIEta5x5"
+  },
+  {
+   "label": "hltEle26WP70ClusterShapeSigmavvL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle26WP70ClusterShapeL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0.0008
+   ],
+   "thrOverEEE": [
+    0.0008
+   ],
+   "thrRegularEB": [
+    0.64
+   ],
+   "thrRegularEE": [
+    0.64
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHGCALIDVarsL1Seeded:sigma2vv"
+  },
+  {
+   "label": "hltEle26WP70ClusterShapeSigmawwL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle26WP70ClusterShapeSigmavvL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0.04
+   ],
+   "thrOverEEE": [
+    0.04
+   ],
+   "thrRegularEB": [
+    64
+   ],
+   "thrRegularEE": [
+    64
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHGCALIDVarsL1Seeded:sigma2ww"
+  },
+  {
+   "label": "hltEle26WP70HgcalHEL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle26WP70ClusterShapeSigmawwL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.15
+   ],
+   "thrOverEEE2": [
+    0.15
+   ],
+   "thrRegularEB1": [
+    9999.0
+   ],
+   "thrRegularEB2": [
+    9999.0
+   ],
+   "thrRegularEE1": [
+    5.0
+   ],
+   "thrRegularEE2": [
+    5.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHGCALIDVarsL1Seeded:hForHOverE"
+  },
+  {
+   "label": "hltEle26WP70HEL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle26WP70HgcalHEL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.1,
+    0.1,
+    0.3,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.17
+   ],
+   "thrOverEEB2": [
+    0.17
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.0
+   ],
+   "thrRegularEB2": [
+    0.0
+   ],
+   "thrRegularEE1": [
+    9999.0
+   ],
+   "thrRegularEE2": [
+    9999.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHoverEL1Seeded"
+  },
+  {
+   "label": "hltEle26WP70EcalIsoL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle26WP70HEL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.2,
+    0.2,
+    0.25,
+    0.3
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.02
+   ],
+   "thrOverEEB2": [
+    0.02
+   ],
+   "thrOverEEE1": [
+    0.02
+   ],
+   "thrOverEEE2": [
+    0.02
+   ],
+   "thrRegularEB1": [
+    4.4
+   ],
+   "thrRegularEB2": [
+    4.4
+   ],
+   "thrRegularEE1": [
+    4.4
+   ],
+   "thrRegularEE2": [
+    4.4
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaEcalPFClusterIsoL1Seeded"
+  },
+  {
+   "label": "hltEle26WP70HgcalIsoL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltEle26WP70EcalIsoL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.05
+   ],
+   "thrOverEEB2": [
+    0.05
+   ],
+   "thrOverEEE1": [
+    0.05
+   ],
+   "thrOverEEE2": [
+    0.05
+   ],
+   "thrRegularEB1": [
+    130
+   ],
+   "thrRegularEB2": [
+    130
+   ],
+   "thrRegularEE1": [
+    130
+   ],
+   "thrRegularEE2": [
+    340
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHGCalLayerClusterIsoL1Seeded"
+  },
+  {
+   "label": "hltEle26WP70HcalIsoL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltEle26WP70HgcalIsoL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.2,
+    0.2,
+    0.4,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.02
+   ],
+   "thrOverEEB2": [
+    0.02
+   ],
+   "thrOverEEE1": [
+    0.02
+   ],
+   "thrOverEEE2": [
+    0.02
+   ],
+   "thrRegularEB1": [
+    12
+   ],
+   "thrRegularEB2": [
+    12
+   ],
+   "thrRegularEE1": [
+    12
+   ],
+   "thrRegularEE2": [
+    12
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHcalPFClusterIsoL1Seeded"
+  },
+  {
+   "label": "hltEle26WP70PixelMatchL1SeededFilter",
+   "type": "HLTElectronPixelMatchFilter",
+   "candTag": "hltEle26WP70HcalIsoL1SeededFilter",
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "l1PixelSeedsTag": "hltEgammaElectronPixelSeedsL1Seeded",
+   "ncandcut": 1,
+   "npixelmatchcut": 1.0,
+   "pixelVeto": false,
+   "s2_threshold": 0.4,
+   "s_a_phi1B": 0.0069,
+   "s_a_phi1F": 0.0076,
+   "s_a_phi1I": 0.0088,
+   "s_a_phi2B": 0.00037,
+   "s_a_phi2F": 0.00906,
+   "s_a_phi2I": 0.0007,
+   "s_a_rF": 0.04,
+   "s_a_rI": 0.027,
+   "s_a_zB": 0.012,
+   "tanhSO10BarrelThres": 0.35,
+   "tanhSO10ForwardThres": 1.0,
+   "tanhSO10InterThres": 1.0,
+   "useS": false
+  },
+  {
+   "label": "hltEle26WP70PMS2L1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle26WP70PixelMatchL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    42.0
+   ],
+   "thrRegularEE": [
+    65.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaPixelMatchVarsL1Seeded:s2"
+  },
+  {
+   "label": "hltEle26WP70GsfOneOEMinusOneOPL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle26WP70PMS2L1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.035
+   ],
+   "thrRegularEB2": [
+    0.08
+   ],
+   "thrRegularEE1": [
+    0.01
+   ],
+   "thrRegularEE2": [
+    0.01
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaGsfTrackVarsL1Seeded:OneOESuperMinusOneOP"
+  },
+  {
+   "label": "hltEle26WP70GsfDetaL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle26WP70GsfOneOEMinusOneOPL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.003
+   ],
+   "thrRegularEB2": [
+    0.009
+   ],
+   "thrRegularEE1": [
+    0.003
+   ],
+   "thrRegularEE2": [
+    0.003
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaGsfTrackVarsL1Seeded:DetaSeed"
+  },
+  {
+   "label": "hltEle26WP70GsfDphiL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle26WP70GsfDetaL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.02
+   ],
+   "thrRegularEB2": [
+    0.09
+   ],
+   "thrRegularEE1": [
+    0.02
+   ],
+   "thrRegularEE2": [
+    0.02
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaGsfTrackVarsL1Seeded:Dphi"
+  },
+  {
+   "label": "hltEle26WP70BestGsfNLayerITL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle26WP70GsfDphiL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": false,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    3
+   ],
+   "thrRegularEE": [
+    3
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaBestGsfTrackVarsL1Seeded:NLayerIT"
+  },
+  {
+   "label": "hltEle26WP70BestGsfChi2L1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle26WP70BestGsfNLayerITL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    50.0
+   ],
+   "thrRegularEE": [
+    50.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaBestGsfTrackVarsL1Seeded:Chi2"
+  },
+  {
+   "label": "hltEle26WP70GsfTrackIsoFromL1TracksL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltEle26WP70BestGsfChi2L1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    4.0
+   ],
+   "thrRegularEB2": [
+    8.0
+   ],
+   "thrRegularEE1": [
+    5.5
+   ],
+   "thrRegularEE2": [
+    5.5
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaEleL1TrkIsoL1Seeded"
+  },
+  {
+   "label": "hltEle26WP70GsfTrackIsoL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle26WP70GsfTrackIsoFromL1TracksL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.029,
+    0.111,
+    0.114,
+    0.032
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    1.76
+   ],
+   "thrRegularEB2": [
+    1.76
+   ],
+   "thrRegularEE1": [
+    1.76
+   ],
+   "thrRegularEE2": [
+    1.76
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaEleGsfTrackIsoL1Seeded"
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_Ele26_WP70_Unseeded": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltEGL1SeedsForSingleEleIsolatedFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pSingleEGEle51 or pSingleTkEle36 or pSingleIsoTkEle28"
+  },
+  {
+   "label": "hltEgammaCandidatesWrapperUnseeded",
+   "type": "HLTEgammaTriggerFilterObjectWrapper",
+   "candIsolatedTag": "hltEgammaCandidatesUnseeded",
+   "candNonIsolatedTag": "\"\"",
+   "doIsolated": true
+  },
+  {
+   "label": "hltEG26EtUnseededFilter",
+   "type": "HLTEgammaEtFilter",
+   "etcutEB": 26.0,
+   "etcutEE": 26.0,
+   "inputTag": "hltEgammaCandidatesWrapperUnseeded",
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "ncandcut": 1
+  },
+  {
+   "label": "hltEle26WP70ClusterShapeUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEG26EtUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    0.013
+   ],
+   "thrRegularEE": [
+    0.013
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaClusterShapeUnseeded:sigmaIEtaIEta5x5"
+  },
+  {
+   "label": "hltEle26WP70ClusterShapeSigmavvUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle26WP70ClusterShapeUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0.0008
+   ],
+   "thrOverEEE": [
+    0.0008
+   ],
+   "thrRegularEB": [
+    0.64
+   ],
+   "thrRegularEE": [
+    0.64
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHGCALIDVarsUnseeded:sigma2vv"
+  },
+  {
+   "label": "hltEle26WP70ClusterShapeSigmawwUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle26WP70ClusterShapeSigmavvUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0.04
+   ],
+   "thrOverEEE": [
+    0.04
+   ],
+   "thrRegularEB": [
+    64
+   ],
+   "thrRegularEE": [
+    64
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHGCALIDVarsUnseeded:sigma2ww"
+  },
+  {
+   "label": "hltEle26WP70HgcalHEUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle26WP70ClusterShapeSigmawwUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.15
+   ],
+   "thrOverEEE2": [
+    0.15
+   ],
+   "thrRegularEB1": [
+    9999.0
+   ],
+   "thrRegularEB2": [
+    9999.0
+   ],
+   "thrRegularEE1": [
+    5.0
+   ],
+   "thrRegularEE2": [
+    5.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHGCALIDVarsUnseeded:hForHOverE"
+  },
+  {
+   "label": "hltEle26WP70HEUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle26WP70HgcalHEUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.1,
+    0.1,
+    0.3,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.17
+   ],
+   "thrOverEEB2": [
+    0.17
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.0
+   ],
+   "thrRegularEB2": [
+    0.0
+   ],
+   "thrRegularEE1": [
+    9999.0
+   ],
+   "thrRegularEE2": [
+    9999.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHoverEUnseeded"
+  },
+  {
+   "label": "hltEle26WP70EcalIsoUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle26WP70HEUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.2,
+    0.2,
+    0.25,
+    0.3
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.02
+   ],
+   "thrOverEEB2": [
+    0.02
+   ],
+   "thrOverEEE1": [
+    0.02
+   ],
+   "thrOverEEE2": [
+    0.02
+   ],
+   "thrRegularEB1": [
+    4.4
+   ],
+   "thrRegularEB2": [
+    4.4
+   ],
+   "thrRegularEE1": [
+    4.4
+   ],
+   "thrRegularEE2": [
+    4.4
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaEcalPFClusterIsoUnseeded"
+  },
+  {
+   "label": "hltEle26WP70HgcalIsoUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltEle26WP70EcalIsoUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.05
+   ],
+   "thrOverEEB2": [
+    0.05
+   ],
+   "thrOverEEE1": [
+    0.05
+   ],
+   "thrOverEEE2": [
+    0.05
+   ],
+   "thrRegularEB1": [
+    130
+   ],
+   "thrRegularEB2": [
+    130
+   ],
+   "thrRegularEE1": [
+    130
+   ],
+   "thrRegularEE2": [
+    340
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHGCalLayerClusterIsoUnseeded"
+  },
+  {
+   "label": "hltEle26WP70HcalIsoUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltEle26WP70HgcalIsoUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.2,
+    0.2,
+    0.4,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.02
+   ],
+   "thrOverEEB2": [
+    0.02
+   ],
+   "thrOverEEE1": [
+    0.02
+   ],
+   "thrOverEEE2": [
+    0.02
+   ],
+   "thrRegularEB1": [
+    12
+   ],
+   "thrRegularEB2": [
+    12
+   ],
+   "thrRegularEE1": [
+    12
+   ],
+   "thrRegularEE2": [
+    12
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHcalPFClusterIsoUnseeded"
+  },
+  {
+   "label": "hltEle26WP70PixelMatchUnseededFilter",
+   "type": "HLTElectronPixelMatchFilter",
+   "candTag": "hltEle26WP70HcalIsoUnseededFilter",
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "l1PixelSeedsTag": "hltEgammaElectronPixelSeedsUnseeded",
+   "ncandcut": 1,
+   "npixelmatchcut": 1.0,
+   "pixelVeto": false,
+   "s2_threshold": 0.4,
+   "s_a_phi1B": 0.0069,
+   "s_a_phi1F": 0.0076,
+   "s_a_phi1I": 0.0088,
+   "s_a_phi2B": 0.00037,
+   "s_a_phi2F": 0.00906,
+   "s_a_phi2I": 0.0007,
+   "s_a_rF": 0.04,
+   "s_a_rI": 0.027,
+   "s_a_zB": 0.012,
+   "tanhSO10BarrelThres": 0.35,
+   "tanhSO10ForwardThres": 1.0,
+   "tanhSO10InterThres": 1.0,
+   "useS": false
+  },
+  {
+   "label": "hltEle26WP70PMS2UnseededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle26WP70PixelMatchUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    42.0
+   ],
+   "thrRegularEE": [
+    65.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaPixelMatchVarsUnseeded:s2"
+  },
+  {
+   "label": "hltEle26WP70GsfOneOEMinusOneOPUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle26WP70PMS2UnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.035
+   ],
+   "thrRegularEB2": [
+    0.08
+   ],
+   "thrRegularEE1": [
+    0.01
+   ],
+   "thrRegularEE2": [
+    0.01
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaGsfTrackVarsUnseeded:OneOESuperMinusOneOP"
+  },
+  {
+   "label": "hltEle26WP70GsfDetaUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle26WP70GsfOneOEMinusOneOPUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.003
+   ],
+   "thrRegularEB2": [
+    0.009
+   ],
+   "thrRegularEE1": [
+    0.003
+   ],
+   "thrRegularEE2": [
+    0.003
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaGsfTrackVarsUnseeded:DetaSeed"
+  },
+  {
+   "label": "hltEle26WP70GsfDphiUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle26WP70GsfDetaUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.02
+   ],
+   "thrRegularEB2": [
+    0.09
+   ],
+   "thrRegularEE1": [
+    0.02
+   ],
+   "thrRegularEE2": [
+    0.02
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaGsfTrackVarsUnseeded:Dphi"
+  },
+  {
+   "label": "hltEle26WP70BestGsfNLayerITUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle26WP70GsfDphiUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": false,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    3
+   ],
+   "thrRegularEE": [
+    3
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaBestGsfTrackVarsUnseeded:NLayerIT"
+  },
+  {
+   "label": "hltEle26WP70BestGsfChi2UnseededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle26WP70BestGsfNLayerITUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    50.0
+   ],
+   "thrRegularEE": [
+    50.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaBestGsfTrackVarsUnseeded:Chi2"
+  },
+  {
+   "label": "hltEle26WP70GsfTrackIsoFromL1TracksUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltEle26WP70BestGsfChi2UnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    4.0
+   ],
+   "thrRegularEB2": [
+    8.0
+   ],
+   "thrRegularEE1": [
+    5.5
+   ],
+   "thrRegularEE2": [
+    5.5
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaEleL1TrkIsoUnseeded"
+  },
+  {
+   "label": "hltEle26WP70GsfTrackIsoUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle26WP70GsfTrackIsoFromL1TracksUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.029,
+    0.111,
+    0.114,
+    0.032
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    1.76
+   ],
+   "thrRegularEB2": [
+    1.76
+   ],
+   "thrRegularEE1": [
+    1.76
+   ],
+   "thrRegularEE2": [
+    1.76
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaEleGsfTrackIsoUnseeded"
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_Ele30_WPTight_L1Seeded_LooseDeepTauPFTauHPS30_eta2p1_CrossL1": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltPuppiTauTkIsoEle45_22L1TkFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pPuppiTauTkIsoEle45_22"
+  },
+  {
+   "label": "hltEgammaCandidatesWrapperL1Seeded",
+   "type": "HLTEgammaTriggerFilterObjectWrapper",
+   "candIsolatedTag": "hltEgammaCandidatesL1Seeded",
+   "candNonIsolatedTag": "\"\"",
+   "doIsolated": true
+  },
+  {
+   "label": "hltEG30EtL1SeededFilter",
+   "type": "HLTEgammaEtFilter",
+   "etcutEB": 30.0,
+   "etcutEE": 30.0,
+   "inputTag": "hltEgammaCandidatesWrapperL1Seeded",
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "ncandcut": 1
+  },
+  {
+   "label": "hltEle30WPTightClusterShapeL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEG30EtL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    0.013
+   ],
+   "thrRegularEE": [
+    0.013
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaClusterShapeL1Seeded:sigmaIEtaIEta5x5"
+  },
+  {
+   "label": "hltEle30WPTightClusterShapeSigmavvL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle30WPTightClusterShapeL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0.0008
+   ],
+   "thrOverEEE": [
+    0.0008
+   ],
+   "thrRegularEB": [
+    0.7225
+   ],
+   "thrRegularEE": [
+    0.7225
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHGCALIDVarsL1Seeded:sigma2vv"
+  },
+  {
+   "label": "hltEle30WPTightClusterShapeSigmawwL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle30WPTightClusterShapeSigmavvL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0.04
+   ],
+   "thrOverEEE": [
+    0.04
+   ],
+   "thrRegularEB": [
+    72.25
+   ],
+   "thrRegularEE": [
+    72.25
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHGCALIDVarsL1Seeded:sigma2ww"
+  },
+  {
+   "label": "hltEle30WPTightHgcalHEL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle30WPTightClusterShapeSigmawwL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.15
+   ],
+   "thrOverEEE2": [
+    0.15
+   ],
+   "thrRegularEB1": [
+    9999.0
+   ],
+   "thrRegularEB2": [
+    9999.0
+   ],
+   "thrRegularEE1": [
+    5.0
+   ],
+   "thrRegularEE2": [
+    5.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHGCALIDVarsL1Seeded:hForHOverE"
+  },
+  {
+   "label": "hltEle30WPTightHEL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle30WPTightHgcalHEL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.1,
+    0.1,
+    0.3,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.175
+   ],
+   "thrOverEEB2": [
+    0.175
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.0
+   ],
+   "thrRegularEB2": [
+    0.0
+   ],
+   "thrRegularEE1": [
+    9999.0
+   ],
+   "thrRegularEE2": [
+    9999.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHoverEL1Seeded"
+  },
+  {
+   "label": "hltEle30WPTightEcalIsoL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle30WPTightHEL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.2,
+    0.2,
+    0.25,
+    0.3
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.02
+   ],
+   "thrOverEEB2": [
+    0.02
+   ],
+   "thrOverEEE1": [
+    0.02
+   ],
+   "thrOverEEE2": [
+    0.02
+   ],
+   "thrRegularEB1": [
+    9.0
+   ],
+   "thrRegularEB2": [
+    9.0
+   ],
+   "thrRegularEE1": [
+    9.0
+   ],
+   "thrRegularEE2": [
+    9.0
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaEcalPFClusterIsoL1Seeded"
+  },
+  {
+   "label": "hltEle30WPTightHgcalIsoL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltEle30WPTightEcalIsoL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.05
+   ],
+   "thrOverEEB2": [
+    0.05
+   ],
+   "thrOverEEE1": [
+    0.05
+   ],
+   "thrOverEEE2": [
+    0.05
+   ],
+   "thrRegularEB1": [
+    150
+   ],
+   "thrRegularEB2": [
+    150
+   ],
+   "thrRegularEE1": [
+    150
+   ],
+   "thrRegularEE2": [
+    350
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHGCalLayerClusterIsoL1Seeded"
+  },
+  {
+   "label": "hltEle30WPTightHcalIsoL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltEle30WPTightHgcalIsoL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.2,
+    0.2,
+    0.4,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.02
+   ],
+   "thrOverEEB2": [
+    0.02
+   ],
+   "thrOverEEE1": [
+    0.02
+   ],
+   "thrOverEEE2": [
+    0.02
+   ],
+   "thrRegularEB1": [
+    19
+   ],
+   "thrRegularEB2": [
+    19
+   ],
+   "thrRegularEE1": [
+    19
+   ],
+   "thrRegularEE2": [
+    19
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHcalPFClusterIsoL1Seeded"
+  },
+  {
+   "label": "hltEle30WPTightPixelMatchL1SeededFilter",
+   "type": "HLTElectronPixelMatchFilter",
+   "candTag": "hltEle30WPTightHcalIsoL1SeededFilter",
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "l1PixelSeedsTag": "hltEgammaElectronPixelSeedsL1Seeded",
+   "ncandcut": 1,
+   "npixelmatchcut": 1.0,
+   "pixelVeto": false,
+   "s2_threshold": 0.4,
+   "s_a_phi1B": 0.0069,
+   "s_a_phi1F": 0.0076,
+   "s_a_phi1I": 0.0088,
+   "s_a_phi2B": 0.00037,
+   "s_a_phi2F": 0.00906,
+   "s_a_phi2I": 0.0007,
+   "s_a_rF": 0.04,
+   "s_a_rI": 0.027,
+   "s_a_zB": 0.012,
+   "tanhSO10BarrelThres": 0.35,
+   "tanhSO10ForwardThres": 1.0,
+   "tanhSO10InterThres": 1.0,
+   "useS": false
+  },
+  {
+   "label": "hltEle30WPTightPMS2L1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle30WPTightPixelMatchL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    55.0
+   ],
+   "thrRegularEE": [
+    75.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaPixelMatchVarsL1Seeded:s2"
+  },
+  {
+   "label": "hltEle30WPTightGsfOneOEMinusOneOPL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle30WPTightPMS2L1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.04
+   ],
+   "thrRegularEB2": [
+    0.08
+   ],
+   "thrRegularEE1": [
+    0.04
+   ],
+   "thrRegularEE2": [
+    0.04
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaGsfTrackVarsL1Seeded:OneOESuperMinusOneOP"
+  },
+  {
+   "label": "hltEle30WPTightGsfDetaL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle30WPTightGsfOneOEMinusOneOPL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.003
+   ],
+   "thrRegularEB2": [
+    0.009
+   ],
+   "thrRegularEE1": [
+    0.004
+   ],
+   "thrRegularEE2": [
+    0.004
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaGsfTrackVarsL1Seeded:DetaSeed"
+  },
+  {
+   "label": "hltEle30WPTightGsfDphiL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle30WPTightGsfDetaL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.02
+   ],
+   "thrRegularEB2": [
+    0.09
+   ],
+   "thrRegularEE1": [
+    0.04
+   ],
+   "thrRegularEE2": [
+    0.04
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaGsfTrackVarsL1Seeded:Dphi"
+  },
+  {
+   "label": "hltEle30WPTightBestGsfNLayerITL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle30WPTightGsfDphiL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": false,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    3
+   ],
+   "thrRegularEE": [
+    3
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaBestGsfTrackVarsL1Seeded:NLayerIT"
+  },
+  {
+   "label": "hltEle30WPTightBestGsfChi2L1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle30WPTightBestGsfNLayerITL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    50.0
+   ],
+   "thrRegularEE": [
+    50.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaBestGsfTrackVarsL1Seeded:Chi2"
+  },
+  {
+   "label": "hltEle30WPTightGsfTrackIsoFromL1TracksL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltEle30WPTightBestGsfChi2L1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    5.5
+   ],
+   "thrRegularEB2": [
+    8.0
+   ],
+   "thrRegularEE1": [
+    5.5
+   ],
+   "thrRegularEE2": [
+    5.5
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaEleL1TrkIsoL1Seeded"
+  },
+  {
+   "label": "hltEle30WPTightGsfTrackIsoL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle30WPTightGsfTrackIsoFromL1TracksL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.029,
+    0.111,
+    0.114,
+    0.032
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    2.5
+   ],
+   "thrRegularEB2": [
+    2.5
+   ],
+   "thrRegularEE1": [
+    2.2
+   ],
+   "thrRegularEE2": [
+    2.2
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaEleGsfTrackIsoL1Seeded"
+  },
+  {
+   "label": "hltHpsSelectedPFTausTrackFinding",
+   "type": "PFTauSelector",
+   "cut": "pt > 0",
+   "discriminatorContainers": [],
+   "discriminators": [
+    {
+     "discriminator": "hltHpsPFTauTrackFindingDiscriminator",
+     "selectionCut": 0.5
+    }
+   ],
+   "src": "hltHpsPFTauProducer"
+  },
+  {
+   "label": "hltHpsPFTauTrack",
+   "type": "HLT1PFTau",
+   "MaxEta": 2.5,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -1.0,
+   "MinMass": -1.0,
+   "MinN": 1,
+   "MinPt": 0.0,
+   "inputTag": "hltHpsPFTauProducer",
+   "triggerType": 84
+  },
+  {
+   "label": "hltHpsSelectedPFTauLooseTauWPDeepTau",
+   "type": "PFTauSelector",
+   "cut": "pt > 27 && abs(eta) < 2.1",
+   "discriminatorContainers": [
+    {
+     "discriminator": "hltHpsPFTauDeepTauProducer:VSjet",
+     "rawValues": [],
+     "selectionCuts": [],
+     "workingPoints": [
+      "double t1 = 0.5419, t2 = 0.4837, t3 = 0.050, x1 = 27, x2 = 100, x3 = 300; if (pt <= x1) return t1; if (pt >= x3) return t3; if (pt < x2) return (t2 - t1) / (x2 - x1) * (pt - x1) + t1; return (t3 - t2) / (x3 - x2) * (pt - x2) + t2;"
+     ]
+    }
+   ],
+   "discriminators": [],
+   "src": "hltHpsPFTauProducer"
+  },
+  {
+   "label": "hltHpsPFTau30LooseTauWPDeepTau",
+   "type": "HLT1PFTau",
+   "MaxEta": 2.1,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -1.0,
+   "MinMass": -1.0,
+   "MinN": 1,
+   "MinPt": 30.0,
+   "inputTag": "hltHpsSelectedPFTauLooseTauWPDeepTau",
+   "triggerType": 84
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_Ele32_WPTight_L1Seeded": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltEGL1SeedsForSingleEleIsolatedFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pSingleEGEle51 or pSingleTkEle36 or pSingleIsoTkEle28"
+  },
+  {
+   "label": "hltEgammaCandidatesWrapperL1Seeded",
+   "type": "HLTEgammaTriggerFilterObjectWrapper",
+   "candIsolatedTag": "hltEgammaCandidatesL1Seeded",
+   "candNonIsolatedTag": "\"\"",
+   "doIsolated": true
+  },
+  {
+   "label": "hltEG32EtL1SeededFilter",
+   "type": "HLTEgammaEtFilter",
+   "etcutEB": 32.0,
+   "etcutEE": 32.0,
+   "inputTag": "hltEgammaCandidatesWrapperL1Seeded",
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "ncandcut": 1
+  },
+  {
+   "label": "hltEle32WPTightClusterShapeL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEG32EtL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    0.013
+   ],
+   "thrRegularEE": [
+    0.013
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaClusterShapeL1Seeded:sigmaIEtaIEta5x5"
+  },
+  {
+   "label": "hltEle32WPTightClusterShapeSigmavvL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle32WPTightClusterShapeL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0.0008
+   ],
+   "thrOverEEE": [
+    0.0008
+   ],
+   "thrRegularEB": [
+    0.7225
+   ],
+   "thrRegularEE": [
+    0.7225
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHGCALIDVarsL1Seeded:sigma2vv"
+  },
+  {
+   "label": "hltEle32WPTightClusterShapeSigmawwL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle32WPTightClusterShapeSigmavvL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0.04
+   ],
+   "thrOverEEE": [
+    0.04
+   ],
+   "thrRegularEB": [
+    72.25
+   ],
+   "thrRegularEE": [
+    72.25
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHGCALIDVarsL1Seeded:sigma2ww"
+  },
+  {
+   "label": "hltEle32WPTightHgcalHEL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle32WPTightClusterShapeSigmawwL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.15
+   ],
+   "thrOverEEE2": [
+    0.15
+   ],
+   "thrRegularEB1": [
+    9999.0
+   ],
+   "thrRegularEB2": [
+    9999.0
+   ],
+   "thrRegularEE1": [
+    5.0
+   ],
+   "thrRegularEE2": [
+    5.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHGCALIDVarsL1Seeded:hForHOverE"
+  },
+  {
+   "label": "hltEle32WPTightHEL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle32WPTightHgcalHEL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.1,
+    0.1,
+    0.3,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.175
+   ],
+   "thrOverEEB2": [
+    0.175
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.0
+   ],
+   "thrRegularEB2": [
+    0.0
+   ],
+   "thrRegularEE1": [
+    9999.0
+   ],
+   "thrRegularEE2": [
+    9999.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHoverEL1Seeded"
+  },
+  {
+   "label": "hltEle32WPTightEcalIsoL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle32WPTightHEL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.2,
+    0.2,
+    0.25,
+    0.3
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.02
+   ],
+   "thrOverEEB2": [
+    0.02
+   ],
+   "thrOverEEE1": [
+    0.02
+   ],
+   "thrOverEEE2": [
+    0.02
+   ],
+   "thrRegularEB1": [
+    9.0
+   ],
+   "thrRegularEB2": [
+    9.0
+   ],
+   "thrRegularEE1": [
+    9.0
+   ],
+   "thrRegularEE2": [
+    9.0
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaEcalPFClusterIsoL1Seeded"
+  },
+  {
+   "label": "hltEle32WPTightHgcalIsoL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltEle32WPTightEcalIsoL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.05
+   ],
+   "thrOverEEB2": [
+    0.05
+   ],
+   "thrOverEEE1": [
+    0.05
+   ],
+   "thrOverEEE2": [
+    0.05
+   ],
+   "thrRegularEB1": [
+    150
+   ],
+   "thrRegularEB2": [
+    150
+   ],
+   "thrRegularEE1": [
+    150
+   ],
+   "thrRegularEE2": [
+    350
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHGCalLayerClusterIsoL1Seeded"
+  },
+  {
+   "label": "hltEle32WPTightHcalIsoL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltEle32WPTightHgcalIsoL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.2,
+    0.2,
+    0.4,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.02
+   ],
+   "thrOverEEB2": [
+    0.02
+   ],
+   "thrOverEEE1": [
+    0.02
+   ],
+   "thrOverEEE2": [
+    0.02
+   ],
+   "thrRegularEB1": [
+    19
+   ],
+   "thrRegularEB2": [
+    19
+   ],
+   "thrRegularEE1": [
+    19
+   ],
+   "thrRegularEE2": [
+    19
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHcalPFClusterIsoL1Seeded"
+  },
+  {
+   "label": "hltEle32WPTightPixelMatchL1SeededFilter",
+   "type": "HLTElectronPixelMatchFilter",
+   "candTag": "hltEle32WPTightHcalIsoL1SeededFilter",
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "l1PixelSeedsTag": "hltEgammaElectronPixelSeedsL1Seeded",
+   "ncandcut": 1,
+   "npixelmatchcut": 1.0,
+   "pixelVeto": false,
+   "s2_threshold": 0.4,
+   "s_a_phi1B": 0.0069,
+   "s_a_phi1F": 0.0076,
+   "s_a_phi1I": 0.0088,
+   "s_a_phi2B": 0.00037,
+   "s_a_phi2F": 0.00906,
+   "s_a_phi2I": 0.0007,
+   "s_a_rF": 0.04,
+   "s_a_rI": 0.027,
+   "s_a_zB": 0.012,
+   "tanhSO10BarrelThres": 0.35,
+   "tanhSO10ForwardThres": 1.0,
+   "tanhSO10InterThres": 1.0,
+   "useS": false
+  },
+  {
+   "label": "hltEle32WPTightPMS2L1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle32WPTightPixelMatchL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    55.0
+   ],
+   "thrRegularEE": [
+    75.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaPixelMatchVarsL1Seeded:s2"
+  },
+  {
+   "label": "hltEle32WPTightGsfOneOEMinusOneOPL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle32WPTightPMS2L1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.04
+   ],
+   "thrRegularEB2": [
+    0.08
+   ],
+   "thrRegularEE1": [
+    0.04
+   ],
+   "thrRegularEE2": [
+    0.04
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaGsfTrackVarsL1Seeded:OneOESuperMinusOneOP"
+  },
+  {
+   "label": "hltEle32WPTightGsfDetaL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle32WPTightGsfOneOEMinusOneOPL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.003
+   ],
+   "thrRegularEB2": [
+    0.009
+   ],
+   "thrRegularEE1": [
+    0.004
+   ],
+   "thrRegularEE2": [
+    0.004
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaGsfTrackVarsL1Seeded:DetaSeed"
+  },
+  {
+   "label": "hltEle32WPTightGsfDphiL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle32WPTightGsfDetaL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.02
+   ],
+   "thrRegularEB2": [
+    0.09
+   ],
+   "thrRegularEE1": [
+    0.04
+   ],
+   "thrRegularEE2": [
+    0.04
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaGsfTrackVarsL1Seeded:Dphi"
+  },
+  {
+   "label": "hltEle32WPTightBestGsfNLayerITL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle32WPTightGsfDphiL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": false,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    3
+   ],
+   "thrRegularEE": [
+    3
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaBestGsfTrackVarsL1Seeded:NLayerIT"
+  },
+  {
+   "label": "hltEle32WPTightBestGsfChi2L1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle32WPTightBestGsfNLayerITL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    50.0
+   ],
+   "thrRegularEE": [
+    50.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaBestGsfTrackVarsL1Seeded:Chi2"
+  },
+  {
+   "label": "hltEle32WPTightGsfTrackIsoFromL1TracksL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltEle32WPTightBestGsfChi2L1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    5.5
+   ],
+   "thrRegularEB2": [
+    8.0
+   ],
+   "thrRegularEE1": [
+    5.5
+   ],
+   "thrRegularEE2": [
+    5.5
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaEleL1TrkIsoL1Seeded"
+  },
+  {
+   "label": "hltEle32WPTightGsfTrackIsoL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle32WPTightGsfTrackIsoFromL1TracksL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.029,
+    0.111,
+    0.114,
+    0.032
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    2.5
+   ],
+   "thrRegularEB2": [
+    2.5
+   ],
+   "thrRegularEE1": [
+    2.2
+   ],
+   "thrRegularEE2": [
+    2.2
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaEleGsfTrackIsoL1Seeded"
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_Ele32_WPTight_Unseeded": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltEGL1SeedsForSingleEleIsolatedFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pSingleEGEle51 or pSingleTkEle36 or pSingleIsoTkEle28"
+  },
+  {
+   "label": "hltEgammaCandidatesWrapperUnseeded",
+   "type": "HLTEgammaTriggerFilterObjectWrapper",
+   "candIsolatedTag": "hltEgammaCandidatesUnseeded",
+   "candNonIsolatedTag": "\"\"",
+   "doIsolated": true
+  },
+  {
+   "label": "hltEG32EtUnseededFilter",
+   "type": "HLTEgammaEtFilter",
+   "etcutEB": 32.0,
+   "etcutEE": 32.0,
+   "inputTag": "hltEgammaCandidatesWrapperUnseeded",
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "ncandcut": 1
+  },
+  {
+   "label": "hltEle32WPTightClusterShapeUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEG32EtUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    0.013
+   ],
+   "thrRegularEE": [
+    0.013
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaClusterShapeUnseeded:sigmaIEtaIEta5x5"
+  },
+  {
+   "label": "hltEle32WPTightClusterShapeSigmavvUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle32WPTightClusterShapeUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0.0008
+   ],
+   "thrOverEEE": [
+    0.0008
+   ],
+   "thrRegularEB": [
+    0.7225
+   ],
+   "thrRegularEE": [
+    0.7225
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHGCALIDVarsUnseeded:sigma2vv"
+  },
+  {
+   "label": "hltEle32WPTightClusterShapeSigmawwUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle32WPTightClusterShapeSigmavvUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0.04
+   ],
+   "thrOverEEE": [
+    0.04
+   ],
+   "thrRegularEB": [
+    72.25
+   ],
+   "thrRegularEE": [
+    72.25
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHGCALIDVarsUnseeded:sigma2ww"
+  },
+  {
+   "label": "hltEle32WPTightHgcalHEUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle32WPTightClusterShapeSigmawwUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.15
+   ],
+   "thrOverEEE2": [
+    0.15
+   ],
+   "thrRegularEB1": [
+    9999.0
+   ],
+   "thrRegularEB2": [
+    9999.0
+   ],
+   "thrRegularEE1": [
+    5.0
+   ],
+   "thrRegularEE2": [
+    5.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHGCALIDVarsUnseeded:hForHOverE"
+  },
+  {
+   "label": "hltEle32WPTightHEUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle32WPTightHgcalHEUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.1,
+    0.1,
+    0.3,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.175
+   ],
+   "thrOverEEB2": [
+    0.175
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.0
+   ],
+   "thrRegularEB2": [
+    0.0
+   ],
+   "thrRegularEE1": [
+    9999.0
+   ],
+   "thrRegularEE2": [
+    9999.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHoverEUnseeded"
+  },
+  {
+   "label": "hltEle32WPTightEcalIsoUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle32WPTightHEUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.2,
+    0.2,
+    0.25,
+    0.3
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.02
+   ],
+   "thrOverEEB2": [
+    0.02
+   ],
+   "thrOverEEE1": [
+    0.02
+   ],
+   "thrOverEEE2": [
+    0.02
+   ],
+   "thrRegularEB1": [
+    9.0
+   ],
+   "thrRegularEB2": [
+    9.0
+   ],
+   "thrRegularEE1": [
+    9.0
+   ],
+   "thrRegularEE2": [
+    9.0
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaEcalPFClusterIsoUnseeded"
+  },
+  {
+   "label": "hltEle32WPTightHgcalIsoUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltEle32WPTightEcalIsoUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.05
+   ],
+   "thrOverEEB2": [
+    0.05
+   ],
+   "thrOverEEE1": [
+    0.05
+   ],
+   "thrOverEEE2": [
+    0.05
+   ],
+   "thrRegularEB1": [
+    150
+   ],
+   "thrRegularEB2": [
+    150
+   ],
+   "thrRegularEE1": [
+    150
+   ],
+   "thrRegularEE2": [
+    350
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHGCalLayerClusterIsoUnseeded"
+  },
+  {
+   "label": "hltEle32WPTightHcalIsoUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltEle32WPTightHgcalIsoUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.2,
+    0.2,
+    0.4,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.02
+   ],
+   "thrOverEEB2": [
+    0.02
+   ],
+   "thrOverEEE1": [
+    0.02
+   ],
+   "thrOverEEE2": [
+    0.02
+   ],
+   "thrRegularEB1": [
+    19
+   ],
+   "thrRegularEB2": [
+    19
+   ],
+   "thrRegularEE1": [
+    19
+   ],
+   "thrRegularEE2": [
+    19
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHcalPFClusterIsoUnseeded"
+  },
+  {
+   "label": "hltEle32WPTightPixelMatchUnseededFilter",
+   "type": "HLTElectronPixelMatchFilter",
+   "candTag": "hltEle32WPTightHcalIsoUnseededFilter",
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "l1PixelSeedsTag": "hltEgammaElectronPixelSeedsUnseeded",
+   "ncandcut": 1,
+   "npixelmatchcut": 1.0,
+   "pixelVeto": false,
+   "s2_threshold": 0.4,
+   "s_a_phi1B": 0.0069,
+   "s_a_phi1F": 0.0076,
+   "s_a_phi1I": 0.0088,
+   "s_a_phi2B": 0.00037,
+   "s_a_phi2F": 0.00906,
+   "s_a_phi2I": 0.0007,
+   "s_a_rF": 0.04,
+   "s_a_rI": 0.027,
+   "s_a_zB": 0.012,
+   "tanhSO10BarrelThres": 0.35,
+   "tanhSO10ForwardThres": 1.0,
+   "tanhSO10InterThres": 1.0,
+   "useS": false
+  },
+  {
+   "label": "hltEle32WPTightPMS2UnseededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle32WPTightPixelMatchUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    55.0
+   ],
+   "thrRegularEE": [
+    75.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaPixelMatchVarsUnseeded:s2"
+  },
+  {
+   "label": "hltEle32WPTightGsfOneOEMinusOneOPUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle32WPTightPMS2UnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.04
+   ],
+   "thrRegularEB2": [
+    0.08
+   ],
+   "thrRegularEE1": [
+    0.04
+   ],
+   "thrRegularEE2": [
+    0.04
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaGsfTrackVarsUnseeded:OneOESuperMinusOneOP"
+  },
+  {
+   "label": "hltEle32WPTightGsfDetaUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle32WPTightGsfOneOEMinusOneOPUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.003
+   ],
+   "thrRegularEB2": [
+    0.009
+   ],
+   "thrRegularEE1": [
+    0.004
+   ],
+   "thrRegularEE2": [
+    0.004
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaGsfTrackVarsUnseeded:DetaSeed"
+  },
+  {
+   "label": "hltEle32WPTightGsfDphiUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle32WPTightGsfDetaUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.02
+   ],
+   "thrRegularEB2": [
+    0.09
+   ],
+   "thrRegularEE1": [
+    0.04
+   ],
+   "thrRegularEE2": [
+    0.04
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaGsfTrackVarsUnseeded:Dphi"
+  },
+  {
+   "label": "hltEle32WPTightBestGsfNLayerITUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle32WPTightGsfDphiUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": false,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    3
+   ],
+   "thrRegularEE": [
+    3
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaBestGsfTrackVarsUnseeded:NLayerIT"
+  },
+  {
+   "label": "hltEle32WPTightBestGsfChi2UnseededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEle32WPTightBestGsfNLayerITUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    50.0
+   ],
+   "thrRegularEE": [
+    50.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaBestGsfTrackVarsUnseeded:Chi2"
+  },
+  {
+   "label": "hltEle32WPTightGsfTrackIsoFromL1TracksUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltEle32WPTightBestGsfChi2UnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    5.5
+   ],
+   "thrRegularEB2": [
+    8.0
+   ],
+   "thrRegularEE1": [
+    5.5
+   ],
+   "thrRegularEE2": [
+    5.5
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaEleL1TrkIsoUnseeded"
+  },
+  {
+   "label": "hltEle32WPTightGsfTrackIsoUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEle32WPTightGsfTrackIsoFromL1TracksUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.029,
+    0.111,
+    0.114,
+    0.032
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    2.5
+   ],
+   "thrRegularEB2": [
+    2.5
+   ],
+   "thrRegularEE1": [
+    2.2
+   ],
+   "thrRegularEE2": [
+    2.2
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaEleGsfTrackIsoUnseeded"
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_IsoMu20_eta2p1_LooseDeepTauPFTauHPS27_eta2p1_CrossL1": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltPuppiTauTkMuon4218L1TkFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pPuppiTauTkMuon42_18"
+  },
+  {
+   "label": "hltL3fL1TkSingleMu18Filtered20",
+   "type": "HLTMuonTrkL1TkMuFilter",
+   "inputCandCollection": "hltPhase2L3MuonCandidates",
+   "inputMuonCollection": "hltPhase2L3Muons",
+   "maxAbsEta": 2.1,
+   "maxNormalizedChi2": 1e+99,
+   "minMuonHits": -1,
+   "minMuonStations": 1,
+   "minN": 1,
+   "minPt": 20.0,
+   "minTrkHits": -1,
+   "l1GTAlgoNames": [
+    "pPuppiTauTkMuon42_18"
+   ]
+  },
+  {
+   "label": "hltL3crIsoL1TkSingleMu22EcalIso0p41",
+   "type": "HLTMuonGenericFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltL3fL1TkSingleMu18Filtered20",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltPhase2L3MuonCandidates",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    -1.0
+   ],
+   "thrOverE2EE": [
+    -1.0
+   ],
+   "thrOverEEB": [
+    0.41
+   ],
+   "thrOverEEE": [
+    0.41
+   ],
+   "thrRegularEB": [
+    -1.0
+   ],
+   "thrRegularEE": [
+    -1.0
+   ],
+   "useEt": true,
+   "varTag": "hltPhase2L3MuonsEcalIsodR0p3dRVeto0p000"
+  },
+  {
+   "label": "hltL3crIsoL1TkSingleMu22HcalIso0p40",
+   "type": "HLTMuonGenericFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltL3crIsoL1TkSingleMu22EcalIso0p41",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltPhase2L3MuonCandidates",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    -1.0
+   ],
+   "thrOverE2EE": [
+    -1.0
+   ],
+   "thrOverEEB": [
+    0.4
+   ],
+   "thrOverEEE": [
+    0.4
+   ],
+   "thrRegularEB": [
+    -1.0
+   ],
+   "thrRegularEE": [
+    -1.0
+   ],
+   "useEt": true,
+   "varTag": "hltPhase2L3MuonsHcalIsodR0p3dRVeto0p000"
+  },
+  {
+   "label": "hltL3crIsoL1TkSingleMu22HgcalIso4p70",
+   "type": "HLTMuonGenericFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltL3crIsoL1TkSingleMu22HcalIso0p40",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltPhase2L3MuonCandidates",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    -1.0
+   ],
+   "thrOverE2EE": [
+    -1.0
+   ],
+   "thrOverEEB": [
+    4.7
+   ],
+   "thrOverEEE": [
+    4.7
+   ],
+   "thrRegularEB": [
+    -1.0
+   ],
+   "thrRegularEE": [
+    -1.0
+   ],
+   "useEt": true,
+   "varTag": "hltPhase2L3MuonsHgcalLCIsodR0p2dRVetoEM0p00dRVetoHad0p02minEEM0p00minEHad0p00"
+  },
+  {
+   "label": "hltL3crIsoL1TkSingleMu22TrkIsoRegionalNewFiltered0p07EcalHcalHgcalTrk",
+   "type": "HLTMuonIsoFilter",
+   "CandTag": "hltPhase2L3MuonCandidates",
+   "DepTag": [
+    "hltPhase2L3MuonsTrkIsoRegionalNewdR0p3dRVeto0p005dz0p25dr0p20ChisqInfPtMin0p0Cut0p07"
+   ],
+   "IsolatorPSet": {},
+   "MinN": 1,
+   "PreviousCandTag": "hltL3crIsoL1TkSingleMu22HgcalIso4p70"
+  },
+  {
+   "label": "hltHpsSelectedPFTausTrackFinding",
+   "type": "PFTauSelector",
+   "cut": "pt > 0",
+   "discriminatorContainers": [],
+   "discriminators": [
+    {
+     "discriminator": "hltHpsPFTauTrackFindingDiscriminator",
+     "selectionCut": 0.5
+    }
+   ],
+   "src": "hltHpsPFTauProducer"
+  },
+  {
+   "label": "hltHpsPFTauTrack",
+   "type": "HLT1PFTau",
+   "MaxEta": 2.5,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -1.0,
+   "MinMass": -1.0,
+   "MinN": 1,
+   "MinPt": 0.0,
+   "inputTag": "hltHpsPFTauProducer",
+   "triggerType": 84
+  },
+  {
+   "label": "hltHpsSelectedPFTauLooseTauWPDeepTau",
+   "type": "PFTauSelector",
+   "cut": "pt > 27 && abs(eta) < 2.1",
+   "discriminatorContainers": [
+    {
+     "discriminator": "hltHpsPFTauDeepTauProducer:VSjet",
+     "rawValues": [],
+     "selectionCuts": [],
+     "workingPoints": [
+      "double t1 = 0.5419, t2 = 0.4837, t3 = 0.050, x1 = 27, x2 = 100, x3 = 300; if (pt <= x1) return t1; if (pt >= x3) return t3; if (pt < x2) return (t2 - t1) / (x2 - x1) * (pt - x1) + t1; return (t3 - t2) / (x3 - x2) * (pt - x2) + t2;"
+     ]
+    }
+   ],
+   "discriminators": [],
+   "src": "hltHpsPFTauProducer"
+  },
+  {
+   "label": "hltHpsPFTau27LooseTauWPDeepTau",
+   "type": "HLT1PFTau",
+   "MaxEta": 2.1,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -1.0,
+   "MinMass": -1.0,
+   "MinN": 1,
+   "MinPt": 27.0,
+   "inputTag": "hltHpsSelectedPFTauLooseTauWPDeepTau",
+   "triggerType": 84
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_IsoMu24_FromL1TkMuon": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltSingleTkMuon22L1TkMuonFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pSingleTkMuon22"
+  },
+  {
+   "label": "hltL3fL1TkSingleMu22L3Filtered24Q",
+   "type": "HLTMuonTrkL1TkMuFilter",
+   "inputCandCollection": "hltPhase2L3MuonCandidates",
+   "inputMuonCollection": "hltPhase2L3Muons",
+   "maxAbsEta": 1e+99,
+   "maxNormalizedChi2": 1e+99,
+   "minMuonHits": -1,
+   "minMuonStations": 1,
+   "minN": 1,
+   "minPt": 24.0,
+   "minTrkHits": -1,
+   "l1GTAlgoNames": [
+    "pSingleTkMuon22"
+   ]
+  },
+  {
+   "label": "hltL3crIsoL1TkSingleMu22L3f24QL3pfecalIsoFiltered0p41",
+   "type": "HLTMuonGenericFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltL3fL1TkSingleMu22L3Filtered24Q",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltPhase2L3MuonCandidates",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    -1.0
+   ],
+   "thrOverE2EE": [
+    -1.0
+   ],
+   "thrOverEEB": [
+    0.41
+   ],
+   "thrOverEEE": [
+    0.41
+   ],
+   "thrRegularEB": [
+    -1.0
+   ],
+   "thrRegularEE": [
+    -1.0
+   ],
+   "useEt": true,
+   "varTag": "hltPhase2L3MuonsEcalIsodR0p3dRVeto0p000"
+  },
+  {
+   "label": "hltL3crIsoL1TkSingleMu22L3f24QL3pfhcalIsoFiltered0p40",
+   "type": "HLTMuonGenericFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltL3crIsoL1TkSingleMu22L3f24QL3pfecalIsoFiltered0p41",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltPhase2L3MuonCandidates",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    -1.0
+   ],
+   "thrOverE2EE": [
+    -1.0
+   ],
+   "thrOverEEB": [
+    0.4
+   ],
+   "thrOverEEE": [
+    0.4
+   ],
+   "thrRegularEB": [
+    -1.0
+   ],
+   "thrRegularEE": [
+    -1.0
+   ],
+   "useEt": true,
+   "varTag": "hltPhase2L3MuonsHcalIsodR0p3dRVeto0p000"
+  },
+  {
+   "label": "hltL3crIsoL1TkSingleMu22L3f24QL3pfhgcalIsoFiltered4p70",
+   "type": "HLTMuonGenericFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltL3crIsoL1TkSingleMu22L3f24QL3pfhcalIsoFiltered0p40",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltPhase2L3MuonCandidates",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    -1.0
+   ],
+   "thrOverE2EE": [
+    -1.0
+   ],
+   "thrOverEEB": [
+    4.7
+   ],
+   "thrOverEEE": [
+    4.7
+   ],
+   "thrRegularEB": [
+    -1.0
+   ],
+   "thrRegularEE": [
+    -1.0
+   ],
+   "useEt": true,
+   "varTag": "hltPhase2L3MuonsHgcalLCIsodR0p2dRVetoEM0p00dRVetoHad0p02minEEM0p00minEHad0p00"
+  },
+  {
+   "label": "hltL3crIsoL1TkSingleMu22L3f24QL3trkIsoRegionalNewFiltered0p07EcalHcalHgcalTrk",
+   "type": "HLTMuonIsoFilter",
+   "CandTag": "hltPhase2L3MuonCandidates",
+   "DepTag": [
+    "hltPhase2L3MuonsTrkIsoRegionalNewdR0p3dRVeto0p005dz0p25dr0p20ChisqInfPtMin0p0Cut0p07"
+   ],
+   "IsolatorPSet": {},
+   "MinN": 1,
+   "PreviousCandTag": "hltL3crIsoL1TkSingleMu22L3f24QL3pfhgcalIsoFiltered4p70"
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_Mu17_TrkIsoVVL_Mu8_TrkIsoVVL_DZ_FromL1TkMuon": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltDoubleTkMuon157L1TkMuonFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pDoubleTkMuon15_7"
+  },
+  {
+   "label": "hltDoubleMuon7DZ1p0",
+   "type": "HLT2L1P2GTCandL1P2GTCandDZ",
+   "MaxDZ": 1.0,
+   "MinDR": -1,
+   "MinN": 1,
+   "l1GTAlgoName1": "pDoubleTkMuon15_7",
+   "l1GTAlgoName2": "pDoubleTkMuon15_7",
+   "originTag1": [
+    "l1tGTProducer:GMTTkMuons"
+   ],
+   "originTag2": [
+    "l1tGTProducer:GMTTkMuons"
+   ],
+   "triggerType1": -114,
+   "triggerType2": -114
+  },
+  {
+   "label": "hltL3fL1DoubleMu155fPreFiltered8",
+   "type": "HLTMuonTrkL1TkMuFilter",
+   "inputCandCollection": "hltPhase2L3MuonCandidates",
+   "inputMuonCollection": "hltPhase2L3Muons",
+   "maxAbsEta": 1e+99,
+   "maxNormalizedChi2": 1e+99,
+   "minMuonHits": -1,
+   "minMuonStations": 1,
+   "minN": 2,
+   "minPt": 8.0,
+   "minTrkHits": -1,
+   "l1GTAlgoNames": [
+    "pDoubleTkMuon15_7"
+   ]
+  },
+  {
+   "label": "hltL3fL1DoubleMu155fFiltered17",
+   "type": "HLTMuonTrkL1TkMuFilter",
+   "inputCandCollection": "hltPhase2L3MuonCandidates",
+   "inputMuonCollection": "hltPhase2L3Muons",
+   "maxAbsEta": 1e+99,
+   "maxNormalizedChi2": 1e+99,
+   "minMuonHits": -1,
+   "minMuonStations": 1,
+   "minN": 1,
+   "minPt": 17.0,
+   "minTrkHits": -1,
+   "l1GTAlgoNames": [
+    "pDoubleTkMuon15_7"
+   ]
+  },
+  {
+   "label": "hltDiMuon178RelTrkIsoFiltered0p4",
+   "type": "HLTMuonIsoFilter",
+   "CandTag": "hltPhase2L3MuonCandidates",
+   "DepTag": [
+    "hltPhase2L3MuonsTrkIsoRegionalNewdR0p3dRVeto0p005dz0p25dr0p20ChisqInfPtMin0p0Cut0p4"
+   ],
+   "IsolatorPSet": {},
+   "MinN": 2,
+   "PreviousCandTag": "hltL3fL1DoubleMu155fPreFiltered8"
+  },
+  {
+   "label": "hltDiMuon178RelTrkIsoFiltered0p4DzFiltered0p2",
+   "type": "HLT2MuonMuonDZ",
+   "MaxDZ": 0.2,
+   "MinDR": 0.001,
+   "MinN": 1,
+   "MinPixHitsForDZ": 0,
+   "checkSC": false,
+   "inputTag1": "hltDiMuon178RelTrkIsoFiltered0p4",
+   "inputTag2": "hltDiMuon178RelTrkIsoFiltered0p4",
+   "originTag1": [
+    "hltPhase2L3MuonCandidates"
+   ],
+   "originTag2": [
+    "hltPhase2L3MuonCandidates"
+   ],
+   "triggerType1": 83,
+   "triggerType2": 83
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_Mu37_Mu27_FromL1TkMuon": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltDoubleMuon7DZ1p0",
+   "type": "HLT2L1P2GTCandL1P2GTCandDZ",
+   "MaxDZ": 1.0,
+   "MinDR": -1,
+   "MinN": 1,
+   "l1GTAlgoName1": "pDoubleTkMuon15_7",
+   "l1GTAlgoName2": "pDoubleTkMuon15_7",
+   "originTag1": [
+    "l1tGTProducer:GMTTkMuons"
+   ],
+   "originTag2": [
+    "l1tGTProducer:GMTTkMuons"
+   ],
+   "triggerType1": -114,
+   "triggerType2": -114
+  },
+  {
+   "label": "hltL3fL1DoubleMu155fPreFiltered27",
+   "type": "HLTMuonTrkL1TkMuFilter",
+   "inputCandCollection": "hltPhase2L3MuonCandidates",
+   "inputMuonCollection": "hltPhase2L3Muons",
+   "maxAbsEta": 1e+99,
+   "maxNormalizedChi2": 1e+99,
+   "minMuonHits": -1,
+   "minMuonStations": 1,
+   "minN": 2,
+   "minPt": 27.0,
+   "minTrkHits": -1,
+   "l1GTAlgoNames": [
+    "pDoubleTkMuon15_7"
+   ]
+  },
+  {
+   "label": "hltL3fL1DoubleMu155fFiltered37",
+   "type": "HLTMuonTrkL1TkMuFilter",
+   "inputCandCollection": "hltPhase2L3MuonCandidates",
+   "inputMuonCollection": "hltPhase2L3Muons",
+   "maxAbsEta": 1e+99,
+   "maxNormalizedChi2": 1e+99,
+   "minMuonHits": -1,
+   "minMuonStations": 1,
+   "minN": 1,
+   "minPt": 37.0,
+   "minTrkHits": -1,
+   "l1GTAlgoNames": [
+    "pDoubleTkMuon15_7"
+   ]
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_Mu50_FromL1TkMuon": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltSingleTkMuon22L1TkMuonFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pSingleTkMuon22"
+  },
+  {
+   "label": "hltL3fL1TkSingleMu22L3Filtered50Q",
+   "type": "HLTMuonTrkL1TkMuFilter",
+   "inputCandCollection": "hltPhase2L3MuonCandidates",
+   "inputMuonCollection": "hltPhase2L3Muons",
+   "maxAbsEta": 1e+99,
+   "maxNormalizedChi2": 1e+99,
+   "minMuonHits": -1,
+   "minMuonStations": 1,
+   "minN": 1,
+   "minPt": 50.0,
+   "minTrkHits": -1,
+   "l1GTAlgoNames": [
+    "pSingleTkMuon22"
+   ]
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_PFHT200PT30_QuadPFPuppiJet_70_40_30_30_TriplePFPuppiBTagDeepFlavour_2p4": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltL1SeedsForQuadPuppiJetTripleBtagFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pPuppiHT400 and pQuadJet70_55_40_40"
+  },
+  {
+   "label": "hltGoodOfflinePrimaryVertices",
+   "type": "VertexSelector",
+   "cut": "!isFake && ndof >= 4.0 && abs(z) <= 24.0 && abs(position.Rho) <= 2.0",
+   "filter": false,
+   "src": "hltOfflinePrimaryVertices"
+  },
+  {
+   "label": "hltPFPuppiCentralJetQuad30MaxEta2p4",
+   "type": "HLT1PFJet",
+   "MaxEta": 2.4,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -2.4,
+   "MinMass": -1.0,
+   "MinN": 4,
+   "MinPt": 30.0,
+   "inputTag": "hltAK4PFPuppiJetsCorrected",
+   "triggerType": 86
+  },
+  {
+   "label": "hlt1PFPuppiCentralJet70MaxEta2p4",
+   "type": "HLT1PFJet",
+   "MaxEta": 2.4,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -2.4,
+   "MinMass": -1.0,
+   "MinN": 1,
+   "MinPt": 70.0,
+   "inputTag": "hltAK4PFPuppiJetsCorrected",
+   "triggerType": 86
+  },
+  {
+   "label": "hlt2PFPuppiCentralJet40MaxEta2p4",
+   "type": "HLT1PFJet",
+   "MaxEta": 2.4,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -2.4,
+   "MinMass": -1.0,
+   "MinN": 2,
+   "MinPt": 40.0,
+   "inputTag": "hltAK4PFPuppiJetsCorrected",
+   "triggerType": 86
+  },
+  {
+   "label": "hltPFPuppiCentralJetsQuad30HT200MaxEta2p4",
+   "type": "HLTHtMhtFilter",
+   "htLabels": [
+    "hltHtMhtPFPuppiCentralJetsQuadC30MaxEta2p4"
+   ],
+   "meffSlope": [
+    1.0
+   ],
+   "mhtLabels": [
+    "hltHtMhtPFPuppiCentralJetsQuadC30MaxEta2p4"
+   ],
+   "minHt": [
+    200.0
+   ],
+   "minMeff": [
+    0.0
+   ],
+   "minMht": [
+    0.0
+   ]
+  },
+  {
+   "label": "hltPFPuppiJetForBtagSelectorEta2p4",
+   "type": "HLT1PFJet",
+   "MaxEta": 2.4,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -2.4,
+   "MinMass": -1.0,
+   "MinN": 1,
+   "MinPt": 30.0,
+   "inputTag": "hltAK4PFPuppiJetsCorrected",
+   "triggerType": 86
+  },
+  {
+   "label": "hltBTagPFPuppiDeepFlavour0p375Eta2p4TripleEta2p4",
+   "type": "HLTPFJetTag",
+   "JetTags": "hltPfDeepFlavourJetTagsModEta2p4:probb",
+   "Jets": "hltPFPuppiJetForBtagEta2p4",
+   "MaxTag": 999999.0,
+   "MinJets": 3,
+   "MinTag": 0.375,
+   "TriggerType": 86
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_PFHT330PT30_QuadPFPuppiJet_75_60_45_40_TriplePFPuppiBTagDeepFlavour_2p4": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltL1SeedsForQuadPuppiJetTripleBtagFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pPuppiHT400 and pQuadJet70_55_40_40"
+  },
+  {
+   "label": "hltGoodOfflinePrimaryVertices",
+   "type": "VertexSelector",
+   "cut": "!isFake && ndof >= 4.0 && abs(z) <= 24.0 && abs(position.Rho) <= 2.0",
+   "filter": false,
+   "src": "hltOfflinePrimaryVertices"
+  },
+  {
+   "label": "hltPFPuppiCentralJetQuad30MaxEta2p4",
+   "type": "HLT1PFJet",
+   "MaxEta": 2.4,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -2.4,
+   "MinMass": -1.0,
+   "MinN": 4,
+   "MinPt": 30.0,
+   "inputTag": "hltAK4PFPuppiJetsCorrected",
+   "triggerType": 86
+  },
+  {
+   "label": "hlt1PFPuppiCentralJet75MaxEta2p4",
+   "type": "HLT1PFJet",
+   "MaxEta": 2.4,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -2.4,
+   "MinMass": -1.0,
+   "MinN": 1,
+   "MinPt": 75.0,
+   "inputTag": "hltAK4PFPuppiJetsCorrected",
+   "triggerType": 86
+  },
+  {
+   "label": "hlt2PFPuppiCentralJet60MaxEta2p4",
+   "type": "HLT1PFJet",
+   "MaxEta": 2.4,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -2.4,
+   "MinMass": -1.0,
+   "MinN": 2,
+   "MinPt": 60.0,
+   "inputTag": "hltAK4PFPuppiJetsCorrected",
+   "triggerType": 86
+  },
+  {
+   "label": "hlt3PFPuppiCentralJet45MaxEta2p4",
+   "type": "HLT1PFJet",
+   "MaxEta": 2.4,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -2.4,
+   "MinMass": -1.0,
+   "MinN": 3,
+   "MinPt": 45.0,
+   "inputTag": "hltAK4PFPuppiJetsCorrected",
+   "triggerType": 86
+  },
+  {
+   "label": "hlt4PFPuppiCentralJet40MaxEta2p4",
+   "type": "HLT1PFJet",
+   "MaxEta": 2.4,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -2.4,
+   "MinMass": -1.0,
+   "MinN": 4,
+   "MinPt": 40.0,
+   "inputTag": "hltAK4PFPuppiJetsCorrected",
+   "triggerType": 86
+  },
+  {
+   "label": "hltPFPuppiCentralJetsQuad30HT330MaxEta2p4",
+   "type": "HLTHtMhtFilter",
+   "htLabels": [
+    "hltHtMhtPFPuppiCentralJetsQuadC30MaxEta2p4"
+   ],
+   "meffSlope": [
+    1.0
+   ],
+   "mhtLabels": [
+    "hltHtMhtPFPuppiCentralJetsQuadC30MaxEta2p4"
+   ],
+   "minHt": [
+    330.0
+   ],
+   "minMeff": [
+    0.0
+   ],
+   "minMht": [
+    0.0
+   ]
+  },
+  {
+   "label": "hltPFPuppiJetForBtagSelectorEta2p4",
+   "type": "HLT1PFJet",
+   "MaxEta": 2.4,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -2.4,
+   "MinMass": -1.0,
+   "MinN": 1,
+   "MinPt": 30.0,
+   "inputTag": "hltAK4PFPuppiJetsCorrected",
+   "triggerType": 86
+  },
+  {
+   "label": "hltBTagPFPuppiDeepFlavour0p275Eta2p4TripleEta2p4",
+   "type": "HLTPFJetTag",
+   "JetTags": "hltPfDeepFlavourJetTagsModEta2p4:probb",
+   "Jets": "hltPFPuppiJetForBtagEta2p4",
+   "MaxTag": 999999.0,
+   "MinJets": 3,
+   "MinTag": 0.275,
+   "TriggerType": 86
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_PFPuppiHT1070": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltL1SeedsForPuppiHTFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pPuppiHT450"
+  },
+  {
+   "label": "hltGoodOfflinePrimaryVertices",
+   "type": "VertexSelector",
+   "cut": "!isFake && ndof >= 4.0 && abs(z) <= 24.0 && abs(position.Rho) <= 2.0",
+   "filter": false,
+   "src": "hltOfflinePrimaryVertices"
+  },
+  {
+   "label": "hltPFPuppiHT1070",
+   "type": "HLTHtMhtFilter",
+   "htLabels": [
+    "hltPFPuppiHT"
+   ],
+   "meffSlope": [
+    1.0
+   ],
+   "mhtLabels": [
+    "hltPFPuppiHT"
+   ],
+   "minHt": [
+    1070.0
+   ],
+   "minMeff": [
+    0.0
+   ],
+   "minMht": [
+    0.0
+   ]
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_PFPuppiMETTypeOne140_PFPuppiMHT140": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltL1SeedsForPuppiMETFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pPuppiMET200"
+  },
+  {
+   "label": "hltGoodOfflinePrimaryVertices",
+   "type": "VertexSelector",
+   "cut": "!isFake && ndof >= 4.0 && abs(z) <= 24.0 && abs(position.Rho) <= 2.0",
+   "filter": false,
+   "src": "hltOfflinePrimaryVertices"
+  },
+  {
+   "label": "hltPFPuppiMETTypeOne140",
+   "type": "HLT1PFMET",
+   "MaxEta": -1.0,
+   "MaxMass": -1.0,
+   "MinE": -1.0,
+   "MinEta": -1.0,
+   "MinMass": -1.0,
+   "MinN": 1,
+   "MinPt": 140.0,
+   "inputTag": "hltPFPuppiMETTypeOne",
+   "triggerType": 87
+  },
+  {
+   "label": "hltPFPuppiMHT140",
+   "type": "HLTMhtFilter",
+   "mhtLabels": [
+    "hltPFPuppiMHT"
+   ],
+   "minMht": [
+    140.0
+   ]
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_Photon108EB_TightID_TightIso_L1Seeded": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltEGL1SeedsForSinglePhotonIsolatedFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pSingleEGEle51 or pSingleIsoTkPho36"
+  },
+  {
+   "label": "hltEgammaCandidatesWrapperL1Seeded",
+   "type": "HLTEgammaTriggerFilterObjectWrapper",
+   "candIsolatedTag": "hltEgammaCandidatesL1Seeded",
+   "candNonIsolatedTag": "\"\"",
+   "doIsolated": true
+  },
+  {
+   "label": "hltEG108EtL1SeededFilter",
+   "type": "HLTEgammaEtFilter",
+   "etcutEB": 108.0,
+   "etcutEE": 9999999.0,
+   "inputTag": "hltEgammaCandidatesWrapperL1Seeded",
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "ncandcut": 1
+  },
+  {
+   "label": "hltPhoton108EBTightIDTightIsoClusterShapeL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEG108EtL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    0.01
+   ],
+   "thrRegularEE": [
+    0.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaClusterShapeL1Seeded:sigmaIEtaIEta5x5"
+  },
+  {
+   "label": "hltPhoton108EBTightIDTightIsoHEL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltPhoton108EBTightIDTightIsoClusterShapeL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.1,
+    0.1,
+    0.3,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.05
+   ],
+   "thrOverEEB2": [
+    0.05
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.0
+   ],
+   "thrRegularEB2": [
+    0.0
+   ],
+   "thrRegularEE1": [
+    0.0
+   ],
+   "thrRegularEE2": [
+    0.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHoverEL1Seeded"
+  },
+  {
+   "label": "hltPhoton108EBTightIDTightIsoEcalIsoL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltPhoton108EBTightIDTightIsoHEL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.2,
+    0.2,
+    0.25,
+    0.3
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.02
+   ],
+   "thrOverEEB2": [
+    0.02
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    2.5
+   ],
+   "thrRegularEB2": [
+    2.5
+   ],
+   "thrRegularEE1": [
+    0.0
+   ],
+   "thrRegularEE2": [
+    0.0
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaEcalPFClusterIsoL1Seeded"
+  },
+  {
+   "label": "hltPhoton108EBTightIDTightIsoHcalIsoL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltPhoton108EBTightIDTightIsoEcalIsoL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.2,
+    0.2,
+    0.4,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.02
+   ],
+   "thrOverEEB2": [
+    0.02
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    3.8
+   ],
+   "thrRegularEB2": [
+    6.0
+   ],
+   "thrRegularEE1": [
+    0
+   ],
+   "thrRegularEE2": [
+    0
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHcalPFClusterIsoL1Seeded"
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_Photon108EB_TightID_TightIso_Unseeded": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltEGL1SeedsForSinglePhotonIsolatedFilter",
+   "type": "PathStatusFilter",
+   "logicalExpression": "pSingleEGEle51 or pSingleIsoTkPho36"
+  },
+  {
+   "label": "hltEgammaCandidatesWrapperUnseeded",
+   "type": "HLTEgammaTriggerFilterObjectWrapper",
+   "candIsolatedTag": "hltEgammaCandidatesUnseeded",
+   "candNonIsolatedTag": "\"\"",
+   "doIsolated": true
+  },
+  {
+   "label": "hltEG108EtUnseededFilter",
+   "type": "HLTEgammaEtFilter",
+   "etcutEB": 108.0,
+   "etcutEE": 9999999.0,
+   "inputTag": "hltEgammaCandidatesWrapperUnseeded",
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "ncandcut": 1
+  },
+  {
+   "label": "hltPhoton108EBTightIDTightIsoClusterShapeUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.479
+   ],
+   "candTag": "hltEG108EtUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "\"\"",
+   "thrOverE2EB": [
+    0
+   ],
+   "thrOverE2EE": [
+    0
+   ],
+   "thrOverEEB": [
+    0
+   ],
+   "thrOverEEE": [
+    0
+   ],
+   "thrRegularEB": [
+    0.01
+   ],
+   "thrRegularEE": [
+    0.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaClusterShapeUnseeded:sigmaIEtaIEta5x5"
+  },
+  {
+   "label": "hltPhoton108EBTightIDTightIsoHEUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltPhoton108EBTightIDTightIsoClusterShapeUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.1,
+    0.1,
+    0.3,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.05
+   ],
+   "thrOverEEB2": [
+    0.05
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.0
+   ],
+   "thrRegularEB2": [
+    0.0
+   ],
+   "thrRegularEE1": [
+    0.0
+   ],
+   "thrRegularEE2": [
+    0.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHoverEUnseeded"
+  },
+  {
+   "label": "hltPhoton108EBTightIDTightIsoEcalIsoUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltPhoton108EBTightIDTightIsoHEUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.2,
+    0.2,
+    0.25,
+    0.3
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.02
+   ],
+   "thrOverEEB2": [
+    0.02
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    2.5
+   ],
+   "thrRegularEB2": [
+    2.5
+   ],
+   "thrRegularEE1": [
+    0.0
+   ],
+   "thrRegularEE2": [
+    0.0
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaEcalPFClusterIsoUnseeded"
+  },
+  {
+   "label": "hltPhoton108EBTightIDTightIsoHcalIsoUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    0.8,
+    1.479,
+    2.0
+   ],
+   "candTag": "hltPhoton108EBTightIDTightIsoEcalIsoUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.2,
+    0.2,
+    0.4,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 0.8,
+   "etaBoundaryEE12": 2.0,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.02
+   ],
+   "thrOverEEB2": [
+    0.02
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    3.8
+   ],
+   "thrRegularEB2": [
+    6.0
+   ],
+   "thrRegularEE1": [
+    0
+   ],
+   "thrRegularEE2": [
+    0
+   ],
+   "useEt": true,
+   "varTag": "hltEgammaHcalPFClusterIsoUnseeded"
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_Photon187_L1Seeded": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "l1tTkEmSingle51Filter",
+   "type": "L1TTkEmFilter",
+   "ApplyQual1": true,
+   "ApplyQual2": true,
+   "EtaBinsForIsolation": [
+    0.0,
+    1.479,
+    2.4
+   ],
+   "MaxAbsEta1": 1.479,
+   "MaxAbsEta2": 2.4,
+   "MinAbsEta1": 0.0,
+   "MinAbsEta2": 1.479,
+   "MinN": 1,
+   "MinPt": 51.0,
+   "Qual1IsMask": true,
+   "Qual2IsMask": true,
+   "Quality1": 2,
+   "Quality2": 4,
+   "Scalings": {
+    "barrel": [
+     2.6604,
+     1.06077,
+     0.0
+    ],
+    "endcap": [
+     3.17445,
+     1.13219,
+     0.0
+    ]
+   },
+   "TrkIsolation": [
+    99999.0,
+    99999.0
+   ],
+   "inputTag1": "l1tLayer1EG:L1TkEmEB",
+   "inputTag2": "l1tLayer1EG:L1TkEmEE"
+  },
+  {
+   "label": "hltEgammaCandidatesWrapperL1Seeded",
+   "type": "HLTEgammaTriggerFilterObjectWrapper",
+   "candIsolatedTag": "hltEgammaCandidatesL1Seeded",
+   "candNonIsolatedTag": "\"\"",
+   "doIsolated": true
+  },
+  {
+   "label": "hltEG187EtL1SeededFilter",
+   "type": "HLTEgammaEtFilter",
+   "etcutEB": 187.0,
+   "etcutEE": 187.0,
+   "inputTag": "hltEgammaCandidatesWrapperL1Seeded",
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "ncandcut": 1
+  },
+  {
+   "label": "hltPhoton187HgcalHEL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEG187EtL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.055
+   ],
+   "thrOverEEE2": [
+    0.055
+   ],
+   "thrRegularEB1": [
+    9999.0
+   ],
+   "thrRegularEB2": [
+    9999.0
+   ],
+   "thrRegularEE1": [
+    0.0
+   ],
+   "thrRegularEE2": [
+    0.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHGCALIDVarsL1Seeded:hForHOverE"
+  },
+  {
+   "label": "hltPhoton187HEL1SeededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltPhoton187HgcalHEL1SeededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.1,
+    0.1,
+    0.3,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesL1Seeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.09
+   ],
+   "thrOverEEB2": [
+    0.09
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.0
+   ],
+   "thrRegularEB2": [
+    0.0
+   ],
+   "thrRegularEE1": [
+    9999.0
+   ],
+   "thrRegularEE2": [
+    9999.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHoverEL1Seeded"
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_Photon187_Unseeded": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "l1tTkEmSingle51Filter",
+   "type": "L1TTkEmFilter",
+   "ApplyQual1": true,
+   "ApplyQual2": true,
+   "EtaBinsForIsolation": [
+    0.0,
+    1.479,
+    2.4
+   ],
+   "MaxAbsEta1": 1.479,
+   "MaxAbsEta2": 2.4,
+   "MinAbsEta1": 0.0,
+   "MinAbsEta2": 1.479,
+   "MinN": 1,
+   "MinPt": 51.0,
+   "Qual1IsMask": true,
+   "Qual2IsMask": true,
+   "Quality1": 2,
+   "Quality2": 4,
+   "Scalings": {
+    "barrel": [
+     2.6604,
+     1.06077,
+     0.0
+    ],
+    "endcap": [
+     3.17445,
+     1.13219,
+     0.0
+    ]
+   },
+   "TrkIsolation": [
+    99999.0,
+    99999.0
+   ],
+   "inputTag1": "l1tLayer1EG:L1TkEmEB",
+   "inputTag2": "l1tLayer1EG:L1TkEmEE"
+  },
+  {
+   "label": "hltEgammaCandidatesWrapperUnseeded",
+   "type": "HLTEgammaTriggerFilterObjectWrapper",
+   "candIsolatedTag": "hltEgammaCandidatesUnseeded",
+   "candNonIsolatedTag": "\"\"",
+   "doIsolated": true
+  },
+  {
+   "label": "hltEG187EtUnseededFilter",
+   "type": "HLTEgammaEtFilter",
+   "etcutEB": 187.0,
+   "etcutEE": 187.0,
+   "inputTag": "hltEgammaCandidatesWrapperUnseeded",
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "ncandcut": 1
+  },
+  {
+   "label": "hltPhoton187HgcalHEUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltEG187EtUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.0
+   ],
+   "thrOverEEB2": [
+    0.0
+   ],
+   "thrOverEEE1": [
+    0.055
+   ],
+   "thrOverEEE2": [
+    0.055
+   ],
+   "thrRegularEB1": [
+    9999.0
+   ],
+   "thrRegularEB2": [
+    9999.0
+   ],
+   "thrRegularEE1": [
+    0.0
+   ],
+   "thrRegularEE2": [
+    0.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHGCALIDVarsUnseeded:hForHOverE"
+  },
+  {
+   "label": "hltPhoton187HEUnseededFilter",
+   "type": "HLTEgammaGenericQuadraticEtaFilter",
+   "absEtaLowEdges": [
+    0.0,
+    1.0,
+    1.479,
+    2.1
+   ],
+   "candTag": "hltPhoton187HgcalHEUnseededFilter",
+   "doRhoCorrection": false,
+   "effectiveAreas": [
+    0.1,
+    0.1,
+    0.3,
+    0.5
+   ],
+   "energyLowEdges": [
+    0.0
+   ],
+   "etaBoundaryEB12": 1.0,
+   "etaBoundaryEE12": 2.1,
+   "l1EGCand": "hltEgammaCandidatesUnseeded",
+   "lessThan": true,
+   "ncandcut": 1,
+   "rhoMax": 99999999.0,
+   "rhoScale": 1.0,
+   "rhoTag": "hltFixedGridRhoFastjetAllCaloForEGamma",
+   "thrOverE2EB1": [
+    0.0
+   ],
+   "thrOverE2EB2": [
+    0.0
+   ],
+   "thrOverE2EE1": [
+    0.0
+   ],
+   "thrOverE2EE2": [
+    0.0
+   ],
+   "thrOverEEB1": [
+    0.09
+   ],
+   "thrOverEEB2": [
+    0.09
+   ],
+   "thrOverEEE1": [
+    0.0
+   ],
+   "thrOverEEE2": [
+    0.0
+   ],
+   "thrRegularEB1": [
+    0.0
+   ],
+   "thrRegularEB2": [
+    0.0
+   ],
+   "thrRegularEE1": [
+    9999.0
+   ],
+   "thrRegularEE2": [
+    9999.0
+   ],
+   "useEt": false,
+   "varTag": "hltEgammaHoverEUnseeded"
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ],
+ "HLT_TriMu_10_5_5_DZ_FromL1TkMuon": [
+  {
+   "label": "hltTriggerType",
+   "type": "HLTTriggerTypeFilter",
+   "SelectedTriggerType": 1
+  },
+  {
+   "label": "hltTripleMuon3DZ1p0",
+   "type": "HLT2L1P2GTCandL1P2GTCandDZ",
+   "MaxDZ": 1.0,
+   "MinDR": -1,
+   "MinN": 3,
+   "l1GTAlgoName1": "pTripleTkMuon5_3_3",
+   "l1GTAlgoName2": "pTripleTkMuon5_3_3",
+   "originTag1": [
+    "l1tGTProducer:GMTTkMuons"
+   ],
+   "originTag2": [
+    "l1tGTProducer:GMTTkMuons"
+   ],
+   "triggerType1": -114,
+   "triggerType2": -114
+  },
+  {
+   "label": "hltTripleMuon3DR0",
+   "type": "HLT2L1P2GTCandL1P2GTCandDZ",
+   "MaxDZ": -1,
+   "MinDR": 0,
+   "MinN": 3,
+   "l1GTAlgoName1": "pTripleTkMuon5_3_3",
+   "l1GTAlgoName2": "pTripleTkMuon5_3_3",
+   "originTag1": [
+    "l1tGTProducer:GMTTkMuons"
+   ],
+   "originTag2": [
+    "l1tGTProducer:GMTTkMuons"
+   ],
+   "triggerType1": -114,
+   "triggerType2": -114
+  },
+  {
+   "label": "hltL3fL1TkTripleMu533PreFiltered555",
+   "type": "HLTMuonTrkL1TkMuFilter",
+   "inputCandCollection": "hltPhase2L3MuonCandidates",
+   "inputMuonCollection": "hltPhase2L3Muons",
+   "maxAbsEta": 2.5,
+   "maxNormalizedChi2": 1e+99,
+   "minMuonHits": -1,
+   "minMuonStations": 1,
+   "minN": 3,
+   "minPt": 5.0,
+   "minTrkHits": -1,
+   "l1GTAlgoNames": [
+    "pTripleTkMuon5_3_3"
+   ]
+  },
+  {
+   "label": "hltL3fL1TkTripleMu533L3Filtered1055",
+   "type": "HLTMuonTrkL1TkMuFilter",
+   "inputCandCollection": "hltPhase2L3MuonCandidates",
+   "inputMuonCollection": "hltPhase2L3Muons",
+   "maxAbsEta": 2.5,
+   "maxNormalizedChi2": 1e+99,
+   "minMuonHits": -1,
+   "minMuonStations": 1,
+   "minN": 1,
+   "minPt": 10.0,
+   "minTrkHits": -1,
+   "l1GTAlgoNames": [
+    "pTripleTkMuon5_3_3"
+   ]
+  },
+  {
+   "label": "hltL3fL1TkTripleMu533L31055DZFiltered0p2",
+   "type": "HLT2MuonMuonDZ",
+   "MaxDZ": 0.2,
+   "MinDR": 0.001,
+   "MinN": 3,
+   "MinPixHitsForDZ": 1,
+   "checkSC": false,
+   "inputTag1": "hltL3fL1TkTripleMu533PreFiltered555",
+   "inputTag2": "hltL3fL1TkTripleMu533PreFiltered555",
+   "originTag1": [
+    "hltPhase2L3MuonCandidates"
+   ],
+   "originTag2": [
+    "hltPhase2L3MuonCandidates"
+   ],
+   "triggerType1": 83,
+   "triggerType2": 83
+  },
+  {
+   "label": "hltBoolEnd",
+   "type": "HLTBool",
+   "result": true
+  }
+ ]
+}

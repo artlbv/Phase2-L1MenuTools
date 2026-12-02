@@ -25,6 +25,12 @@ Semantics (the same as the standalone emulation, projects/hlt-path-emulation/hlt
     filter uses the P2GT algo-block trigger objects (not in the nano: TODO).
 Usage:
   python3 scripts/hlt/hlt_menu_to_yaml.py [scripts/hlt/menu_filters.json] [--gt-menu scripts/hlt/gt_menu.json] [--objects-out ...] [--menu-out ...]
+      [--release CMSSW_17_0_0_pre6] [--version V50nano_170pre6HLTv2mu] [--run-cfg ...]   (header text only)
+e.g. the CMSSW_20_0_0_patch2 (Fall26) menu:
+  python3 scripts/hlt/hlt_menu_to_yaml.py scripts/hlt/menu_filters_200p2.json --gt-menu scripts/hlt/gt_menu_200p2.json \
+      --objects-out configs/V50nano/objects/hlt_menu_generated_200p2.yaml \
+      --menu-out configs/V50nano/rate_table/hlt_menu_generated_200p2_menu_cfg.yml \
+      --release CMSSW_20_0_0_patch2 --version V50nano_200p2HLTv2test --run-cfg configs/V50nano/rate_table/hlt_menu_generated_200p2_cfg.yml
 """
 import argparse
 import json
@@ -850,7 +856,13 @@ def main():
     ap.add_argument("--menu-out", default="configs/V50nano/rate_table/hlt_menu_generated_menu_cfg.yml")
     ap.add_argument("--gt-menu", default="scripts/hlt/gt_menu.json",
                     help="P2GT menu dump of dump_gt_menu.py (default: scripts/hlt/gt_menu.json)")
+    # header text only (the release the dumps come from, the menu-tools version and run config to quote)
+    ap.add_argument("--release", default="CMSSW_17_0_0_pre6")
+    ap.add_argument("--version", default="V50nano_170pre6HLTv2mu")
+    ap.add_argument("--run-cfg", default="configs/V50nano/rate_table/hlt_menu_generated_cfg.yml")
     args = ap.parse_args()
+    objects_ref = "configs/V50nano/objects/" + os.path.basename(args.objects_out)
+    menu_ref = "configs/V50nano/rate_table/" + os.path.basename(args.menu_out)
     menu = json.load(open(args.menu))
     load_gt_menu(args.gt_menu)
 
@@ -878,12 +890,12 @@ def main():
     with open(args.menu_out, "w") as f:
         f.write("\n".join([
             gen,
-            "# One seed per HLT path of HLT_75e33 (CMSSW_17_0_0_pre6): HLT_<path>_emu, emulated from the nano objects,",
-            "# and HLT_<path>_bit, the stored decision. Objects: configs/V50nano/objects/hlt_menu_generated.yaml.",
+            f"# One seed per HLT path of HLT_75e33 ({args.release}): HLT_<path>_emu, emulated from the nano objects,",
+            f"# and HLT_<path>_bit, the stored decision. Objects: {objects_ref}.",
             "# Conventions: legs of one object id are distinct candidates (`unique: false`: may coincide, used for the",
             "# L1 objects an L3 muon is matched to); each id holds all cuts of one HLT leg except the pT / E_T cut, which is",
             "# the leg's threshold_cut. e/gamma E_T cuts with different barrel / endcap thresholds use ak.where on |eta|.",
-            "# Run: rate_table configs/V50nano/rate_table/hlt_menu_generated_cfg.yml --version V50nano_170pre6HLTv2mu",
+            f"# Run: rate_table {args.run_cfg} --version {args.version}",
             "# README: configs/V50nano/rate_table/README_hlt_menu_generated.md",
             "", ""] + seeds))
     obj_header = {
@@ -895,8 +907,8 @@ def main():
         "L1GTPV": ["label: \"GT primary vertex\"", "apply_scalings: false"],
     }
     lines = [gen,
-             "# Object ids of the HLT paths of HLT_75e33 (CMSSW_17_0_0_pre6) for the generated rate-table seeds",
-             "# (configs/V50nano/rate_table/hlt_menu_generated_menu_cfg.yml). Each id = all single-candidate cuts of one",
+             f"# Object ids of the HLT paths of HLT_75e33 ({args.release}) for the generated rate-table seeds",
+             f"# ({menu_ref}). Each id = all single-candidate cuts of one",
              "# HLT leg, with the filter label as comment; the pT / E_T cut is in the seed. Objects defined in other files",
              "# (hltMuonCand, L1GTgmtTkMuon, hltMuon, hltAK4PuppiJet, hltHpsPFTau, hltPFPuppiMET/HT, L1tkPhoton) only get",
              "# ids here (menu_tools/utils/objects.py merges the ids of an object over the files).",

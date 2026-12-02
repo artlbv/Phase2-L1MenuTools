@@ -14,6 +14,7 @@ YAML and the rate of the modified path read from minimum bias.
 | `scripts/hlt/dump_gt_menu.py` | dumps the conditions of every P2GT algorithm of the L1 menu (`step1_2024`, same release; `python3 -I`) |
 | `scripts/hlt/gt_menu.json` | that dump: the converter takes the GT tkMuon leg cuts (eta, quality, regional pT thresholds, PV dz, pair dz / dR) of the L1 seeds the HLT muon filters match to from it |
 | `scripts/hlt/hlt_menu_to_yaml.py` | the converter: `menu_filters.json` -> the two YAML files below |
+| `scripts/hlt/*_200p2.*`, `*_200p2*.y*ml` | the same for the CMSSW_20_0_0_patch2 (Fall26) menu (section below) |
 | `configs/V50nano/objects/hlt_menu_generated.yaml` | object ids: one per (path, HLT leg), all single-candidate cuts of that leg's filter chain; GT-object ids (P2GT algo legs) |
 | `configs/V50nano/rate_table/hlt_menu_generated_menu_cfg.yml` | the seeds: `HLT_<path>_emu`, `HLT_<path>_bit` |
 | `configs/V50nano/rate_table/hlt_menu_generated_cfg.yml` | rate-table run config (v2 minimum bias, `V50nano_170pre6HLTv2mu`) |
@@ -146,6 +147,48 @@ intervals (the rate table's `rateLo68` / `rateHi68`).
 
 Filters not checkable and assumed to pass: L3 muon `minMuonStations 1` (not stored), HPS track finding. The
 `HLT2L1P2GTCandL1P2GTCandDZ` filters of the double-muon paths are implied by the algo and written as comments.
+
+## CMSSW_20_0_0_patch2 (Fall26) menu
+
+The same chain on the release of the Fall26 test nano (`production/p2nano_fall26/` of the hackathon repo).
+
+- **GT menu: `step1_2024`, as in 17_0.** The production config is the cmsDriver output of `-s ...,L1P2GT,...` without a
+  menu argument; `ConfigBuilder.prepare_L1P2GT` then loads `Phase2GTMenus.step1_2024`, i.e.
+  `SeedDefinitions.step1_2024.l1tGTMenu_cff` (`p2nano_prod.py` loads exactly that cff). The `step1_2024` seed files
+  and `L1Trigger/Phase2L1GT/python` are identical in the two releases; `gt_menu_200p2.json` is byte-identical to
+  `gt_menu.json` (41 algos, same scales).
+- **HLT menu: 30 `HLT_*` paths** (17_0: 31). Removed: `DoubleMediumPFPuppiParTTauh30_eta2p1`. The filter chains and
+  every filter parameter of the other 30 paths are identical (the dump differs only by the removed path); so the
+  generated ids and seeds are those of 17_0 minus the ParT path (28 emulated, 2 not generated as in 17_0; the 60 nano
+  HLT bits also hold the `_pHLT` copies). The DeepCSV tagger is still 0 for every jet in the Fall26 nano. The Fall26
+  test nano has no `hltMuonCand_vz` / `nPixelHits` yet (added for the next production), so the dz paths stay approximate.
+
+```bash
+# dumps (cmsenv of CMSSW_20_0_0_patch2, from a directory without python files)
+python3 -I scripts/hlt/dump_menu.py scripts/hlt/menu_filters_200p2.json > scripts/hlt/menu_filters_200p2.txt
+python3 -I scripts/hlt/dump_gt_menu.py scripts/hlt/gt_menu_200p2.json
+# YAML (LCG env); --release / --version / --run-cfg only change the header comments
+python3 scripts/hlt/hlt_menu_to_yaml.py scripts/hlt/menu_filters_200p2.json --gt-menu scripts/hlt/gt_menu_200p2.json \
+    --objects-out configs/V50nano/objects/hlt_menu_generated_200p2.yaml \
+    --menu-out configs/V50nano/rate_table/hlt_menu_generated_200p2_menu_cfg.yml \
+    --release CMSSW_20_0_0_patch2 --version V50nano_200p2HLTv2test --run-cfg configs/V50nano/rate_table/hlt_menu_generated_200p2_cfg.yml
+# seeds / masks (version V50nano_200p2HLTv2test, sample DYLL_M50; `--signal TT` for tt)
+rate_table configs/V50nano/rate_table/hlt_menu_generated_200p2_cfg.yml --version V50nano_200p2HLTv2test
+```
+
+The ids of `hlt_menu_generated_200p2.yaml` have the same names and cuts as those of `hlt_menu_generated.yaml` (both files
+are read for V50nano; the merge keeps one copy).
+
+**Closure sanity check** (5 files of the Fall26 test nano, cached to a scratch area with the objects of
+`caching_170pre6_HLTv2mu_hltmenu.yaml` + `hltMuonCand`, `L1GTgmtTkMuon`, `HLT`, `L1`, and `make_hlt_emu_ht.py`):
+bit = emu in every event for all 28 generated paths except the DeepFlavour b-tag paths (the known approximation).
+
+| sample | events | exact paths (bit = emu = both) | b-tag paths bit / emu / both |
+|---|---|---|---|
+| DY (`p2nano_00*`, 3 files) | 3,000 | 28 / 28 (e.g. IsoMu24 649, Ele32 L1Seeded 448, Mu17_Mu8_DZ 428, Mu37_Mu27 282, DeepTau35 116) | all 0 |
+| tt (`p2nano_03*`, 2 files) | 2,000 | 25 / 25 (e.g. IsoMu24 281, Ele32 200, Mu50 169, MET140 87, HT1070 14, TriMu 13) | DoubleJets128 DeepFlavour 2 / 1 / 1; PFHT200 quad 67 / 65 / 58; PFHT330 quad 107 / 97 / 90 |
+
+A full Fall26 closure needs the same caching on all 50+50 test files (or a Fall26 minimum bias, not produced yet).
 
 ## Menu-tools changes
 
