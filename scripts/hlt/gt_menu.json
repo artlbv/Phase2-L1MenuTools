@@ -1,0 +1,1623 @@
+{
+ "menu": "L1Trigger.Configuration.Phase2GTMenus.SeedDefinitions.step1_2024.l1tGTMenu_cff",
+ "scales": {
+  "pT_lsb": 0.03125,
+  "phi_lsb": 0.0007669903939428206,
+  "eta_lsb": 0.0007669903939428206,
+  "z0_lsb": 0.000390625,
+  "isolationPT_lsb": 0.25,
+  "beta_lsb": 0.0625,
+  "mass_lsb": 0.25,
+  "seed_pT_lsb": 0.25,
+  "seed_z0_lsb": 0.05859375,
+  "scalarSumPT_lsb": 0.03125,
+  "sum_pT_pv_lsb": 0.25,
+  "pos_chg": 0,
+  "neg_chg": 1
+ },
+ "algos": {
+  "pDoubleEGEle37_24": [
+   {
+    "label": "DoubleEGEle3724",
+    "type": "L1GTDoubleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:CL2Photons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.479
+     ],
+     "regionsQualityFlags": [
+      4,
+      4
+     ],
+     "regionsMinPt": [
+      27.9,
+      27.9
+     ]
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:CL2Photons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.479
+     ],
+     "regionsQualityFlags": [
+      4,
+      4
+     ],
+     "regionsMinPt": [
+      16.6,
+      17.4
+     ]
+    },
+    "minDR": 0.1
+   }
+  ],
+  "pDoubleIsoTkPho22_12": [
+   {
+    "label": "DoubleIsoTkPho2212",
+    "type": "L1GTDoubleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:CL2Photons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.479
+     ],
+     "regionsQualityFlags": [
+      4,
+      4
+     ],
+     "regionsMaxRelIsolationPt": [
+      0.25,
+      0.205
+     ],
+     "regionsMinPt": [
+      16.4,
+      14.7
+     ]
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:CL2Photons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.479
+     ],
+     "regionsQualityFlags": [
+      4,
+      4
+     ],
+     "regionsMaxRelIsolationPt": [
+      0.25,
+      0.205
+     ],
+     "regionsMinPt": [
+      7.6,
+      4.4
+     ]
+    }
+   }
+  ],
+  "pDoublePuppiJet112_112": [
+   {
+    "label": "DoublePuppiJet112112",
+    "type": "L1GTDoubleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:CL2JetsSC4",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.5,
+      2.4,
+      3.0
+     ],
+     "regionsMinPt": [
+      70.2,
+      64.1,
+      52.8,
+      88.6
+     ]
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:CL2JetsSC4",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.5,
+      2.4,
+      3.0
+     ],
+     "regionsMinPt": [
+      70.2,
+      64.1,
+      52.8,
+      88.6
+     ]
+    },
+    "maxDEta": 1.6
+   }
+  ],
+  "pDoublePuppiJet160_35_mass620": [
+   {
+    "label": "DoublePuppiJet16035Mass620",
+    "type": "L1GTDoubleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:CL2JetsSC4",
+     "minEta": -5,
+     "maxEta": 5,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.5,
+      2.4,
+      3.0
+     ],
+     "regionsMinPt": [
+      105.5,
+      94.3,
+      92.1,
+      124.7
+     ]
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:CL2JetsSC4",
+     "minEta": -5,
+     "maxEta": 5,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.5,
+      2.4,
+      3.0
+     ],
+     "regionsMinPt": [
+      25,
+      25,
+      25,
+      30.8
+     ]
+    },
+    "minInvMass": 620
+   }
+  ],
+  "pDoublePuppiTau52_52": [
+   {
+    "label": "DoublePuppiTau5252",
+    "type": "L1GTDoubleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:CL2Taus",
+     "minEta": -2.172,
+     "maxEta": 2.172,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.5
+     ],
+     "minQualityScore": 225,
+     "regionsMinPt": [
+      37.9,
+      30.1
+     ]
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:CL2Taus",
+     "minEta": -2.172,
+     "maxEta": 2.172,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.5
+     ],
+     "minQualityScore": 225,
+     "regionsMinPt": [
+      37.9,
+      30.1
+     ]
+    },
+    "minDR": 0.5
+   }
+  ],
+  "pDoubleTkEle25_12": [
+   {
+    "label": "DoubleTkEle2512",
+    "type": "L1GTDoubleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:CL2Electrons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.479
+     ],
+     "regionsQualityFlags": [
+      2,
+      2
+     ],
+     "regionsMinPt": [
+      18.1,
+      17.9
+     ]
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:CL2Electrons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.479
+     ],
+     "regionsQualityFlags": [
+      2,
+      2
+     ],
+     "regionsMinPt": [
+      7.0,
+      7.5
+     ]
+    },
+    "maxDz": 1
+   }
+  ],
+  "pDoubleTkElePuppiHT_8_8_390": [
+   {
+    "label": "DoubleTkElePuppiHT",
+    "type": "L1GTTripleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:CL2Electrons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.479
+     ],
+     "regionsQualityFlags": [
+      2,
+      2
+     ],
+     "regionsMinPt": [
+      3.6,
+      4.3
+     ],
+     "maxPrimVertDz": 1,
+     "primVertex": 0
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:CL2Electrons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.479
+     ],
+     "regionsQualityFlags": [
+      2,
+      2
+     ],
+     "regionsMinPt": [
+      3.6,
+      4.3
+     ],
+     "maxPrimVertDz": 1,
+     "primVertex": 0
+    },
+    "collection3": {
+     "tag": "l1tGTProducer:CL2HtSum",
+     "minScalarSumPt": 301.0
+    }
+   }
+  ],
+  "pDoubleTkMuPuppiHT_3_3_300": [
+   {
+    "label": "DoubleTkMuPuppiHT",
+    "type": "L1GTTripleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "regionsMinPt": [
+      3,
+      3,
+      3
+     ],
+     "primVertex": 0,
+     "maxPrimVertDz": 1
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "regionsMinPt": [
+      3,
+      3,
+      3
+     ],
+     "primVertex": 0,
+     "maxPrimVertDz": 1
+    },
+    "collection3": {
+     "tag": "l1tGTProducer:CL2HtSum",
+     "minScalarSumPt": 224.1
+    },
+    "correl12": {
+     "minDR": 0
+    }
+   }
+  ],
+  "pDoubleTkMuPuppiJetPuppiMet_3_3_60_130": [
+   {
+    "label": "DoubleTkMuPuppiJetPuppiMet",
+    "type": "L1GTQuadObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "regionsMinPt": [
+      3,
+      3,
+      3
+     ],
+     "maxPrimVertDz": 1,
+     "primVertex": 0
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "regionsMinPt": [
+      3,
+      3,
+      3
+     ],
+     "maxPrimVertDz": 1,
+     "primVertex": 0
+    },
+    "collection3": {
+     "tag": "l1tGTProducer:CL2JetsSC4",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.5,
+      2.4,
+      3.0
+     ],
+     "regionsMinPt": [
+      32.0,
+      31.4,
+      25,
+      49.5
+     ]
+    },
+    "collection4": {
+     "tag": "l1tGTProducer:CL2EtSum",
+     "minPt": 55.3
+    },
+    "correl12": {
+     "minDR": 0
+    }
+   }
+  ],
+  "pDoubleTkMuon15_7": [
+   {
+    "label": "DoubleTkMuon157",
+    "type": "L1GTDoubleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 1,
+     "regionsMinPt": [
+      13.5,
+      13.5,
+      13.6
+     ]
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "regionsMinPt": [
+      7,
+      7,
+      7
+     ]
+    },
+    "maxDz": 1,
+    "minDR": 0
+   }
+  ],
+  "pDoubleTkMuonTkEle5_5_9": [
+   {
+    "label": "DoubleTkMuonTkEle559",
+    "type": "L1GTTripleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "regionsMinPt": [
+      5,
+      5,
+      5
+     ]
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "regionsMinPt": [
+      5,
+      5,
+      5
+     ]
+    },
+    "collection3": {
+     "tag": "l1tGTProducer:CL2Electrons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.479
+     ],
+     "regionsQualityFlags": [
+      2,
+      2
+     ],
+     "regionsMinPt": [
+      4.5,
+      5.1
+     ]
+    },
+    "correl12": {
+     "minDR": 0,
+     "maxDz": 1
+    },
+    "correl13": {
+     "maxDz": 1
+    }
+   }
+  ],
+  "pDoubleTkMuon_4_4_OS_Dr1p2": [
+   {
+    "label": "DoubleTkMuon44OSDr1p2",
+    "type": "L1GTDoubleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "minPt": 4
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "minPt": 4
+    },
+    "minDR": 0,
+    "maxDR": 1.2,
+    "maxDz": 1,
+    "os": true
+   }
+  ],
+  "pDoubleTkMuon_4p5_4p5_OS_Er2_Mass7to18": [
+   {
+    "label": "DoubleTkMuon4p5OSEr2Mass7to18",
+    "type": "L1GTDoubleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.0,
+     "maxEta": 2.0,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "minPt": 4.4
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.0,
+     "maxEta": 2.0,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "minPt": 4.4
+    },
+    "minDR": 0,
+    "minInvMass": 7,
+    "maxInvMass": 18,
+    "maxDz": 1,
+    "os": true
+   }
+  ],
+  "pDoubleTkMuon_OS_Er1p5_Dr1p4": [
+   {
+    "label": "DoubleTkMuonOSEr1p5Dr1p4",
+    "type": "L1GTDoubleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -1.5,
+     "maxEta": 1.5,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -1.5,
+     "maxEta": 1.5,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2
+    },
+    "minDR": 0,
+    "maxDR": 1.4,
+    "maxDz": 1,
+    "os": true
+   }
+  ],
+  "pIsoTkEleEGEle22_12": [
+   {
+    "label": "IsoTkEleEGEle2212",
+    "type": "L1GTDoubleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:CL2Electrons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.479
+     ],
+     "regionsMaxRelIsolationPt": [
+      0.13,
+      0.28
+     ],
+     "regionsQualityFlags": [
+      2,
+      2
+     ],
+     "regionsMinPt": [
+      15.7,
+      16.1
+     ]
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:CL2Photons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.479
+     ],
+     "regionsQualityFlags": [
+      4,
+      4
+     ],
+     "regionsMinPt": [
+      6.2,
+      7.8
+     ]
+    },
+    "minDR": 0.1
+   }
+  ],
+  "pNNPuppiTauPuppiMet_55_190": [
+   {
+    "label": "NNPuppiTauPuppiMet",
+    "type": "L1GTDoubleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:CL2Taus",
+     "minEta": -2.172,
+     "maxEta": 2.172,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.5
+     ],
+     "minQualityScore": 225,
+     "regionsMinPt": [
+      40.1,
+      31.7
+     ]
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:CL2EtSum",
+     "minPt": 91.1
+    }
+   }
+  ],
+  "pPuppiHT400": [
+   {
+    "label": "PuppiHT400",
+    "type": "L1GTSingleObjectCond",
+    "tag": "l1tGTProducer:CL2HtSum",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "minScalarSumPt": 309.6
+   }
+  ],
+  "pPuppiHT450": [
+   {
+    "label": "PuppiHT450",
+    "type": "L1GTSingleObjectCond",
+    "tag": "l1tGTProducer:CL2HtSum",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "minScalarSumPt": 352.3
+   }
+  ],
+  "pPuppiMET200": [
+   {
+    "label": "PuppiMET200",
+    "type": "L1GTSingleObjectCond",
+    "tag": "l1tGTProducer:CL2EtSum",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "minPt": 97.0
+   }
+  ],
+  "pPuppiMHT140": [
+   {
+    "label": "PuppiMHT140",
+    "type": "L1GTSingleObjectCond",
+    "tag": "l1tGTProducer:CL2HtSum",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "minPt": 128.1
+   }
+  ],
+  "pPuppiTauTkIsoEle45_22": [
+   {
+    "label": "PuppiTauTkIsoEle4522",
+    "type": "L1GTDoubleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:CL2Electrons",
+     "minEta": -2.1,
+     "maxEta": 2.1,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.479
+     ],
+     "regionsMaxRelIsolationPt": [
+      0.13,
+      0.28
+     ],
+     "regionsQualityFlags": [
+      2,
+      2
+     ],
+     "regionsMinPt": [
+      15.7,
+      16.1
+     ],
+     "maxPrimVertDz": 1,
+     "primVertex": 0
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:CL2Taus",
+     "minEta": -2.172,
+     "maxEta": 2.172,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.5
+     ],
+     "minQualityScore": 225,
+     "regionsMinPt": [
+      32.8,
+      26.4
+     ]
+    }
+   }
+  ],
+  "pPuppiTauTkMuon42_18": [
+   {
+    "label": "PuppiTauTkMuon4218",
+    "type": "L1GTDoubleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.1,
+     "maxEta": 2.1,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 1,
+     "regionsMinPt": [
+      16.3,
+      16.4,
+      16.5
+     ],
+     "maxPrimVertDz": 1,
+     "primVertex": 0
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:CL2Taus",
+     "minEta": -2.172,
+     "maxEta": 2.172,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.5
+     ],
+     "minQualityScore": 225,
+     "regionsMinPt": [
+      30.6,
+      24.8
+     ]
+    }
+   }
+  ],
+  "pQuadJet70_55_40_40": [
+   {
+    "label": "QuadJet70554040",
+    "type": "L1GTQuadObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:CL2JetsSC4",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.5,
+      2.4,
+      3.0
+     ],
+     "regionsMinPt": [
+      39.3,
+      37.7,
+      25,
+      57.1
+     ]
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:CL2JetsSC4",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.5,
+      2.4,
+      3.0
+     ],
+     "regionsMinPt": [
+      28.3,
+      28.2,
+      25,
+      45.8
+     ]
+    },
+    "collection3": {
+     "tag": "l1tGTProducer:CL2JetsSC4",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.5,
+      2.4,
+      3.0
+     ],
+     "regionsMinPt": [
+      25,
+      25,
+      25,
+      34.5
+     ]
+    },
+    "collection4": {
+     "tag": "l1tGTProducer:CL2JetsSC4",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.5,
+      2.4,
+      3.0
+     ],
+     "regionsMinPt": [
+      25,
+      25,
+      25,
+      34.5
+     ]
+    }
+   }
+  ],
+  "pSingleEGEle51": [
+   {
+    "label": "SingleEGEle51",
+    "type": "L1GTSingleObjectCond",
+    "tag": "l1tGTProducer:CL2Photons",
+    "minEta": -2.4,
+    "maxEta": 2.4,
+    "regionsAbsEtaLowerBounds": [
+     0,
+     1.479
+    ],
+    "regionsQualityFlags": [
+     4,
+     4
+    ],
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "regionsMinPt": [
+     40.1,
+     39.2
+    ]
+   }
+  ],
+  "pSingleIsoTkEle28": [
+   {
+    "label": "SingleIsoTkEle28",
+    "type": "L1GTSingleObjectCond",
+    "tag": "l1tGTProducer:CL2Electrons",
+    "minEta": -2.4,
+    "maxEta": 2.4,
+    "regionsAbsEtaLowerBounds": [
+     0,
+     1.479
+    ],
+    "regionsMaxRelIsolationPt": [
+     0.13,
+     0.28
+    ],
+    "regionsQualityFlags": [
+     2,
+     2
+    ],
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "regionsMinPt": [
+     20.9,
+     20.9
+    ]
+   }
+  ],
+  "pSingleIsoTkPho36": [
+   {
+    "label": "SingleIsoTkPho36",
+    "type": "L1GTSingleObjectCond",
+    "tag": "l1tGTProducer:CL2Photons",
+    "minEta": -2.4,
+    "maxEta": 2.4,
+    "regionsAbsEtaLowerBounds": [
+     0,
+     1.479
+    ],
+    "regionsQualityFlags": [
+     4,
+     4
+    ],
+    "regionsMaxRelIsolationPt": [
+     0.25,
+     0.205
+    ],
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "regionsMinPt": [
+     28.8,
+     29.2
+    ]
+   }
+  ],
+  "pSinglePuppiJet230": [
+   {
+    "label": "SinglePuppiJet230",
+    "type": "L1GTSingleObjectCond",
+    "tag": "l1tGTProducer:CL2JetsSC4",
+    "minEta": -2.4,
+    "maxEta": 2.4,
+    "regionsAbsEtaLowerBounds": [
+     0,
+     1.5,
+     2.4,
+     3.0
+    ],
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "regionsMinPt": [
+     157.0,
+     138.3,
+     149.5,
+     177.4
+    ]
+   }
+  ],
+  "pSingleTkEle36": [
+   {
+    "label": "SingleTkEle36",
+    "type": "L1GTSingleObjectCond",
+    "tag": "l1tGTProducer:CL2Electrons",
+    "minEta": -2.4,
+    "maxEta": 2.4,
+    "regionsAbsEtaLowerBounds": [
+     0,
+     1.479
+    ],
+    "regionsQualityFlags": [
+     2,
+     2
+    ],
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "regionsMinPt": [
+     27.4,
+     26.7
+    ]
+   }
+  ],
+  "pSingleTkMuon22": [
+   {
+    "label": "SingleTkMuon22",
+    "type": "L1GTSingleObjectCond",
+    "tag": "l1tGTProducer:GMTTkMuons",
+    "minEta": -2.4,
+    "maxEta": 2.4,
+    "regionsAbsEtaLowerBounds": [
+     0,
+     0.83,
+     1.24
+    ],
+    "qualityFlags": 1,
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "regionsMinPt": [
+     20.2,
+     20.3,
+     20.3
+    ]
+   }
+  ],
+  "pTkEleIsoPuppiHT_26_190": [
+   {
+    "label": "TkEleIsoPuppiHT",
+    "type": "L1GTDoubleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:CL2Electrons",
+     "minEta": -2.1,
+     "maxEta": 2.1,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.479
+     ],
+     "regionsMaxRelIsolationPt": [
+      0.13,
+      0.28
+     ],
+     "regionsQualityFlags": [
+      2,
+      2
+     ],
+     "regionsMinPt": [
+      19.2,
+      19.3
+     ],
+     "maxPrimVertDz": 1,
+     "primVertex": 0
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:CL2HtSum",
+     "minScalarSumPt": 130.1
+    }
+   }
+  ],
+  "pTkElePuppiJet_28_40_MinDR": [
+   {
+    "label": "TkElePuppiJetMinDR",
+    "type": "L1GTDoubleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:CL2Electrons",
+     "minEta": -2.1,
+     "maxEta": 2.1,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.479
+     ],
+     "regionsQualityFlags": [
+      2,
+      2
+     ],
+     "regionsMinPt": [
+      20.6,
+      20.3
+     ],
+     "maxPrimVertDz": 1,
+     "primVertex": 0
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:CL2JetsSC4",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.5,
+      2.4,
+      3.0
+     ],
+     "minPt": 25
+    },
+    "minDR": 0.3
+   }
+  ],
+  "pTkEleTkMuon10_20": [
+   {
+    "label": "TkEleTkMuon1020",
+    "type": "L1GTDoubleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:CL2Electrons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.479
+     ],
+     "regionsQualityFlags": [
+      2,
+      2
+     ],
+     "regionsMinPt": [
+      5.3,
+      5.9
+     ]
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 1,
+     "regionsMinPt": [
+      18.3,
+      18.4,
+      18.4
+     ]
+    },
+    "maxDz": 1
+   }
+  ],
+  "pTkMuPuppiJetPuppiMet_3_110_120": [
+   {
+    "label": "TkMuPuppiJetPuppiMet",
+    "type": "L1GTTripleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.1,
+     "maxEta": 2.1,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "regionsMinPt": [
+      3,
+      3,
+      3
+     ],
+     "maxPrimVertDz": 1,
+     "primVertex": 0
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:CL2JetsSC4",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.5,
+      2.4,
+      3.0
+     ],
+     "regionsMinPt": [
+      68.7,
+      62.8,
+      51.1,
+      87.1
+     ]
+    },
+    "collection3": {
+     "tag": "l1tGTProducer:CL2EtSum",
+     "minPt": 49.4
+    }
+   }
+  ],
+  "pTkMuTriPuppiJet_12_40_dRMax_DoubleJet_dEtaMax": [
+   {
+    "label": "TkMuTriPuppiJetdRMaxDoubleJetdEtaMax",
+    "type": "L1GTQuadObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 1,
+     "regionsMinPt": [
+      10.6,
+      10.6,
+      10.7
+     ],
+     "maxPrimVertDz": 1,
+     "primVertex": 0
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:CL2JetsSC4",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.5,
+      2.4,
+      3.0
+     ],
+     "minPt": 25
+    },
+    "collection3": {
+     "tag": "l1tGTProducer:CL2JetsSC4",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.5,
+      2.4,
+      3.0
+     ],
+     "minPt": 25
+    },
+    "collection4": {
+     "tag": "l1tGTProducer:CL2JetsSC4",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.5,
+      2.4,
+      3.0
+     ],
+     "minPt": 25
+    },
+    "correl12": {
+     "maxDR": 0.4
+    },
+    "correl34": {
+     "maxDEta": 1.6
+    }
+   }
+  ],
+  "pTkMuonDoubleTkEle6_17_17": [
+   {
+    "label": "TkMuonDoubleTkEle61717",
+    "type": "L1GTTripleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "regionsMinPt": [
+      6,
+      6,
+      6
+     ]
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:CL2Electrons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.479
+     ],
+     "regionsQualityFlags": [
+      2,
+      2
+     ],
+     "regionsMinPt": [
+      11.3,
+      11.5
+     ]
+    },
+    "collection3": {
+     "tag": "l1tGTProducer:CL2Electrons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.479
+     ],
+     "regionsQualityFlags": [
+      2,
+      2
+     ],
+     "regionsMinPt": [
+      11.3,
+      11.5
+     ]
+    },
+    "correl12": {
+     "maxDz": 1
+    },
+    "correl13": {
+     "maxDz": 1
+    }
+   }
+  ],
+  "pTkMuonPuppiHT6_320": [
+   {
+    "label": "TkMuonPuppiHT6320",
+    "type": "L1GTDoubleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "regionsMinPt": [
+      6,
+      6,
+      6
+     ],
+     "maxPrimVertDz": 1,
+     "primVertex": 0
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:CL2HtSum",
+     "minScalarSumPt": 241.2
+    }
+   }
+  ],
+  "pTkMuonTkEle7_23": [
+   {
+    "label": "TkMuonTkEle723",
+    "type": "L1GTDoubleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "regionsMinPt": [
+      7,
+      7,
+      7
+     ]
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:CL2Electrons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.479
+     ],
+     "regionsQualityFlags": [
+      2,
+      2
+     ],
+     "regionsMinPt": [
+      16.4,
+      16.3
+     ]
+    },
+    "maxDz": 1
+   }
+  ],
+  "pTkMuonTkIsoEle7_20": [
+   {
+    "label": "TkMuonTkIsoEle720",
+    "type": "L1GTDoubleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "regionsMinPt": [
+      7,
+      7,
+      7
+     ]
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:CL2Electrons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      1.479
+     ],
+     "regionsMaxRelIsolationPt": [
+      0.13,
+      0.28
+     ],
+     "regionsQualityFlags": [
+      2,
+      2
+     ],
+     "regionsMinPt": [
+      14.0,
+      14.5
+     ]
+    },
+    "maxDz": 1
+   }
+  ],
+  "pTripleTkMuon5_3_3": [
+   {
+    "label": "TripleTkMuon533",
+    "type": "L1GTTripleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "minPt": 5
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "minPt": 3
+    },
+    "collection3": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "minPt": 3
+    },
+    "correl12": {
+     "minDR": 0,
+     "maxDz": 1
+    },
+    "correl13": {
+     "minDR": 0,
+     "maxDz": 1
+    },
+    "correl23": {
+     "minDR": 0
+    }
+   }
+  ],
+  "pTripleTkMuon_5_3_0_DoubleTkMuon_5_3_OS_MassTo9": [
+   {
+    "label": "TripleTkMuon530OSMassMax9",
+    "type": "L1GTTripleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "minPt": 5
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "minPt": 3
+    },
+    "collection3": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "minPt": 0
+    },
+    "correl12": {
+     "minDR": 0,
+     "maxDz": 1,
+     "os": true,
+     "maxInvMass": 9
+    },
+    "correl13": {
+     "minDR": 0,
+     "maxDz": 1
+    },
+    "correl23": {
+     "minDR": 0
+    }
+   }
+  ],
+  "pTripleTkMuon_5_3p5_2p5_OS_Mass5to17": [
+   {
+    "label": "TripleTkMuon53p52p5OSMass5to17",
+    "type": "L1GTTripleObjectCond",
+    "primVertTag": "l1tGTProducer:GTTPrimaryVert",
+    "collection1": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "minPt": 5
+    },
+    "collection2": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "minPt": 4
+    },
+    "collection3": {
+     "tag": "l1tGTProducer:GMTTkMuons",
+     "minEta": -2.4,
+     "maxEta": 2.4,
+     "regionsAbsEtaLowerBounds": [
+      0,
+      0.83,
+      1.24
+     ],
+     "qualityFlags": 2,
+     "minPt": 2
+    },
+    "correl12": {
+     "minDR": 0,
+     "maxDz": 1
+    },
+    "correl13": {
+     "minDR": 0,
+     "maxDz": 1,
+     "os": true,
+     "minInvMass": 5,
+     "maxInvMass": 17
+    },
+    "correl23": {
+     "minDR": 0
+    }
+   }
+  ]
+ }
+}

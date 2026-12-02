@@ -11,6 +11,8 @@ YAML and the rate of the modified path read from minimum bias.
 |---|---|
 | `scripts/hlt/dump_menu.py` | dumps every filter of every `HLT_75e33` path with its parameters (needs `cmsenv` of CMSSW_17_0_0_pre6) |
 | `scripts/hlt/menu_filters.json`, `.txt` | that dump (json for the converter, txt to read) |
+| `scripts/hlt/dump_gt_menu.py` | dumps the conditions of every P2GT algorithm of the L1 menu (`step1_2024`, same release; `python3 -I`) |
+| `scripts/hlt/gt_menu.json` | that dump: the converter takes the GT tkMuon leg cuts (eta, quality, regional pT thresholds, PV dz, pair dz / dR) of the L1 seeds the HLT muon filters match to from it |
 | `scripts/hlt/hlt_menu_to_yaml.py` | the converter: `menu_filters.json` -> the two YAML files below |
 | `configs/V50nano/objects/hlt_menu_generated.yaml` | object ids: one per (path, HLT leg), all single-candidate cuts of that leg's filter chain; GT-object ids (P2GT algo legs) |
 | `configs/V50nano/rate_table/hlt_menu_generated_menu_cfg.yml` | the seeds: `HLT_<path>_emu`, `HLT_<path>_bit` |

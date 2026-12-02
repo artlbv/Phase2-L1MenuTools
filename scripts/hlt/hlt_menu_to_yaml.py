@@ -2,7 +2,8 @@
 """Convert the Phase-2 HLT menu (HLT_75e33, filter dump of dump_menu.py) into menu-tools YAML.
 
 Input: menu_filters.json (every EDFilter of every re-run path, in execution order, with its parameters; written by
-scripts/hlt/dump_menu.py from CMSSW_17_0_0_pre6; the dump is scripts/hlt/menu_filters.json).
+scripts/hlt/dump_menu.py from CMSSW_17_0_0_pre6; the dump is scripts/hlt/menu_filters.json), and gt_menu.json (the
+P2GT algorithm conditions, written by scripts/hlt/dump_gt_menu.py in the same release).
 Output:
   configs/V50nano/objects/hlt_menu_generated.yaml           object ids: one per (path, HLT leg) holding all
                                                             single-candidate cuts of that leg's filter chain, and
@@ -23,7 +24,7 @@ Semantics (the same as the standalone emulation, projects/hlt-path-emulation/hlt
     objects of the fired P2GT algo, rebuilt from L1GTgmtTkMuon with the algo's leg cuts (GT_MU below). The real
     filter uses the P2GT algo-block trigger objects (not in the nano: TODO).
 Usage:
-  python3 scripts/hlt/hlt_menu_to_yaml.py [scripts/hlt/menu_filters.json] [--objects-out ...] [--menu-out ...]
+  python3 scripts/hlt/hlt_menu_to_yaml.py [scripts/hlt/menu_filters.json] [--gt-menu scripts/hlt/gt_menu.json] [--objects-out ...] [--menu-out ...]
 """
 import argparse
 import json
@@ -34,17 +35,14 @@ from dataclasses import dataclass, field
 from typing import Optional
 
 # ---------------------------------------------------------------------------------------------------- constants
-# GT conditions of the muon seeds (P2GT step1_2024 menu, dumped with CMSSW; = hltemu.GT_MU): per leg |eta| < eta,
+# GT conditions of the muon seeds, filled by load_gt_menu() from the P2GT menu dump (scripts/hlt/gt_menu.json, written by
+# scripts/hlt/dump_gt_menu.py in CMSSW): per algo, its GMTTkMuons legs dict(eta, q, thr, [pvdz]) with |eta| < eta,
 # qualityFlags mask q, hwPT > floor(thr / LSB) in |eta| regions [0, 0.83), [0.83, 1.24), [1.24, ...) (LSB 1/32 GeV),
-# pvdz: |z0 - z0(L1GTPV[0])| < pvdz cm. Double: two different objects passing (leg1, leg2) with |dz| <= 1 cm, dR > 0.
-GT_MU = {
-    "pSingleTkMuon22": [dict(eta=2.4, q=1, thr=(20.2, 20.3, 20.3))],
-    "pDoubleTkMuon15_7": [dict(eta=2.4, q=1, thr=(13.5, 13.5, 13.6)), dict(eta=2.4, q=2, thr=(7, 7, 7))],
-    "pTripleTkMuon5_3_3": [dict(eta=2.4, q=2, thr=(5, 5, 5)), dict(eta=2.4, q=2, thr=(3, 3, 3)),
-                           dict(eta=2.4, q=2, thr=(3, 3, 3))],
-    "pPuppiTauTkMuon42_18": [dict(eta=2.1, q=1, thr=(16.3, 16.4, 16.5), pvdz=1.0)],
-}
-GT_MU_PAIR_DZ = 1.0
+# pvdz: |z0 - z0(L1GTPV[0])| < pvdz cm; and per leg pair (i, j) its correlation cuts dict(maxDz, minDR).
+GT_MU = {}
+GT_MU_CORR = {}
+GT_MU_REGIONS = [0, 0.83, 1.24]
+GT_PT_LSB = 1 / 32
 L3_MATCH_DR = 0.3                   # HLTMuonTrkL1TkMuFilter: L3 candidate within dR < 0.3 of an algo object
 EB_EE = 1.479                       # e/gamma barrel / endcap boundary (|eta| of the candidate)
 
@@ -373,7 +371,7 @@ def parse_path(name, chain):
         elif ty == "HLT2L1P2GTCandL1P2GTCandDZ":
             algo = f["l1GTAlgoName1"]
             nlegs = len(GT_MU[algo])
-            if nlegs == 2 and f["MinN"] == 1 and f["MaxDZ"] <= GT_MU_PAIR_DZ and f["MinDR"] < 0:
+            if nlegs == 2 and f["MinN"] == 1 and f["MaxDZ"] >= GT_MU_CORR[algo][(0, 1)].get("maxDz", 1e9) and f["MinDR"] < 0:
                 pm.notes.append(f"{lab}: >= 1 pair of {algo} objects with |dz| <= {num(f['MaxDZ'])}: implied by the "
                                 f"algo (its objects are pairs with |dz| <= 1 cm)")
             elif nlegs == 3:
@@ -618,10 +616,49 @@ def id_lines(label, cuts, comment_lines, extra_ranges=None):
 def gt_leg_cut(algo, k):
     leg = GT_MU[algo][k]
     regs = {"inclusive": [f"abs({{eta}}) < {num(leg['eta'])}", f"({{hwQual}} & {leg['q']}) == {leg['q']}"]}
+    if leg["thr"] is None:
+        return Cut(f"{algo} leg {k + 1}", regs, {}, "no pT cut")
     for name, t in zip(("barrel", "overlap", "endcap"), leg["thr"]):
         regs[name] = [f"{{pt}} * 32 > {math.floor(t * 32 + 1e-9)}"]
     return Cut(f"{algo} leg {k + 1}", regs, {"barrel": [0, 0.83], "overlap": [0.83, 1.24], "endcap": [1.24, 7]},
                f"pT > {', '.join(num(x) for x in leg['thr'])} GeV in |eta| < 0.83 / 1.24 / ..., LSB 1/32")
+
+
+def load_gt_menu(path):
+    """Fill GT_MU / GT_MU_CORR from the dump of dump_gt_menu.py (only GMTTkMuons legs; other legs of mixed algos,
+    e.g. the tau of pPuppiTauTkMuon42_18, are covered by the L1 bit leg of the seed)."""
+    gt = json.load(open(path))
+    assert abs(gt["scales"]["pT_lsb"] - GT_PT_LSB) < 1e-12, gt["scales"]
+    known = {"tag", "minEta", "maxEta", "regionsAbsEtaLowerBounds", "qualityFlags", "regionsMinPt", "minPt",
+             "maxPrimVertDz", "primVertex", "label", "type", "primVertTag"}
+    for algo, conds in gt["algos"].items():
+        if len(conds) != 1:
+            continue
+        c = conds[0]
+        colls = [c] if c["type"] == "L1GTSingleObjectCond" else [c[k] for k in sorted(c) if k.startswith("collection")]
+        idx = [i for i, x in enumerate(colls) if x["tag"].endswith(":GMTTkMuons")]
+        if not idx:
+            continue
+        legs = []
+        for i in idx:
+            x = colls[i]
+            extra = set(x) - known
+            assert not extra, f"{algo}: unsupported GT cuts {extra}"
+            assert x["minEta"] == -x["maxEta"] and x["regionsAbsEtaLowerBounds"] == GT_MU_REGIONS, (algo, x)
+            thr = x.get("regionsMinPt") or ([x["minPt"]] * 3 if "minPt" in x else None)   # None: no pT cut
+            leg = dict(eta=x["maxEta"], q=x.get("qualityFlags", 0), thr=tuple(thr) if thr else None)
+            if "maxPrimVertDz" in x:
+                assert x.get("primVertex", 0) == 0, (algo, x)
+                leg["pvdz"] = x["maxPrimVertDz"]
+            legs.append(leg)
+        GT_MU[algo] = legs
+        corr = {}
+        if len(idx) == 2 and len(colls) == 2:
+            corr[(0, 1)] = {k: c[k] for k in ("maxDz", "minDR") if k in c}
+        elif len(idx) == 3:
+            for a, b in ((0, 1), (0, 2), (1, 2)):
+                corr[(a, b)] = dict(c.get(f"correl{a + 1}{b + 1}", {}))
+        GT_MU_CORR[algo] = corr
 
 
 class SeedBuilder:
@@ -659,8 +696,11 @@ class SeedBuilder:
         elif len(legs) == 2:
             a = self.leg(self.gt_id(algo, (0,)), "{L}.pt >= 0", f"{algo} pair object (leg 1) for {mu_leg}", unique=False)
             b = self.leg(self.gt_id(algo, (1,)), "{L}.pt >= 0", f"{algo} pair object (leg 2) for {mu_leg}", unique=False)
-            self.cross.append((f"abs({a}.z0 - {b}.z0) <= {num(GT_MU_PAIR_DZ)}", f"{algo} pair: |dz| <= 1 cm"))
-            self.cross.append((f"{a}.deltaR({b}) > 0", f"{algo} pair: dR > 0"))
+            cc = GT_MU_CORR[algo][(0, 1)]
+            if "maxDz" in cc:
+                self.cross.append((f"abs({a}.z0 - {b}.z0) <= {num(cc['maxDz'])}", f"{algo} pair: |dz| <= {num(cc['maxDz'])} cm"))
+            if "minDR" in cc:
+                self.cross.append((f"{a}.deltaR({b}) > {num(cc['minDR'])}", f"{algo} pair: dR > {num(cc['minDR'])}"))
             self.cross.append((f"({mu_leg}.deltaR({a}) < {L3_MATCH_DR}) | ({mu_leg}.deltaR({b}) < {L3_MATCH_DR})",
                                f"{mu_leg}: L3-L1 match to an object of a valid {algo} pair"))
         else:
@@ -674,8 +714,12 @@ class SeedBuilder:
                      unique=False)
         y = self.leg(self.gt_id(algo, (1, 2)), "{L}.pt >= 0", f"{algo} triplet object (legs 2, 3)")
         z = self.leg(self.gt_id(algo, (1, 2)), "{L}.pt >= 0", f"{algo} triplet object (legs 2, 3)")
-        self.cross.append((f"abs({x}.z0 - {y}.z0) <= 1", f"{algo}: lead |dz| <= 1 cm"))
-        self.cross.append((f"abs({x}.z0 - {z}.z0) <= 1", f"{algo}: lead |dz| <= 1 cm"))
+        cc = GT_MU_CORR[algo]
+        assert cc[(0, 1)] == cc[(0, 2)] and "maxDz" not in cc[(1, 2)], (algo, cc)   # what the leg assignment assumes
+        if "maxDz" in cc[(0, 1)]:
+            d = num(cc[(0, 1)]["maxDz"])
+            self.cross.append((f"abs({x}.z0 - {y}.z0) <= {d}", f"{algo}: lead |dz| <= {d} cm"))
+            self.cross.append((f"abs({x}.z0 - {z}.z0) <= {d}", f"{algo}: lead |dz| <= {d} cm"))
         if all_pairs_dz:
             self.cross.append((f"abs({y}.z0 - {z}.z0) <= 1", "GT dz filter: third pair |dz| <= 1 cm (approx.)"))
         self.cross.append((f"{x}.deltaR({y}) > 0", f"{algo}: dR > 0"))
@@ -804,8 +848,11 @@ def main():
     ap.add_argument("menu", nargs="?", default="scripts/hlt/menu_filters.json", help="menu dump (default: scripts/hlt/menu_filters.json)")
     ap.add_argument("--objects-out", default="configs/V50nano/objects/hlt_menu_generated.yaml")
     ap.add_argument("--menu-out", default="configs/V50nano/rate_table/hlt_menu_generated_menu_cfg.yml")
+    ap.add_argument("--gt-menu", default="scripts/hlt/gt_menu.json",
+                    help="P2GT menu dump of dump_gt_menu.py (default: scripts/hlt/gt_menu.json)")
     args = ap.parse_args()
     menu = json.load(open(args.menu))
+    load_gt_menu(args.gt_menu)
 
     ids = ObjectIds()
     seeds, skipped = [], []
