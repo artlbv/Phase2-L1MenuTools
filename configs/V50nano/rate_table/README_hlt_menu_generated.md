@@ -9,6 +9,8 @@ YAML and the rate of the modified path read from minimum bias.
 
 | file | content |
 |---|---|
+| `scripts/hlt/dump_menu.py` | dumps every filter of every `HLT_75e33` path with its parameters (needs `cmsenv` of CMSSW_17_0_0_pre6) |
+| `scripts/hlt/menu_filters.json`, `.txt` | that dump (json for the converter, txt to read) |
 | `scripts/hlt/hlt_menu_to_yaml.py` | the converter: `menu_filters.json` -> the two YAML files below |
 | `configs/V50nano/objects/hlt_menu_generated.yaml` | object ids: one per (path, HLT leg), all single-candidate cuts of that leg's filter chain; GT-object ids (P2GT algo legs) |
 | `configs/V50nano/rate_table/hlt_menu_generated_menu_cfg.yml` | the seeds: `HLT_<path>_emu`, `HLT_<path>_bit` |
@@ -20,8 +22,8 @@ YAML and the rate of the modified path read from minimum bias.
 | `scripts/hlt/hlt_menu_closure.py` | event-by-event closure from the dumped seed masks |
 | `menu_tools/rate_table/tests/test_hlt_menu_generated.py` | unit tests of the menu-tools additions and of the converter logic |
 
-The menu dump `menu_filters.json` and the standalone emulation that serves as reference (`hltemu.py`) are in the hackathon
-repo, `projects/hlt-path-emulation/`; its report is `results/hlt_path_emulation/README.md` there.
+The standalone emulation that serves as reference (`hltemu.py`, plain python on the nano, not the menu tools) is in the
+hackathon repo, `projects/hlt-path-emulation/`; its report is `results/hlt_path_emulation/README.md` there.
 
 ## Regenerate, cache, run
 
@@ -29,7 +31,7 @@ repo, `projects/hlt-path-emulation/`; its report is `results/hlt_path_emulation/
 source ../../env.sh; export PYTHONPATH=$PWD:$PYTHONPATH          # from this worktree
 HX=/eos/home-a/alobanov/SWAN_projects/L1TML/topo-hackathon-2026
 # 1. YAML from the menu dump (seconds)
-python3 scripts/hlt/hlt_menu_to_yaml.py $HX/projects/hlt-path-emulation/menu_filters.json
+python3 scripts/hlt/hlt_menu_to_yaml.py                  # reads scripts/hlt/menu_filters.json
 # 2. cache the extra objects (once): 140 condor jobs of ~1 min, then merge (~3 min) and the HT record (~15 s)
 export _myschedd_POOL=eossubmit _condor_CONDOR_HOST="tweetybird04.cern.ch, tweetybird03.cern.ch"
 condor_submit scripts/condor/caching_170pre6HLTv2mu_hltmenu_minbias.sub          # (first=0 last=0 for a test chunk)

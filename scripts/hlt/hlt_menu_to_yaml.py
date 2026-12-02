@@ -2,7 +2,7 @@
 """Convert the Phase-2 HLT menu (HLT_75e33, filter dump of dump_menu.py) into menu-tools YAML.
 
 Input: menu_filters.json (every EDFilter of every re-run path, in execution order, with its parameters; written by
-projects/hlt-path-emulation/dump_menu.py of the hackathon repo from CMSSW_17_0_0_pre6).
+scripts/hlt/dump_menu.py from CMSSW_17_0_0_pre6; the dump is scripts/hlt/menu_filters.json).
 Output:
   configs/V50nano/objects/hlt_menu_generated.yaml           object ids: one per (path, HLT leg) holding all
                                                             single-candidate cuts of that leg's filter chain, and
@@ -23,7 +23,7 @@ Semantics (the same as the standalone emulation, projects/hlt-path-emulation/hlt
     objects of the fired P2GT algo, rebuilt from L1GTgmtTkMuon with the algo's leg cuts (GT_MU below). The real
     filter uses the P2GT algo-block trigger objects (not in the nano: TODO).
 Usage:
-  python3 scripts/hlt/hlt_menu_to_yaml.py <menu_filters.json> [--objects-out ...] [--menu-out ...]
+  python3 scripts/hlt/hlt_menu_to_yaml.py [scripts/hlt/menu_filters.json] [--objects-out ...] [--menu-out ...]
 """
 import argparse
 import json
@@ -801,7 +801,7 @@ def fmt_chain(chain):
 # ------------------------------------------------------------------------------------------------------ main
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("menu", help="menu_filters.json (projects/hlt-path-emulation/menu_filters.json)")
+    ap.add_argument("menu", nargs="?", default="scripts/hlt/menu_filters.json", help="menu dump (default: scripts/hlt/menu_filters.json)")
     ap.add_argument("--objects-out", default="configs/V50nano/objects/hlt_menu_generated.yaml")
     ap.add_argument("--menu-out", default="configs/V50nano/rate_table/hlt_menu_generated_menu_cfg.yml")
     args = ap.parse_args()
