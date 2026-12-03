@@ -4,7 +4,7 @@
 # Conventions: legs of one object id are distinct candidates (`unique: false`: may coincide, used for the
 # L1 objects an L3 muon is matched to); each id holds all cuts of one HLT leg except the pT / E_T cut, which is
 # the leg's threshold_cut. e/gamma E_T cuts with different barrel / endcap thresholds use ak.where on |eta|.
-# Run: rate_table configs/V50nano/rate_table/hlt_menu_generated_200p2_cfg.yml --version V50nano_200p2HLTv2test
+# Run: rate_table configs/V50nano/rate_table/hlt_menu_generated_200p2_cfg.yml --version V50nano_200p2HLTv2testmenu
 # README: configs/V50nano/rate_table/README_hlt_menu_generated.md
 
 

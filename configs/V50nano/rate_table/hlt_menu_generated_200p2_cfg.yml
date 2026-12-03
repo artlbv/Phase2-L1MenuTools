@@ -2,11 +2,11 @@
 # (scripts/hlt/hlt_menu_to_yaml.py on scripts/hlt/menu_filters_200p2.json), emulated from the nano objects next to
 # their stored bits. No Fall26 minimum bias yet: the sample is a signal sample (DY; `--signal TT` for tt), so the
 # table gives per-seed efficiencies and the dumped masks the event-level closure (scripts/hlt/hlt_menu_closure.py).
-#   rate_table configs/V50nano/rate_table/hlt_menu_generated_200p2_cfg.yml --version V50nano_200p2HLTv2test
-# Needs the extra objects of configs/V50nano/cache_objects/caching_170pre6_HLTv2mu_hltmenu.yaml (+ hltMuonCand,
-# L1GTgmtTkMuon, HLT, L1) cached for this version, and the hltPuppiHTemu record (make_hlt_emu_ht.py).
+#   rate_table configs/V50nano/rate_table/hlt_menu_generated_200p2_cfg.yml --version V50nano_200p2HLTv2testmenu
+# Objects: configs/V50nano/cache_objects/caching_200p2_HLTv2test_hltmenu.yaml (new objects + symlinks
+# to V50nano_200p2HLTv2test), and the hltPuppiHTemu record (make_hlt_emu_ht.py).
 # README_hlt_menu_generated.md.
-version: "V50nano_200p2HLTv2test"
+version: "V50nano_200p2HLTv2testmenu"
 sample: "DYLL_M50"
 menu_config: "configs/V50nano/rate_table/hlt_menu_generated_200p2_menu_cfg.yml"
 table_fname: "hlt_menu_generated_200p2"

@@ -1,0 +1,21 @@
+# Seed masks of the HLT seeds generated from the CMSSW_20_0_0_patch2 menu (configs/V50nano/rate_table/hlt_menu_generated_200p2_cfg.yml)
+# on the Fall26 test nano (V50nano_200p2HLTv2testmenu, 50k events per sample): one job per sample, 1 core (TT needs ~10.5 GB).
+# sample = DYLL_M50 (the config's sample) or TT (via --signal). Writes outputs/V50nano_200p2HLTv2testmenu/rate_tables/.
+#   export _myschedd_POOL=eossubmit _condor_CONDOR_HOST="tweetybird04.cern.ch, tweetybird03.cern.ch"
+#   condor_submit scripts/condor/rate_table_hlt_menu_generated_200p2.sub [samples=TT]
+# Masks: ..._masks.parquet with a _<sample> suffix (--signal). TT: ~10.5 GB, > 1 h (2026-12-03).
+# Then: python3 scripts/hlt/hlt_menu_closure.py <masks parquet> --out <csv> (README_hlt_menu_generated.md, 20X section).
+checkout       = $ENV(PWD)
+logdir         = /eos/home-a/alobanov/SWAN_projects/L1TML/topo-hackathon-2026/projects/hlt-extension/condor_logs
+executable     = /eos/home-a/alobanov/SWAN_projects/L1TML/topo-hackathon-2026/scripts/condor/job.sh
+arguments      = /bin/bash $(checkout)/scripts/condor/menu_job.sh $(checkout) env MENU_TABLE_VERBOSE=0 python3 -m menu_tools.rate_table.rate_table configs/V50nano/rate_table/hlt_menu_generated_200p2_cfg.yml --version V50nano_200p2HLTv2testmenu --signal $(sample)
+output         = $(logdir)/rate_table_hlt_menu_generated_200p2_$(sample).$(ClusterId).out
+error          = $(logdir)/rate_table_hlt_menu_generated_200p2_$(sample).$(ClusterId).err
+log            = $(logdir)/rate_table_hlt_menu_generated_200p2.log
+request_cpus   = 1
+request_memory = 14000
++JobFlavour    = "longlunch"
+if ! defined samples
+  samples = DYLL_M50 TT
+endif
+queue sample in $(samples)

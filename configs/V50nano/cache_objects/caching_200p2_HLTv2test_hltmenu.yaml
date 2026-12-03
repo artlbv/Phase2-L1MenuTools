@@ -1,0 +1,38 @@
+# Objects of the Fall26 test nano (V50nano_200p2HLTv2test, caching_200p2_HLTv2test.yaml) for the HLT paths generated
+# from the CMSSW_20_0_0_patch2 menu (configs/V50nano/rate_table/hlt_menu_generated_200p2_menu_cfg.yml), for the
+# bit-vs-emulation closure on DY and tt (README_hlt_menu_generated.md, 20X section).
+# New version V50nano_200p2HLTv2testmenu, because V50nano_200p2HLTv2test has hltPFPuppiHT with [pt] only (the MHT seed
+# needs mhtPt). Cached here (same ntuple_path, so the same sorted file and event order):
+#   hltEgL1Seeded / hltEgUnseeded   e/gamma candidates with every filter variable of the e/gamma paths
+#   hltPFPuppiMET, hltPFPuppiHT     type-1 PUPPI MET; MHT (mhtPt)
+#   hltMuonCand                     L3 muon candidates with the IsoMu24 isolations
+#   L1GTgmtTkMuon, L1GTPV           GT tkMuons and GT primary vertex (the GT legs of the HLT muon L1 matching)
+# Reused from V50nano_200p2HLTv2test by symlink (<version>_<sample>_<obj>.parquet in the new version directory):
+#   HLT, L1, hltMuon, hltAK4PuppiJet, hltHpsPFTau, L1tkPhoton.
+# Chunked caching, 5 files per job (10 jobs per sample): scripts/condor/caching_200p2HLTv2testmenu.sub, then
+#   python3 menu_tools/caching/merge_chunks.py configs/V50nano/cache_objects/caching_200p2_HLTv2test_hltmenu.yaml \
+#       --files-per-job 5
+#   python3 menu_tools/caching/make_hlt_emu_ht.py --version V50nano_200p2HLTv2testmenu --sample DYLL_M50   # and TT
+V50nano_200p2HLTv2testmenu:
+  DYLL_M50:
+    ntuple_path: /eos/cms/store/group/dpg_trigger/comm_trigger/L1Trigger/alobanov/phase2/menu/ntuples/Fall26/200p2/DYToLL_M-50_TuneCP5_14TeV-pythia8/P2Nano_L1HLT_noSel_v2test/p2nano_*.root
+    trees_branches:
+      Events:
+        hltEgL1Seeded: "all"
+        hltEgUnseeded: "all"
+        hltPFPuppiMET: "all"
+        hltPFPuppiHT: "all"
+        hltMuonCand: "all"
+        L1GTgmtTkMuon: "all"
+        L1GTPV: "all"
+  TT:
+    ntuple_path: /eos/cms/store/group/dpg_trigger/comm_trigger/L1Trigger/alobanov/phase2/menu/ntuples/Fall26/200p2/TT_TuneCP5_14TeV-powheg-pythia8/P2Nano_L1HLT_noSel_v2test/p2nano_*.root
+    trees_branches:
+      Events:
+        hltEgL1Seeded: "all"
+        hltEgUnseeded: "all"
+        hltPFPuppiMET: "all"
+        hltPFPuppiHT: "all"
+        hltMuonCand: "all"
+        L1GTgmtTkMuon: "all"
+        L1GTPV: "all"

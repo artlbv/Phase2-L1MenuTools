@@ -171,10 +171,22 @@ python3 -I scripts/hlt/dump_gt_menu.py scripts/hlt/gt_menu_200p2.json
 python3 scripts/hlt/hlt_menu_to_yaml.py scripts/hlt/menu_filters_200p2.json --gt-menu scripts/hlt/gt_menu_200p2.json \
     --objects-out configs/V50nano/objects/hlt_menu_generated_200p2.yaml \
     --menu-out configs/V50nano/rate_table/hlt_menu_generated_200p2_menu_cfg.yml \
-    --release CMSSW_20_0_0_patch2 --version V50nano_200p2HLTv2test --run-cfg configs/V50nano/rate_table/hlt_menu_generated_200p2_cfg.yml
-# seeds / masks (version V50nano_200p2HLTv2test, sample DYLL_M50; `--signal TT` for tt)
-rate_table configs/V50nano/rate_table/hlt_menu_generated_200p2_cfg.yml --version V50nano_200p2HLTv2test
+    --release CMSSW_20_0_0_patch2 --version V50nano_200p2HLTv2testmenu --run-cfg configs/V50nano/rate_table/hlt_menu_generated_200p2_cfg.yml
+# cache (EOS submit pool): 20 jobs of 5 files, then merge and the HT record
+condor_submit scripts/condor/caching_200p2HLTv2testmenu.sub
+python3 menu_tools/caching/merge_chunks.py configs/V50nano/cache_objects/caching_200p2_HLTv2test_hltmenu.yaml --files-per-job 5
+python3 menu_tools/caching/make_hlt_emu_ht.py --version V50nano_200p2HLTv2testmenu --sample DYLL_M50   # and TT
+# seed masks (condor; TT ~10 GB, ~10 min), then the closure per sample
+condor_submit scripts/condor/rate_table_hlt_menu_generated_200p2.sub
+python3 scripts/hlt/hlt_menu_closure.py outputs/V50nano_200p2HLTv2testmenu/rate_tables/hlt_menu_generated_200p2_V50nano_200p2HLTv2testmenu_TT_masks.parquet \
+    --out outputs/V50nano_200p2HLTv2testmenu/rate_tables/hlt_menu_generated_200p2_closure_tt.csv
 ```
+
+Version `V50nano_200p2HLTv2testmenu`: `V50nano_200p2HLTv2test` has `hltPFPuppiHT` with `pt` only (the MHT seed needs
+`mhtPt`), so the new objects (e/gamma candidates, MET, MHT, `hltMuonCand`, `L1GTgmtTkMuon`, `L1GTPV`) are cached under
+a new version and `HLT`, `L1`, `hltMuon`, `hltAK4PuppiJet`, `hltHpsPFTau`, `L1tkPhoton` are symlinks to the
+`V50nano_200p2HLTv2test` parquet (same files, same sorted order; `hltMuon` / `hltMuonCand` multiplicities agree in
+every event).
 
 The ids of `hlt_menu_generated_200p2.yaml` have the same names and cuts as those of `hlt_menu_generated.yaml` (both files
 are read for V50nano; the merge keeps one copy).
@@ -188,7 +200,42 @@ bit = emu in every event for all 28 generated paths except the DeepFlavour b-tag
 | DY (`p2nano_00*`, 3 files) | 3,000 | 28 / 28 (e.g. IsoMu24 649, Ele32 L1Seeded 448, Mu17_Mu8_DZ 428, Mu37_Mu27 282, DeepTau35 116) | all 0 |
 | tt (`p2nano_03*`, 2 files) | 2,000 | 25 / 25 (e.g. IsoMu24 281, Ele32 200, Mu50 169, MET140 87, HT1070 14, TriMu 13) | DoubleJets128 DeepFlavour 2 / 1 / 1; PFHT200 quad 67 / 65 / 58; PFHT330 quad 107 / 97 / 90 |
 
-A full Fall26 closure needs the same caching on all 50+50 test files (or a Fall26 minimum bias, not produced yet).
+**Full closure on the Fall26 test nano** (50 DY + 50 tt files, 50,000 events each; CSVs
+`outputs/V50nano_200p2HLTv2testmenu/rate_tables/hlt_menu_generated_200p2_closure_{dy,tt}.csv`). bit / emu / both, and the
+events where they differ:
+
+| path | DY | tt | differences |
+|---|---|---|---|
+| AK4PFPuppiJet520 | 4 / 4 / 4 | 220 / 219 / 219 | tt 1 bit-only: corrected pT `pt * jecFactor` = 519.96 |
+| Diphoton30_23 L1Seeded / Unseeded | 4179 / 4243 (exact) | 685 / 651 (exact) | |
+| DoubleEle23_12_Iso_L1Seeded | 5984 / 5985 / 5984 | 978 (exact) | DY 1 emu-only: `gsfTrackIso` = 3.5 at `<= 3.5` |
+| DoubleEle25_CaloIdL_PMS2 L1Seeded / Unseeded | 4723 / 4755 (exact) | 696 / 742 (exact) | |
+| DoubleMediumDeepTauPFTauHPS35 | 1966 (exact) | 2178 / 2173 / 2172 | tt 6 bit-only, 1 emu-only: stored `deepTauVSjet` (steps of 1/256) within 0.002 of the pT-dependent WP |
+| DoublePFPuppiJets128 DeepFlavour | 0 | 42 / 41 / 37 | b tag (approximate) |
+| Ele115_NonIso_L1Seeded | 70 (exact) | 583 (exact) | |
+| Ele26_WP70_L1Seeded | 8622 / 8623 / 8622 | 5151 (exact) | DY 1 emu-only: E_T = 26.000 at `>= 26` |
+| Ele26_WP70_Unseeded | 8780 (exact) | 5186 / 5185 / 5185 | tt 1 bit-only: `sigma2vv` 0.663818 vs cut 0.663781 |
+| Ele30_WPTight_L1Seeded_LooseDeepTauPFTauHPS30 | 5012 / 5013 / 5012 | 4171 / 4170 / 4170 | DeepTau at the WP (DY 0.5352 vs 0.5345, tt 0.5391 vs 0.5392) |
+| Ele32_WPTight L1Seeded / Unseeded | 7700 / 7931 (exact) | 5115 / 5166 (exact) | |
+| IsoMu20_eta2p1_LooseDeepTauPFTauHPS27 | 471 (exact) | 2370 / 2372 / 2370 | tt 2 emu-only: DeepTau at the WP (0.5078 vs 0.5065, 0.5391 vs 0.5376) |
+| IsoMu24_FromL1TkMuon | 10752 (exact) | 7147 (exact) | |
+| Mu17_TrkIsoVVL_Mu8_TrkIsoVVL_DZ | 7292 / 7293 / 7292 | 948 (exact) | DY 1 emu-only: \|Δ`hltMuon_dZ`\| = 0.187 <= 0.2; the filter uses the candidate vz (not in this nano) |
+| Mu37_Mu27_FromL1TkMuon | 4636 (exact) | 532 (exact) | |
+| Mu50_FromL1TkMuon | 2250 (exact) | 4358 / 4359 / 4358 | tt 1 emu-only: `hltMuonCand_pt` = 50.000 at `>= 50` |
+| PFHT200PT30 quad, triple DeepFlavour | 0 | 2161 / 2020 / 1809 | b tag (approximate; 84% of bit events) |
+| PFHT330PT30 quad, triple DeepFlavour | 1 / 0 / 0 | 2948 / 2762 / 2552 | b tag (approximate; 87% of bit events) |
+| PFPuppiHT1070 | 3 (exact) | 402 (exact) | |
+| PFPuppiMETTypeOne140_PFPuppiMHT140 | 49 (exact) | 2418 (exact) | |
+| Photon108EB L1Seeded / Unseeded | 59 / 58 (exact) | 559 / 556 (exact) | |
+| Photon187_L1Seeded | 10 (exact) | 127 (exact) | |
+| Photon187_Unseeded | 11 (exact) | 128 / 129 / 128 | tt 1 emu-only: E_T = 187.000 at `>= 187` |
+| TriMu_10_5_5_DZ | 42 (exact) | 336 (exact) | |
+
+Not generated (bit only): DoubleMediumChargedIsoPFTauHPS40 (DY 1343, tt 500), DoubleJets128 DeepCSV (DY 1, tt 1380).
+Apart from the DeepFlavour b-tag paths, every difference is a single event with a stored value at a cut (12-bit
+mantissa, DeepTau in steps of 1/256) or, for Mu17_Mu8_DZ, the `hltMuon_dZ` stand-in for the candidate vz: 4 events in
+DY and 14 in tt over 25 paths (89,602 / 51,403 bit decisions). The b-tag paths agree to 84-87% in tt, as in
+v2 signal.
 
 ## Menu-tools changes
 

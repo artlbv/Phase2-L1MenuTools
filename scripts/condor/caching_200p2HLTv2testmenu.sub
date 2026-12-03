@@ -1,0 +1,28 @@
+# Chunked caching of configs/V50nano/cache_objects/caching_200p2_HLTv2test_hltmenu.yaml (V50nano_200p2HLTv2testmenu,
+# Fall26 test nano DY and tt, 50 files each): 5 files per job, 10 jobs per sample.
+# Output: $MENU_TOOLS_CACHE/V50nano_200p2HLTv2testmenu/chunks/. Submit from the checkout, with the EOS submit pool:
+#   export _myschedd_POOL=eossubmit _condor_CONDOR_HOST="tweetybird04.cern.ch, tweetybird03.cern.ch"
+#   condor_submit scripts/condor/caching_200p2HLTv2testmenu.sub joblist=<file with "DYLL_M50 0">   # one test chunk
+#   condor_submit scripts/condor/caching_200p2HLTv2testmenu.sub                                   # all (jobs.txt)
+# Then: merge_chunks.py and make_hlt_emu_ht.py (see the caching config).
+checkout       = $ENV(PWD)
+if ! defined extra
+  extra =
+endif
+if ! defined logtag
+  logtag =
+endif
+logdir         = /eos/home-a/alobanov/SWAN_projects/L1TML/topo-hackathon-2026/projects/hlt-extension/condor_logs
+fpj            = 5
+executable     = /eos/home-a/alobanov/SWAN_projects/L1TML/topo-hackathon-2026/scripts/condor/job.sh
+arguments      = /bin/bash $(checkout)/scripts/condor/menu_job.sh $(checkout) cache_objects configs/V50nano/cache_objects/caching_200p2_HLTv2test_hltmenu.yaml --samples $(sample) --files-per-job $(fpj) --job $(job) $(extra)
+output         = $(logdir)/cache200p2HLTv2testmenu_$(sample)$(logtag).$(job).out
+error          = $(logdir)/cache200p2HLTv2testmenu_$(sample)$(logtag).$(job).err
+log            = $(logdir)/cache200p2HLTv2testmenu.log
+request_cpus   = 1
+request_memory = 3000
++JobFlavour    = "microcentury"
+if ! defined joblist
+  joblist = scripts/condor/caching_200p2HLTv2testmenu_jobs.txt
+endif
+queue sample, job from $(joblist)
