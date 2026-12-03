@@ -1,0 +1,16 @@
+# MET rate vs threshold on the Spring24 minimum bias (2M events, V50nano_170pre6HLTv2mu): L1 PUPPI MET (and ML MET)
+# vs the HLT type-1 PUPPI MET (what HLT_PFPuppiMETTypeOne140_PFPuppiMHT140 cuts on) and the raw HLT PUPPI MET. Offline MET is not in the
+# minimum-bias nano (offline tables only in the DY/tt side runs; v3 production).
+#   rate_plots configs/V50nano/rate_plots/met_l1_hlt.yaml --version V50nano_170pre6HLTv2mu
+METRatesL1HLT:
+  sample: MinBias
+  version: V50nano
+  test_objects:
+    - L1puppiMET:default
+    - L1puppiMLMET:default
+    - hltPFPuppiMET:default
+    - hltPFPuppiMETRaw:default
+  binning:
+    min: 50
+    max: 500
+    step: 10

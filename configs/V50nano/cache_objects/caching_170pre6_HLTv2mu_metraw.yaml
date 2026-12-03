@@ -1,0 +1,11 @@
+# Raw (uncorrected) HLT PUPPI MET of the p2nano v2 MinBias sample, for the L1 vs HLT MET rate plot
+# (configs/V50nano/rate_plots/met_l1_hlt.yaml): same files and sorted order as V50nano_170pre6HLTv2(mu).
+#   condor_submit scripts/condor/caching_170pre6HLTv2mu_metraw_minbias.sub, then
+#   python3 menu_tools/caching/merge_chunks.py configs/V50nano/cache_objects/caching_170pre6_HLTv2mu_metraw.yaml \
+#       --files-per-job 15 --samples MinBias
+V50nano_170pre6HLTv2mu:
+  MinBias:
+    ntuple_path: /eos/cms/store/group/dpg_trigger/comm_trigger/L1Trigger/alobanov/phase2/menu/ntuples/Spring24/170pre6/MinBias_TuneCP5_14TeV-pythia8/P2Nano_L1HLT_noSel_v2/*/*/p2nano_*.root
+    trees_branches:
+      Events:
+        hltPFPuppiMETRaw: "all"

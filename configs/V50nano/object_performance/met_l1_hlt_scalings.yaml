@@ -1,0 +1,25 @@
+# MET scalings (90% point vs Gen MET, tt) for L1 PUPPI MET / ML MET and the HLT type-1 PUPPI MET, from the same events,
+# for the L1 vs HLT MET rate plot vs offline-equivalent threshold (rate_plots/met_l1_hlt.yaml).
+#   object_performance configs/V50nano/object_performance/met_l1_hlt_scalings.yaml --version V50nano_170pre6HLTv2offFull
+MET_90perc_L1HLT:
+  sample: TT
+  version: V50nano
+  reference_object:
+    object: "GenMET"
+    x_arg: "pt"
+    label: "Gen MET"
+  test_objects:
+    L1puppiMET:default: "pt"
+    L1puppiMLMET:default: "pt"
+    hltPFPuppiMET:default: "pt"
+    hltPFPuppiMETRaw:default: "pt"
+  thresholds: [100, 125, 150, 175, 200]
+  xlabel: "Gen. MET (GeV)"
+  ylabel: "Trigger Efficiency (<threshold> GeV)"
+  scalings:
+    method: "naive"
+    threshold: 0.90
+  binning:
+    min: 0
+    max: 500
+    step: 20
