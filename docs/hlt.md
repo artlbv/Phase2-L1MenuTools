@@ -14,6 +14,7 @@ objects, the HLT objects, and the per-event L1 seed (`L1_p*_final`) and HLT path
 | L1 seed / HLT path efficiency from the trigger bits | `path_efficiency` block | [object-performance: path efficiencies](object-performance.md#l1-seed-and-hlt-path-efficiencies) |
 | HLT and L1 bit rate tables (with event counts and Garwood intervals) | `rate_table configs/V50nano/rate_table/hlt_bits_cfg.yml` | [rate_table: HLT objects and trigger bits](rate_table.md#scalings-hlt-objects-and-trigger-bits) |
 | Per HLT path: L1, HLT and L1·HLT rate / efficiency | `hlt_paths configs/V50nano/rate_table/hlt_paths.yml` | [rate_table: HLT paths](rate_table.md#hlt-paths-l1-hlt-and-l1hlt) |
+| L1 vs HLT MET / HT: rates vs online and offline-equivalent threshold, L1 AND HLT, rate vs efficiency with independent L1 and HLT thresholds | `scripts/hlt/plot_met_*.py`, `scripts/hlt/plot_ht_rate_vs_eff_2d.py` | [below](#l1-vs-hlt-met-and-ht) |
 | **HLT path emulation**: HLT paths as rate-table seeds built from the nano objects, so thresholds and IDs can be changed | `scripts/hlt/` and the generated configs | below and [README_hlt_menu_generated](../configs/V50nano/rate_table/README_hlt_menu_generated.md) |
 
 Conventions: quote HLT rates with their event count (one minimum-bias event of the 2M Spring24 sample = 15.5 Hz),
@@ -54,6 +55,23 @@ rerun steps 1–2 there and regenerate.
 
 **Limitation:** the HLT L1-matching filters match to the trigger objects of the fired P2GT algorithm, which the nano
 does not store; the emulation rebuilds them from `L1GTgmtTkMuon` with the algorithm's cuts (from `gt_menu.json`).
+
+## L1 vs HLT MET and HT
+
+Minimum-bias rate (Spring24, 2M events) against tt efficiency for the L1 and HLT MET / HT, alone and as L1 AND HLT. The
+offline-equivalent thresholds use 90% scalings vs gen on the same tt events:
+`object_performance configs/V50nano/object_performance/{met,ht}_l1_hlt_scalings.yaml --version V50nano_170pre6HLTv2offFull`.
+
+| Script | Plot |
+|---|---|
+| `scripts/hlt/plot_met_rates_l1_hlt.py` | MET rate vs online and offline-equivalent threshold |
+| `scripts/hlt/plot_met_rates_l1_and_hlt.py` | L1 AND HLT MET at the same offline-equivalent threshold |
+| `scripts/hlt/plot_met_rate_vs_eff.py` | rate vs efficiency, common offline-equivalent threshold |
+| `scripts/hlt/plot_met_rate_vs_eff_2d.py` | rate vs efficiency, L1 and HLT thresholds scanned independently (best pair at each rate) |
+| `scripts/hlt/plot_ht_rate_vs_eff_2d.py [--gen-cuts 300] [--inverted]` | the same for HT (L1 seeded-cone HT, HLT HT of HLT_PFPuppiHT1070) |
+
+Outputs: `outputs/V50nano_170pre6HLTv2mu/object_performance/rates/`. Results and the diagnosis of the large HLT
+minimum-bias tails: hackathon repo, `results/hlt_met_ht/README.md`.
 
 ## Rate-table features added for HLT
 

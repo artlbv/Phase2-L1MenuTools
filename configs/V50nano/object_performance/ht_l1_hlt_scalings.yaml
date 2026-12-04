@@ -1,0 +1,29 @@
+# HT scalings (90% point vs gen HT, tt) for the L1 seeded-cone PUPPI HT and the HLT PUPPI HT
+# (JEC-corrected jets pT > 30, |eta| < 2.4, as HLT_PFPuppiHT1070), from the same events, for the L1 vs HLT HT
+# rate vs efficiency scan (scripts/hlt/plot_ht_rate_vs_eff_2d.py).
+#   object_performance configs/V50nano/object_performance/ht_l1_hlt_scalings.yaml --version V50nano_170pre6HLTv2offFull
+HT_90perc_L1HLT:
+  sample: TT
+  version: V50nano
+  reference_object:
+    object: "GenJet"
+    x_arg: "pt"
+    label: "Gen HT"
+    trafo: "HT"
+    cuts:
+      object:
+        - "abs({eta}) < 2.4"
+        - "{pt} > 30"
+  test_objects:
+    L1puppiJetSC4sums:HT: "pt"
+    hltPuppiJetCorrSums:HT: "pt"
+  thresholds: [250, 300, 350, 400, 450, 500]
+  xlabel: "Gen. HT (GeV)"
+  ylabel: "Trigger Efficiency (<threshold> GeV)"
+  scalings:
+    method: "naive"
+    threshold: 0.90
+  binning:
+    min: 0
+    max: 1000
+    step: 20
