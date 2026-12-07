@@ -101,6 +101,12 @@ class EfficiencyPlotter(Plotter):
             frameon=False,
             title=legend_title(self.cfg.sample_label),
             title_fontsize=18,
+            # optional `legend_fontsize` of the plot config (long seed labels)
+            **(
+                {"fontsize": self.cfg.config_dict["legend_fontsize"]}
+                if "legend_fontsize" in self.cfg.config_dict
+                else {}
+            ),
         )
         ax.set_xlabel(rf"{self.cfg.xlabel}")
         ylabel = self.cfg.ylabel.replace("<threshold>", str(self.threshold))
@@ -199,7 +205,20 @@ class EfficiencyPlotter(Plotter):
         """
         Efficiency / turn-on plots.
         """
-        fig, ax = self._create_new_plot()
+        ratio = self.cfg.ratio
+        if ratio is None:
+            fig, ax = self._create_new_plot()
+        else:
+            fig, (ax, rx) = plt.subplots(
+                2,
+                1,
+                figsize=(10, 12),
+                sharex=True,
+                gridspec_kw={"height_ratios": [3, 1.2], "hspace": 0.05},
+            )
+            hep.cms.label(
+                ax=ax, **cms_label_kwargs(getattr(self, "version", ""), self.pu_value)
+            )
         xbins = self.turnon_collection.bins
         xbins = 0.5 * (xbins[1:] + xbins[:-1])
 
@@ -225,6 +244,8 @@ class EfficiencyPlotter(Plotter):
 
         self._style_plot(fig, ax)
         ax.set_ylim(0, 1.1)
+        if ratio is not None:
+            self._plot_ratio_panel(ax, rx, xbins, ratio)
 
         # Save figure
         plot_fname = f"{self.plot_name}_{self.threshold}_{self.version}"
@@ -243,6 +264,44 @@ class EfficiencyPlotter(Plotter):
             )
 
         plt.close()
+
+    @utils.ignore_warnings
+    def _plot_ratio_panel(self, ax, rx, xbins, ratio: dict) -> None:
+        """Lower panel: efficiency of each curve divided by that of `ratio["to"]`.
+
+        Bins where the `to` efficiency is below `min_eff` (the turn-on region,
+        where the ratio is noise) are left empty. Error: binomial on the curve's
+        numerator as a subset of the `to` numerator, sqrt(r (1 - r) / n_to), exact for
+        nested selections (e.g. a tighter L1 seed with the same HLT requirement) and
+        conservative otherwise.
+        """
+        hists = self.turnon_collection.hists
+        to = ratio["to"]
+        if to not in hists:
+            curves = [k for k in hists if k != "ref"]
+            raise KeyError(f"ratio: curve {to} not in the plot (curves: {curves})")
+        e0, _ = self.turnon_collection.get_efficiency(to)
+        n0 = hists[to][0].astype(float)
+        keys = ratio["curves"] or [k for k in hists if k not in ("ref", to)]
+        # colors as in the upper panel
+        colors = {line.get_label(): line.lines[0].get_color() for line in ax.containers}
+        for key in keys:
+            e, _ = self.turnon_collection.get_efficiency(key)
+            r = np.divide(e, e0, out=np.full_like(e, np.nan), where=e0 > ratio["min_eff"])
+            err = np.sqrt(np.clip(r * (1 - r), 0, None) / np.maximum(n0, 1))
+            label = self.turnon_collection.curve_label(key)
+            style = {"marker": "o", **self._extra_style(key)}
+            style.setdefault("color", colors.get(label))
+            style.pop("markersize", None)
+            rx.errorbar(xbins, r, yerr=err, capsize=2, markersize=5, ls="none", **style)
+        rx.axhline(1, ls=":", c="k")
+        rx.axvline(self.threshold, ls=":", c="k")
+        if ratio["ylim"]:
+            rx.set_ylim(*ratio["ylim"])
+        rx.set_ylabel(ratio["label"])
+        rx.set_xlabel(ax.get_xlabel())
+        ax.set_xlabel("")
+        rx.tick_params(direction="in")
 
     @utils.ignore_warnings
     def _plot_iso_vs_efficiency_curve(self):

@@ -33,6 +33,21 @@ L1gmtTkMuon:
       cuts:
         inclusive:
           - "({hwQual}>>3)&1 == 1"
+    # Relative isolation from the 6-bit GT isolation word, iso = min(hwIsoSum >> 3, 63) / 4 GeV
+    # (hwIsoSum: LSB 1/32 GeV; the iso / relIso branches saturate at 15.75 GeV), divided by pT.
+    # Working points of the hackathon report (results/muon_iso/README.md, sections 19-21).
+    VLooseRelIso0p25:
+      label: "TkMuon, VLoose ID, rel. iso < 0.25"
+      cuts:
+        inclusive:
+          - "({hwQual}>>0)&1 == 1"
+          - "np.minimum({hwIsoSum} // 8, 63) / 4 / {pt} < 0.25"
+    LooseRelIso0p25:  # <= 0.2503: the section 19 cut that keeps every IsoMu24 event
+      label: "TkMuon, Loose ID, rel. iso ≤ 0.25"
+      cuts:
+        inclusive:
+          - "({hwQual}>>1)&1 == 1"
+          - "np.minimum({hwIsoSum} // 8, 63) / 4 / {pt} <= 0.25031"
     Dynamic:
       label: "TkMuon, Dynamic ID"
       cuts:

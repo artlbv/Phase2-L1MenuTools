@@ -102,23 +102,43 @@ class PerformancePlotConfig(BasePlotConfig):
         return field.lower() if field else None
 
     @property
-    def l1_seed(self) -> Optional[dict[str, Any]]:
-        """Optional L1 seed requirement for HLT test objects.
+    def l1_seed(self) -> Optional[list[dict[str, Any]]]:
+        """Optional L1 seed requirement(s) for HLT test objects.
 
-        For the combined L1 x HLT efficiency.
-
-        Normalised form of the `l1_seed` block (see docs/object-performance.md):
-            {"objects": [{"object": str, "threshold": float | {region: float},
+        For the combined L1 x HLT efficiency (docs/object-performance.md). Either one
+        `l1_seed` block or a list `l1_seeds` of named blocks (one set of curves per
+        seed, e.g. to compare seed options). Normalised to a list of
+            {"name": str | None,             # None for the single `l1_seed` block
+             "objects": [{"object": str, "threshold": float | {region: float},
                           "match_dR": float | None}, ...],   # OR of these L1 conditions
              "apply_to": list[str] | None,     # None: all hlt* test objects
-             "label": str | None}
+             "label": str | None,
+             "curves": list[str],              # subset of ["seed", "combined"]
+             "style": dict}                    # matplotlib kwargs of the seed's curves
         The single-object shorthand (`object` / `threshold` / `match_dR` at the top
-        level of the block) is converted to a one-element `objects` list. None if no
-        `l1_seed` is set.
+        level of a block) is converted to a one-element `objects` list. None if no
+        seed is set.
         """
-        block = self._cfg.get("l1_seed")
-        if not block:
+        single, multi = self._cfg.get("l1_seed"), self._cfg.get("l1_seeds")
+        if single and multi:
+            raise ValueError(f"{self.plot_name}: give either `l1_seed` or `l1_seeds`")
+        if single:
+            return [self._norm_l1_seed_block(single, None)]
+        if not multi:
             return None
+        blocks = []
+        for b in multi:
+            if not b.get("name") or ":" in str(b["name"]):
+                raise ValueError(
+                    f"l1_seeds of {self.plot_name}: every seed needs a `name` without ':'"
+                )
+            blocks.append(self._norm_l1_seed_block(b, str(b["name"])))
+        names = [b["name"] for b in blocks]
+        if len(set(names)) != len(names):
+            raise ValueError(f"l1_seeds of {self.plot_name}: duplicate names {names}")
+        return blocks
+
+    def _norm_l1_seed_block(self, block: dict, name: Optional[str]) -> dict[str, Any]:
         if "objects" in block:
             if any(k in block for k in ("object", "threshold", "match_dR")):
                 raise ValueError(
@@ -152,7 +172,61 @@ class PerformancePlotConfig(BasePlotConfig):
         apply_to = block.get("apply_to")
         if isinstance(apply_to, str):
             apply_to = [apply_to]
-        return {"objects": norm, "apply_to": apply_to, "label": block.get("label")}
+        curves = block.get("curves", ["seed", "combined"])
+        if isinstance(curves, str):
+            curves = [curves]
+        if not set(curves) <= {"seed", "combined"} or not curves:
+            raise ValueError(
+                f"l1_seed of {self.plot_name}: curves must be a subset of "
+                f"[seed, combined], got {curves}"
+            )
+        return {
+            "name": name,
+            "objects": norm,
+            "apply_to": apply_to,
+            "label": block.get("label"),
+            "curves": list(curves),
+            "style": dict(block.get("style", {})),
+        }
+
+    @property
+    def reference_all_objects(self) -> bool:
+        """`reference_object.all_objects: True`: every reference object passing the
+        `object` cuts counts (e.g. both muons of DY), not only the leading one; the
+        `event` cuts are then applied per object."""
+        return bool(self._cfg["reference_object"].get("all_objects", False))
+
+    @property
+    def reference_match_to(self) -> Optional[dict[str, Any]]:
+        """`reference_object.match_to`: keep only reference objects within `dR` of an
+        object of another collection passing `cuts` (e.g. offline muons matched to
+        prompt generator muons). {"object": str, "cuts": list[str], "dR": float}."""
+        m = self._cfg["reference_object"].get("match_to")
+        if not m:
+            return None
+        if "object" not in m or "dR" not in m:
+            raise ValueError(
+                f"reference_object.match_to of {self.plot_name} needs `object` and `dR`"
+            )
+        return {"object": m["object"], "cuts": list(m.get("cuts", [])), "dR": float(m["dR"])}
+
+    @property
+    def ratio(self) -> Optional[dict[str, Any]]:
+        """Optional lower ratio panel of a turn-on: `ratio: {to: <curve key>,
+        curves: [<curve keys>] (default: all others), min_eff: <mask bins where the
+        `to` curve is below>, ylim: [lo, hi], label: str}`."""
+        r = self._cfg.get("ratio")
+        if not r:
+            return None
+        if "to" not in r:
+            raise ValueError(f"ratio of {self.plot_name} needs `to` (a curve key)")
+        return {
+            "to": r["to"],
+            "curves": r.get("curves"),
+            "min_eff": float(r.get("min_eff", 0.0)),
+            "ylim": r.get("ylim"),
+            "label": r.get("label", "Ratio"),
+        }
 
     @property
     def split_by(self) -> Optional[SplitConfig]:

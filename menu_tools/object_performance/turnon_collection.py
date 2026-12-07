@@ -99,6 +99,10 @@ class ArrayLoader:
         """
         self._load_ref_branches()
         self._load_test_branches()
+        if (m := self.cfg_plot.reference_match_to) is not None:
+            self.turnon_collection.ak_arrays["ref_match"] = (
+                self._load_array_from_parquet(m["object"])
+            )
 
 
 class TurnOnCollection:
@@ -126,10 +130,10 @@ class TurnOnCollection:
         # Curves that are not a configured test object (`l1_seed`):
         # key -> {"label", "style"}
         self.extra_curves: dict[str, dict[str, Any]] = {}
-        # `l1_seed`: per reference object ([event][ref]), matched to an L1 seed object
-        # passing the L1 threshold / matched to an L1 seed object at all
-        self.l1_seed_pass = None
-        self.l1_seed_matched = None
+        # `l1_seed`: per seed block index and reference object ([event][ref]), matched
+        # to an L1 seed object passing the L1 threshold / matched to one at all
+        self.l1_seed_pass: dict[int, Any] = {}
+        self.l1_seed_matched: dict[int, Any] = {}
         # `split_by`: per category, histograms with the structure of `hists`
         # (reference objects of that category only), and the category value of each
         # reference object ([event][ref], flat after `_skim`)
@@ -311,14 +315,31 @@ class TurnOnCollection:
 
         ref_object_cuts = self.cfg_plot.reference_object_cuts
         self._apply_list_of_reference_cuts(ref_object_cuts)
+        self._apply_reference_match_to()
 
         if self.cfg_plot.reference_trafo:
             # In this case each event is reduced to a single value already
             return None
 
-        self._select_highest_pt_ref_object()
+        if not self.cfg_plot.reference_all_objects:
+            self._select_highest_pt_ref_object()
         ref_event_cuts = self.cfg_plot.reference_event_cuts
         self._apply_list_of_reference_cuts(ref_event_cuts)
+
+    def _apply_reference_match_to(self) -> None:
+        """`reference_object.match_to`: keep the reference objects within dR of an
+        object of `ak_arrays["ref_match"]` passing the match_to cuts."""
+        m = self.cfg_plot.reference_match_to
+        if m is None:
+            return
+        other = self.ak_arrays.pop("ref_match")
+        for cut in m["cuts"]:
+            cut = re.sub(CUT_FIELD_RE, r"other['\1']", cut)
+            other = other[eval(cut)]
+        other = ak.with_name(other, "Momentum4D")
+        r, o = ak.unzip(ak.cartesian([self.ak_arrays["ref"], other], nested=True))
+        close = ak.fill_none(ak.any(o.deltaR(r) < m["dR"], axis=-1), False)
+        self.ak_arrays["ref"] = ak.with_name(self.ak_arrays["ref"][close], "Momentum4D")
 
     def _apply_object_cuts(self, obj: Object, key: str) -> None:
         """Applies the configured cuts of `obj` to `self.ak_arrays[key]`."""
@@ -440,43 +461,65 @@ class TurnOnCollection:
     # ------------------------------------------------------------------------------------------
     @property
     def l1_seed_objects(self) -> list[tuple[Object, Any, float]]:
-        """(L1 object, online pT threshold, match_dR) of each OR-ed L1 seed
-        condition.
+        """(L1 object, online pT threshold, match_dR) of every L1 seed condition, over
+        all seed blocks in order (`l1_seed_block_of` gives the block of each).
         """
-        seed = self.cfg_plot.l1_seed
-        if seed is None:
-            return []
-        out = []
-        for o in seed["objects"]:
-            obj = Object(o["object"], self.cfg_plot.version_for_objects)
-            thr = o["threshold"]
-            if isinstance(thr, dict):
-                unknown = set(thr) - set(obj.eta_ranges)
-                if unknown:
-                    raise ValueError(
-                        f"l1_seed: threshold regions {sorted(unknown)} are not eta "
-                        f"ranges of {obj}"
-                    )
-            match_dR = o["match_dR"] if o["match_dR"] is not None else obj.match_dR
-            out.append((obj, thr, match_dR))
-        return out
+        return [o for _, o in self._l1_seed_conditions()]
 
     @property
-    def l1_seeded_test_objects(self) -> list[str]:
-        """Keys (str(Object)) of the test objects that get the L1 seed requirement."""
-        seed = self.cfg_plot.l1_seed
-        if seed is None:
+    def l1_seed_block_of(self) -> list[int]:
+        """Index of the seed block of each entry of `l1_seed_objects`."""
+        return [i for i, _ in self._l1_seed_conditions()]
+
+    def _l1_seed_conditions(self) -> list[tuple[int, tuple[Object, Any, float]]]:
+        blocks = self.cfg_plot.l1_seed
+        if blocks is None:
             return []
+        out = []
+        for ib, block in enumerate(blocks):
+            for o in block["objects"]:
+                obj = Object(o["object"], self.cfg_plot.version_for_objects)
+                thr = o["threshold"]
+                if isinstance(thr, dict):
+                    unknown = set(thr) - set(obj.eta_ranges)
+                    if unknown:
+                        raise ValueError(
+                            f"l1_seed: threshold regions {sorted(unknown)} are not eta "
+                            f"ranges of {obj}"
+                        )
+                match_dR = o["match_dR"] if o["match_dR"] is not None else obj.match_dR
+                out.append((ib, (obj, thr, match_dR)))
+        return out
+
+    def _seeded_test_objects(self, block: dict) -> list[str]:
         names = [str(obj) for obj, _ in self.test_objects]
-        if seed["apply_to"] is None:
+        if block["apply_to"] is None:
             return [n for n in names if is_hlt_object(n)]
         keys = [
-            str(Object(k, self.cfg_plot.version_for_objects)) for k in seed["apply_to"]
+            str(Object(k, self.cfg_plot.version_for_objects)) for k in block["apply_to"]
         ]
         for k in keys:
             if k not in names:
                 raise ValueError(f"l1_seed: apply_to object {k} is not a test object")
         return keys
+
+    @property
+    def l1_seeded_test_objects(self) -> list[str]:
+        """Keys (str(Object)) of the test objects that get the L1 seed requirement
+        (of the first seed block)."""
+        blocks = self.cfg_plot.l1_seed
+        if blocks is None:
+            return []
+        return self._seeded_test_objects(blocks[0])
+
+    @staticmethod
+    def l1_seed_curve_keys(name: Optional[str]) -> tuple[str, str]:
+        """(key of the seed-alone curve, suffix of the combined curves) of a seed
+        block: `L1seed` / `+L1seed` for the single `l1_seed`, `L1seed:<name>` /
+        `+L1seed:<name>` for a named block of `l1_seeds`."""
+        if name is None:
+            return L1SEED_KEY, L1SEED_SUFFIX
+        return f"{L1SEED_KEY}:{name}", f"{L1SEED_SUFFIX}:{name}"
 
     @staticmethod
     def _l1_seed_key(i: int, obj: Object) -> str:
@@ -502,28 +545,33 @@ class TurnOnCollection:
 
     def _load_l1_seed_arrays(self) -> None:
         loader = ArrayLoader(self, self.cfg_plot)
+        cache: dict[str, Any] = {}  # one read per collection, shared by the conditions
         for i, (obj, _, _) in enumerate(self.l1_seed_objects):
-            self.ak_arrays[self._l1_seed_key(i, obj)] = loader._load_array_from_parquet(
-                obj.nano_obj_name
-            )
+            name = obj.nano_obj_name
+            if name not in cache:
+                cache[name] = loader._load_array_from_parquet(name)
+            self.ak_arrays[self._l1_seed_key(i, obj)] = cache[name]
 
     def _apply_l1_seed_cuts(self) -> None:
         for i, (obj, _, _) in enumerate(self.l1_seed_objects):
             self._apply_object_cuts(obj, self._l1_seed_key(i, obj))
 
     def _match_l1_seed_to_ref(self) -> None:
-        """Per reference object: is an L1 seed object within match_dR that passes the
-        L1 threshold (`l1_seed_pass`), and is any L1 seed object within match_dR
-        (`l1_seed_matched`)?
+        """Per seed block and reference object: is an L1 seed object within match_dR
+        that passes the L1 threshold (`l1_seed_pass[block]`), and is any L1 seed object
+        within match_dR (`l1_seed_matched[block]`)?
 
         `any` L1 object passing within dR: for a single threshold this is the same as
         taking the highest-pT L1 object within dR (as `_match_test_to_ref`) and cutting
-        on it. The seed conditions of `l1_seed.objects` are OR-ed. Needs the reference
+        on it. The conditions of a block's `objects` are OR-ed. Needs the reference
         cuts applied before.
         """
         ref = self.ak_arrays["ref"]
-        passed = matched = None
-        for i, (obj, thr, match_dR) in enumerate(self.l1_seed_objects):
+        passed: dict[int, Any] = {}
+        matched: dict[int, Any] = {}
+        for i, ((obj, thr, match_dR), ib) in enumerate(
+            zip(self.l1_seed_objects, self.l1_seed_block_of)
+        ):
             key = self._l1_seed_key(i, obj)
             l1 = self.ak_arrays[key]
             l1 = ak.with_name(
@@ -535,18 +583,20 @@ class TurnOnCollection:
             in_dR = t.deltaR(r) < match_dR
             p = ak.fill_none(ak.any(in_dR & t["l1seed_pass"], axis=-1), False)
             m = ak.fill_none(ak.any(in_dR, axis=-1), False)
-            passed = p if passed is None else (passed | p)
-            matched = m if matched is None else (matched | m)
+            passed[ib] = p if ib not in passed else (passed[ib] | p)
+            matched[ib] = m if ib not in matched else (matched[ib] | m)
             del self.ak_arrays[key]  # not needed anymore
         self.l1_seed_pass = passed
         self.l1_seed_matched = matched
 
-    def _l1_seed_label(self) -> str:
-        seed = self.cfg_plot.l1_seed
-        if seed["label"]:
-            return seed["label"]
+    def _l1_seed_label(self, ib: int = 0) -> str:
+        block = self.cfg_plot.l1_seed[ib]
+        if block["label"]:
+            return block["label"]
         parts = []
-        for obj, thr, _ in self.l1_seed_objects:
+        for (obj, thr, _), jb in zip(self.l1_seed_objects, self.l1_seed_block_of):
+            if jb != ib:
+                continue
             if isinstance(thr, dict):
                 thr_str = (
                     " / ".join(f"{v:g}" for v in thr.values())
@@ -560,52 +610,76 @@ class TurnOnCollection:
         return " OR ".join(parts)
 
     def _skim_l1_seed_hists(self, ref_all, ref_mask=None, hists=None) -> None:
-        """Histograms of the `l1_seed` curves (see docs/object-performance.md):
-        `L1seed`: reference objects matched to an L1 seed object passing the L1
-        threshold (independent of the HLT threshold); `<hlt test object>+L1seed`:
-        reference objects passing the HLT test object's numerator AND the L1 seed
-        requirement, with the HLT test object's denominator. `ref_mask` and `hists`
-        as in `_skim_to_hists_dR_matched`."""
+        """Histograms of the `l1_seed` curves (see docs/object-performance.md), per
+        seed block: `L1seed[:<name>]`: reference objects matched to an L1 seed object
+        passing the L1 threshold (independent of the HLT threshold);
+        `<hlt test object>+L1seed[:<name>]`: reference objects passing the HLT test
+        object's numerator AND the L1 seed requirement, with the HLT test object's
+        denominator. `ref_mask` and `hists` as in `_skim_to_hists_dR_matched`."""
         hists = self.hists if hists is None else hists
-        seed_label = self._l1_seed_label()
         ref_vals = self._masked(
             self.ak_arrays["ref"][self.cfg_plot.reference_field], ref_mask
         )
-        seed_pass = self._masked(self.l1_seed_pass, ref_mask)
 
         def _hist(arr):
             arr = self._remove_inner_nones_zeros(arr)
             return np.histogram(self._flatten_array(arr, ak_to_np=True), bins=self.bins)
 
-        hists[L1SEED_KEY] = _hist(ref_vals[seed_pass])
-        if self.threshold >= 0 and not self.cfg_plot.matching_and_threshold:
-            hists["ref"][L1SEED_KEY] = _hist(
-                ref_vals[self._masked(self.l1_seed_matched, ref_mask)]
-            )
-        else:
-            hists["ref"][L1SEED_KEY] = np.histogram(
-                self._flatten_array(ref_all, ak_to_np=True), bins=self.bins
-            )
-        self.extra_curves[L1SEED_KEY] = {
-            "label": f"L1 seed: {seed_label}",
-            "style": {"marker": "s"},
-        }
-
         labels = {str(obj): obj.plot_label for obj, _ in self.test_objects}
-        for key in self.l1_seeded_test_objects:
-            sel_hlt = ak.fill_none(
-                self._masked(self.numerators["test"][key], ref_mask) >= self.threshold,
-                False,
-            )
-            numerator = self._masked(self.numerators["ref"][key], ref_mask)[
-                sel_hlt & seed_pass
-            ]
-            hists[key + L1SEED_SUFFIX] = _hist(numerator)
-            hists["ref"][key + L1SEED_SUFFIX] = hists["ref"][key]
-            self.extra_curves[key + L1SEED_SUFFIX] = {
-                "label": f"{labels[key]} $\\wedge$ L1 seed",
-                "style": {"marker": "^", "markerfacecolor": "none", "markersize": 10},
-            }
+        blocks = self.cfg_plot.l1_seed
+        for ib, block in enumerate(blocks):
+            seed_label = self._l1_seed_label(ib)
+            seed_key, suffix = self.l1_seed_curve_keys(block["name"])
+            seed_pass = self._masked(self.l1_seed_pass[ib], ref_mask)
+            named = block["name"] is not None
+
+            if "seed" in block["curves"]:
+                hists[seed_key] = _hist(ref_vals[seed_pass])
+                if self.threshold >= 0 and not self.cfg_plot.matching_and_threshold:
+                    hists["ref"][seed_key] = _hist(
+                        ref_vals[self._masked(self.l1_seed_matched[ib], ref_mask)]
+                    )
+                else:
+                    hists["ref"][seed_key] = np.histogram(
+                        self._flatten_array(ref_all, ak_to_np=True), bins=self.bins
+                    )
+                self.extra_curves[seed_key] = {
+                    "label": f"L1 seed: {seed_label}",
+                    "style": {"marker": "s", **block["style"]},
+                }
+
+            if "combined" not in block["curves"]:
+                continue
+            seeded = self._seeded_test_objects(block)
+            for key in seeded:
+                sel_hlt = ak.fill_none(
+                    self._masked(self.numerators["test"][key], ref_mask)
+                    >= self.threshold,
+                    False,
+                )
+                numerator = self._masked(self.numerators["ref"][key], ref_mask)[
+                    sel_hlt & seed_pass
+                ]
+                hists[key + suffix] = _hist(numerator)
+                hists["ref"][key + suffix] = hists["ref"][key]
+                if named:
+                    # comparison of seeds: the seed is the curve's identity (the HLT
+                    # object is named only if the block seeds several)
+                    label = (
+                        seed_label
+                        if len(seeded) == 1
+                        else f"{seed_label} $\\wedge$ {labels[key]}"
+                    )
+                    style = {"marker": "o", **block["style"]}
+                else:
+                    label = f"{labels[key]} $\\wedge$ L1 seed"
+                    style = {
+                        "marker": "^",
+                        "markerfacecolor": "none",
+                        "markersize": 10,
+                        **block["style"],
+                    }
+                self.extra_curves[key + suffix] = {"label": label, "style": style}
 
     def curve_label(self, key: str) -> str:
         """Legend label of a curve in `hists`.

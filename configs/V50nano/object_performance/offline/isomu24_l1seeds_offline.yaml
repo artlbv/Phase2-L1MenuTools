@@ -1,0 +1,162 @@
+# L1 x HLT IsoMu24 efficiency against offline muons for L1 single-muon seed options (hackathon report results/muon_iso,
+# sections 19-21): today's SingleTkMuon22 (VLoose) and tighter seeds with ID and / or GT relative isolation.
+#   object_performance configs/V50nano/object_performance/offline/isomu24_l1seeds_offline.yaml --version V50nano_170pre6HLTv2offFull
+# (needs hltMuonCand in V50nano_170pre6HLTv2offFull: production/p2nano_v2/offline_test/cache_muoncand.sub in the hackathon repo)
+#
+# Reference: every offline muon with the cut-based Medium ID and |eta| < 2.4 (all_objects: both DY muons), matched within
+#   dR < 0.1 to a prompt generator muon (status 1, isPrompt or isDirectPromptTauDecayProduct).
+# HLT: the IsoMu24 L3 candidate (hltMuonCand:IsoMu24, pT >= 24 and the four isolation filters) within dR < 0.1 of the offline
+#   muon. Matching the candidate, not the event bit, avoids crediting the other muon of the event (the bit_sel() pitfall).
+# L1: a tkMuon of the seed (ID / isolation, online pT > threshold) within dR < 0.1 of the same offline muon.
+# Seed thresholds: offline-equivalent X of SingleTkMuonX made online with the P2GT GMTTkMuon scalings,
+#   online = round((X - offset) / slope, 1): barrel (1.01, 1.04), overlap (1.09, 1.03), endcap (0.85, 1.04).
+#   X = 22: 20.2 / 20.3 / 20.3; 25.5: 23.5 / 23.7 / 23.7; 26: 24.0 / 24.2 / 24.2; 26.5: 24.5 / 24.7 / 24.7.
+# L1 rates (minimum bias, report section 19): today 17.5 kHz; the tighter seeds about 3-6 kHz.
+
+IsoMu24L1SeedsOffline_DY:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: True
+  matching_and_threshold: True
+  reference_object:
+    object: "offMuon"
+    x_arg: "pt"
+    label: "Prompt offline Medium muons"
+    all_objects: True
+    match_to:
+      object: "GenPart"
+      dR: 0.1
+      cuts:
+        - "abs({pdgId}) == 13"
+        - "{status} == 1"
+        - "(({statusFlags} & 1) > 0) | ((({statusFlags} >> 5) & 1) > 0)"
+    cuts:
+      object:
+        - "{mediumId}"
+        - "abs({eta}) < 2.4"
+  test_objects:
+    hltMuonCand:IsoMu24: "pt"
+  l1_seeds:
+    - name: today
+      object: "L1gmtTkMuon:VLoose"
+      threshold: {barrel: 20.2, overlap: 20.3, endcap: 20.3}
+      label: "today: SingleTkMuon22 (VLoose)"
+      curves: [combined]
+      style: {color: "#222222"}
+    - name: VLoose26p5
+      object: "L1gmtTkMuon:VLoose"
+      threshold: {barrel: 24.5, overlap: 24.7, endcap: 24.7}
+      label: "VLoose, SingleTkMuon26.5"
+      curves: [combined]
+      style: {color: "#8a919c"}
+    - name: Loose26
+      object: "L1gmtTkMuon:Loose"
+      threshold: {barrel: 24.0, overlap: 24.2, endcap: 24.2}
+      label: "Loose ID, SingleTkMuon26"
+      curves: [combined]
+      style: {color: "#d97706"}
+    - name: Medium25p5
+      object: "L1gmtTkMuon:Medium"
+      threshold: {barrel: 23.5, overlap: 23.7, endcap: 23.7}
+      label: "Medium ID, SingleTkMuon25.5"
+      curves: [combined]
+      style: {color: "#7b3fbf"}
+    - name: LooseIso25p5
+      object: "L1gmtTkMuon:LooseRelIso0p25"
+      threshold: {barrel: 23.5, overlap: 23.7, endcap: 23.7}
+      label: "Loose + rel. iso ≤ 0.25, SingleTkMuon25.5"
+      curves: [combined]
+      style: {color: "#0e9384"}
+    - name: VLooseIso26p5
+      object: "L1gmtTkMuon:VLooseRelIso0p25"
+      threshold: {barrel: 24.5, overlap: 24.7, endcap: 24.7}
+      label: "VLoose + rel. iso < 0.25, SingleTkMuon26.5"
+      curves: [combined]
+      style: {color: "#1d4ed8"}
+  ratio:
+    to: "hltMuonCand:IsoMu24:inclusive+L1seed:today"
+    min_eff: 0.3
+    ylim: [0.85, 1.02]
+    label: "Ratio to today"
+  legend_fontsize: 14
+  thresholds: [24]
+  xlabel: "Prompt offline Medium muon $p_T$ (GeV)"
+  ylabel: "L1 $\\times$ HLT IsoMu24 efficiency"
+  binning:
+    min: 16
+    max: 60
+    step: 1
+
+IsoMu24L1SeedsOffline_TT:
+  sample: TT
+  version: V50nano
+  match_test_to_ref: True
+  matching_and_threshold: True
+  reference_object:
+    object: "offMuon"
+    x_arg: "pt"
+    label: "Prompt offline Medium muons"
+    all_objects: True
+    match_to:
+      object: "GenPart"
+      dR: 0.1
+      cuts:
+        - "abs({pdgId}) == 13"
+        - "{status} == 1"
+        - "(({statusFlags} & 1) > 0) | ((({statusFlags} >> 5) & 1) > 0)"
+    cuts:
+      object:
+        - "{mediumId}"
+        - "abs({eta}) < 2.4"
+  test_objects:
+    hltMuonCand:IsoMu24: "pt"
+  l1_seeds:
+    - name: today
+      object: "L1gmtTkMuon:VLoose"
+      threshold: {barrel: 20.2, overlap: 20.3, endcap: 20.3}
+      label: "today: SingleTkMuon22 (VLoose)"
+      curves: [combined]
+      style: {color: "#222222"}
+    - name: VLoose26p5
+      object: "L1gmtTkMuon:VLoose"
+      threshold: {barrel: 24.5, overlap: 24.7, endcap: 24.7}
+      label: "VLoose, SingleTkMuon26.5"
+      curves: [combined]
+      style: {color: "#8a919c"}
+    - name: Loose26
+      object: "L1gmtTkMuon:Loose"
+      threshold: {barrel: 24.0, overlap: 24.2, endcap: 24.2}
+      label: "Loose ID, SingleTkMuon26"
+      curves: [combined]
+      style: {color: "#d97706"}
+    - name: Medium25p5
+      object: "L1gmtTkMuon:Medium"
+      threshold: {barrel: 23.5, overlap: 23.7, endcap: 23.7}
+      label: "Medium ID, SingleTkMuon25.5"
+      curves: [combined]
+      style: {color: "#7b3fbf"}
+    - name: LooseIso25p5
+      object: "L1gmtTkMuon:LooseRelIso0p25"
+      threshold: {barrel: 23.5, overlap: 23.7, endcap: 23.7}
+      label: "Loose + rel. iso ≤ 0.25, SingleTkMuon25.5"
+      curves: [combined]
+      style: {color: "#0e9384"}
+    - name: VLooseIso26p5
+      object: "L1gmtTkMuon:VLooseRelIso0p25"
+      threshold: {barrel: 24.5, overlap: 24.7, endcap: 24.7}
+      label: "VLoose + rel. iso < 0.25, SingleTkMuon26.5"
+      curves: [combined]
+      style: {color: "#1d4ed8"}
+  ratio:
+    to: "hltMuonCand:IsoMu24:inclusive+L1seed:today"
+    min_eff: 0.3
+    ylim: [0.85, 1.02]
+    label: "Ratio to today"
+  legend_fontsize: 14
+  thresholds: [24]
+  xlabel: "Prompt offline Medium muon $p_T$ (GeV)"
+  ylabel: "L1 $\\times$ HLT IsoMu24 efficiency"
+  binning:
+    min: 16
+    max: 60
+    step: 1

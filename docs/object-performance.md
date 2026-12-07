@@ -246,7 +246,69 @@
   * Only for matched turn-ons (`match_test_to_ref: True`), not for `iso_vs_efficiency`.
 
   Configs: `configs/V50nano/object_performance/hlt_{muon,electron,tau,jets}_l1seed.yaml` (V50nano_170pre6HLT).
-  Tests: `menu_tools/object_performance/tests/test_l1_seed.py`.
+  Tests: `menu_tools/object_performance/tests/test_l1_seed.py`, `test_l1_seeds_multi.py`.
+
+  **Comparing seeds (`l1_seeds`).** A list of named seed blocks instead of the single `l1_seed`
+  gives one set of curves per seed, e.g. to compare L1 seed options for one HLT path
+  (`configs/V50nano/object_performance/offline/isomu24_l1seeds_offline.yaml`). Each block has the
+  syntax of `l1_seed` plus `name` (curve keys `L1seed:<name>` and `<test obj>+L1seed:<name>`),
+  `curves` (subset of `[seed, combined]`, default both) and `style` (matplotlib kwargs, e.g. the
+  color). With a single seeded HLT object the legend shows only the seed label.
+
+  ```yaml
+    test_objects:
+      hltMuonCand:IsoMu24: "pt"            # the L3 candidate passing the IsoMu24 filters
+    l1_seeds:
+      - name: today
+        object: "L1gmtTkMuon:VLoose"
+        threshold: {barrel: 20.2, overlap: 20.3, endcap: 20.3}
+        label: "today: SingleTkMuon22 (VLoose)"
+        curves: [combined]
+        style: {color: "#222222"}
+      - name: VLooseIso26p5
+        object: "L1gmtTkMuon:VLooseRelIso0p25"
+        threshold: {barrel: 24.5, overlap: 24.7, endcap: 24.7}
+        ...
+    ratio:                                 # optional lower panel
+      to: "hltMuonCand:IsoMu24:inclusive+L1seed:today"
+      # curves: [...]                      # default: all other curves
+      min_eff: 0.3                         # no ratio where the `to` curve is below (turn-on)
+      ylim: [0.85, 1.02]
+      label: "Ratio to today"
+    legend_fontsize: 14                    # optional, for long labels
+  ```
+
+  The ratio error is binomial with the `to` numerator as the trials, sqrt(r (1 - r) / n_to): exact when
+  the curve's numerator is a subset of the `to` numerator (a tighter seed with the same HLT
+  requirement), conservative otherwise.
+
+  **Reference options for offline references.** `reference_object.all_objects: True` keeps every
+  reference object passing the `object` cuts (e.g. both muons of a DY event) instead of only the
+  leading one; `event` cuts then apply per object. `reference_object.match_to` keeps only reference
+  objects within `dR` of an object of another cached collection passing `cuts`, e.g. offline muons
+  matched to prompt generator muons:
+
+  ```yaml
+    reference_object:
+      object: "offMuon"
+      x_arg: "pt"
+      all_objects: True
+      match_to:
+        object: "GenPart"
+        dR: 0.1
+        cuts: ["abs({pdgId}) == 13", "{status} == 1",
+               "(({statusFlags} & 1) > 0) | ((({statusFlags} >> 5) & 1) > 0)"]   # prompt or from a prompt tau
+      cuts:
+        object: ["{mediumId}", "abs({eta}) < 2.4"]
+  ```
+
+  **IsoMu24 with the HLT candidates.** `hltMuonCand:IsoMu24` (`configs/V50nano/objects/hlt_emu.yaml`) is
+  the L3 candidate passing the four isolation filters of `HLT_IsoMu24_FromL1TkMuon`; with threshold 24
+  it is the path's last filter. Matching it to the reference object (rather than taking the event's
+  HLT bit) does not credit the other muon of the event. On V50nano_170pre6HLTv2offFull the result
+  reproduces the hackathon study `scripts/plot_muon_seed_for_isomu24_turnon_offline.py`
+  (tt̄, prompt offline Medium muons above 26 GeV: 0.8708 with today's seed vs 0.87085 there; same
+  46,968 muons).
 
 ### Split by reference categories (`split_by`)
 
