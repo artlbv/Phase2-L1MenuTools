@@ -1,0 +1,198 @@
+# L1 tkMuon ID working points (hwQual bits: VLoose, Loose, Medium, Tight; default = Loose, or VLoose above 8 GeV)
+# against offline muons with the cut-based Medium ID (Spring24 MINIAOD selector), DY -> ll, full offline side run:
+#   object_performance configs/V50nano/object_performance/offline/offline_ref_muon_ids.yaml --version V50nano_170pre6HLTv2offFull
+# Matching (dR < 0.1) x ID x online pT > threshold, denominator = all offline Medium muons (matching_and_threshold).
+# Threshold 22 = online pT cut of a SingleTkMuon22-like seed (no offline scaling applied).
+OfflineRefMuonIDs_barrel:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offMuon
+    x_arg: pt
+    label: Offline muons (medium ID)
+    cuts:
+      object:
+        - '{mediumId}'
+        - 'abs({eta}) < 0.83'
+  test_objects:
+    L1gmtTkMuon:VLoose:barrel: pt
+    L1gmtTkMuon:Loose:barrel: pt
+    L1gmtTkMuon:Medium:barrel: pt
+    L1gmtTkMuon:Tight:barrel: pt
+    L1gmtTkMuon:default:barrel: pt
+  xlabel: Offline muon $p_T$ (GeV)
+  ylabel: Matching + ID Efficiency (barrel)
+  binning:
+    min: 0
+    max: 100
+    step: 2
+
+OfflineRefMuonIDsTrigger_barrel:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offMuon
+    x_arg: pt
+    label: Offline muons (medium ID)
+    cuts:
+      object:
+        - '{mediumId}'
+        - 'abs({eta}) < 0.83'
+  test_objects:
+    L1gmtTkMuon:VLoose:barrel: pt
+    L1gmtTkMuon:Loose:barrel: pt
+    L1gmtTkMuon:Medium:barrel: pt
+    L1gmtTkMuon:Tight:barrel: pt
+    L1gmtTkMuon:default:barrel: pt
+  thresholds:
+    - 22
+  xlabel: Offline muon $p_T$ (GeV)
+  ylabel: Matching + ID + Trigger Efficiency (barrel, $p_T > <threshold>$ GeV)
+  binning:
+    min: 0
+    max: 100
+    step: 2
+
+OfflineRefMuonIDs_overlap:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offMuon
+    x_arg: pt
+    label: Offline muons (medium ID)
+    cuts:
+      object:
+        - '{mediumId}'
+        - 'abs({eta}) > 0.83'
+        - 'abs({eta}) < 1.24'
+  test_objects:
+    L1gmtTkMuon:VLoose:overlap: pt
+    L1gmtTkMuon:Loose:overlap: pt
+    L1gmtTkMuon:Medium:overlap: pt
+    L1gmtTkMuon:Tight:overlap: pt
+    L1gmtTkMuon:default:overlap: pt
+  xlabel: Offline muon $p_T$ (GeV)
+  ylabel: Matching + ID Efficiency (overlap)
+  binning:
+    min: 0
+    max: 100
+    step: 2
+
+OfflineRefMuonIDsTrigger_overlap:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offMuon
+    x_arg: pt
+    label: Offline muons (medium ID)
+    cuts:
+      object:
+        - '{mediumId}'
+        - 'abs({eta}) > 0.83'
+        - 'abs({eta}) < 1.24'
+  test_objects:
+    L1gmtTkMuon:VLoose:overlap: pt
+    L1gmtTkMuon:Loose:overlap: pt
+    L1gmtTkMuon:Medium:overlap: pt
+    L1gmtTkMuon:Tight:overlap: pt
+    L1gmtTkMuon:default:overlap: pt
+  thresholds:
+    - 22
+  xlabel: Offline muon $p_T$ (GeV)
+  ylabel: Matching + ID + Trigger Efficiency (overlap, $p_T > <threshold>$ GeV)
+  binning:
+    min: 0
+    max: 100
+    step: 2
+
+OfflineRefMuonIDs_endcap:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offMuon
+    x_arg: pt
+    label: Offline muons (medium ID)
+    cuts:
+      object:
+        - '{mediumId}'
+        - 'abs({eta}) > 1.24'
+        - 'abs({eta}) < 2.4'
+  test_objects:
+    L1gmtTkMuon:VLoose:endcap: pt
+    L1gmtTkMuon:Loose:endcap: pt
+    L1gmtTkMuon:Medium:endcap: pt
+    L1gmtTkMuon:Tight:endcap: pt
+    L1gmtTkMuon:default:endcap: pt
+  xlabel: Offline muon $p_T$ (GeV)
+  ylabel: Matching + ID Efficiency (endcap)
+  binning:
+    min: 0
+    max: 100
+    step: 2
+
+OfflineRefMuonIDsTrigger_endcap:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offMuon
+    x_arg: pt
+    label: Offline muons (medium ID)
+    cuts:
+      object:
+        - '{mediumId}'
+        - 'abs({eta}) > 1.24'
+        - 'abs({eta}) < 2.4'
+  test_objects:
+    L1gmtTkMuon:VLoose:endcap: pt
+    L1gmtTkMuon:Loose:endcap: pt
+    L1gmtTkMuon:Medium:endcap: pt
+    L1gmtTkMuon:Tight:endcap: pt
+    L1gmtTkMuon:default:endcap: pt
+  thresholds:
+    - 22
+  xlabel: Offline muon $p_T$ (GeV)
+  ylabel: Matching + ID + Trigger Efficiency (endcap, $p_T > <threshold>$ GeV)
+  binning:
+    min: 0
+    max: 100
+    step: 2
+
+OfflineRefMuonIDs_eta:
+  sample: DYLL_M50
+  version: V50nano
+  match_test_to_ref: true
+  matching_and_threshold: true
+  reference_object:
+    object: offMuon
+    x_arg: eta
+    label: Offline muons (medium ID)
+    cuts:
+      object:
+        - '{mediumId}'
+        - '{pt} > 30'
+        - 'abs({eta}) < 2.4'
+  test_objects:
+    L1gmtTkMuon:VLoose:inclusive: eta
+    L1gmtTkMuon:Loose:inclusive: eta
+    L1gmtTkMuon:Medium:inclusive: eta
+    L1gmtTkMuon:Tight:inclusive: eta
+    L1gmtTkMuon:default:inclusive: eta
+  xlabel: Offline muon $\eta$
+  ylabel: Matching + ID Efficiency (offline $p_T$ > 30 GeV)
+  binning:
+    min: -2.4
+    max: 2.4
+    step: 0.1
+
